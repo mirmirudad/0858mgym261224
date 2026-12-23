@@ -4,7 +4,7 @@
     "name": "4KHD",
     "lang": "ko",
     "baseUrl": "https://www.4khd.com",
-    "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/a.png",
+    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/a.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -12,14 +12,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "국내 통신사 회선에서 차단된 이력이 있는 사이트입니다. 목록이나 사진이 안 열리면 앱 설정의 'SNI 파편화'를 켜거나 이 확장의 출구 노드를 골라 보세요. 사진은 pic.4khd.com(→googleusercontent.com)에서 불러옵니다.",
-    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/m/a.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/a.js?v=0.1.0"
   },
   {
     "id": 966794602,
     "name": "xChina",
     "lang": "ko",
     "baseUrl": "https://kr.xchina.co",
-    "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/b.png",
+    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/b.png",
     "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 1,
@@ -27,14 +27,14 @@
     "isNsfw": true,
     "hasCloudflare": true,
     "notes": "한국어판 kr.xchina.co의 성인(NSFW) 동영상 확장입니다. 영상은 HLS(m3u8, AES-128) 스트림이고 재생할 때 페이지 Referer와 모바일 Chrome UA가 필요합니다. 0.1.2에서 영상 재생 목록·키·세그먼트 요청(Video.headers)에 브라우저 서브리소스 헤더(Sec-CH-UA*·Sec-Fetch-Dest: empty·Sec-Fetch-Mode: cors·Sec-Fetch-Site: same-origin·Origin)를 추가했습니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 cf_clearance 쿠키를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하고, 0.1.2에서도 Cloudflare가 HLS 프록시 요청을 막으면 출구 노드/VPN이 필요합니다. 목록·영상이 열리지 않으면 앱의 HLS 프록시와 네트워크 설정을 확인하세요.",
-    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/a/b.js?v=0.1.2"
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/a/b.js?v=0.1.2"
   },
   {
     "id": 816914149,
     "name": "xChina 화보",
     "lang": "ko",
     "baseUrl": "https://kr.xchina.co",
-    "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/c.png",
+    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/c.png",
     "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -42,14 +42,14 @@
     "isNsfw": true,
     "hasCloudflare": true,
     "notes": "한국어판 kr.xchina.co의 성인(NSFW) 화보(사진 갤러리) 확장입니다. 표지·사진은 img.xchina.io 에서 불러오며 이미지 Accept 헤더가 필요해 getHeaders에 넣어 두었습니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 쿠키(_xcs·xc_vp·cf_clearance)를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하세요. 화보 2쪽 이후는 방문자 쿠키(_xcs·xc_gate·xc_vp)가 필요하며, 사진이 안 보이면 앱의 네트워크 설정을 확인하세요.",
-    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/m/c.js?v=0.1.1"
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/c.js?v=0.1.1"
   },
   {
     "id": 146891072,
     "name": "RouVideo",
     "lang": "zh-tw",
     "baseUrl": "https://rou.video",
-    "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/d.png",
+    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/d.png",
     "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 1,
@@ -57,6 +57,6 @@
     "isNsfw": true,
     "hasCloudflare": true,
     "notes": "肉視頻(rou.video, 중국어 번체) 성인(NSFW) 동영상 확장입니다. 둘러보기·검색·상세·에피소드 목록은 동작합니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 cf_clearance 쿠키를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하고, 영상·재생 목록 요청도 같은 이유로 막히면 출구 노드/VPN이 필요합니다. 영상은 서버가 재생 목록과 세그먼트를 PNG 파일(roUd 청크)로 감싸 제공하고 사이트 자체 플레이어(Shaka)가 풀어서 재생하는 방식이라, 표준 m3u8/MP4 주소가 없고 Mangayomi 앱의 HLS 프록시/플레이어에서는 재생되지 않습니다. 스트림 주소는 서명 토큰(약 21시간)이 붙은 임시 주소입니다.",
-    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/a/d.js?v=0.1.1"
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/a/d.js?v=0.1.1"
   }
 ]
