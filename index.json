@@ -43,5 +43,20 @@
     "hasCloudflare": false,
     "notes": "한국어판 kr.xchina.co의 성인(NSFW) 화보(사진 갤러리) 확장입니다. 표지·사진은 img.xchina.io 에서 불러오며 이미지 Accept 헤더가 필요해 getHeaders에 넣어 두었습니다. 사진이 안 보이면 앱의 네트워크 설정을 확인하세요.",
     "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/m/c.js?v=0.1.0"
+  },
+  {
+    "id": 146891072,
+    "name": "RouVideo",
+    "lang": "zh-tw",
+    "baseUrl": "https://rou.video",
+    "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/d.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 1,
+    "isManga": false,
+    "isNsfw": true,
+    "hasCloudflare": false,
+    "notes": "肉視頻(rou.video, 중국어 번체) 성인(NSFW) 동영상 확장입니다. 둘러보기·검색·상세·에피소드 목록은 동작합니다. 영상은 서버가 재생 목록과 세그먼트를 PNG 파일(roUd 청크)로 감싸 제공하고 사이트 자체 플레이어(Shaka)가 풀어서 재생하는 방식이라, Mangayomi 앱의 HLS 프록시/플레이어에서는 재생되지 않을 수 있습니다. 스트림 주소는 서명 토큰(약 21시간)이 붙은 임시 주소입니다.",
+    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/a/d.js?v=0.1.0"
   }
 ]
