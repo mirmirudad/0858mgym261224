@@ -35,14 +35,14 @@
     "lang": "ko",
     "baseUrl": "https://kr.xchina.co",
     "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/c.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
-    "hasCloudflare": false,
-    "notes": "한국어판 kr.xchina.co의 성인(NSFW) 화보(사진 갤러리) 확장입니다. 표지·사진은 img.xchina.io 에서 불러오며 이미지 Accept 헤더가 필요해 getHeaders에 넣어 두었습니다. 사진이 안 보이면 앱의 네트워크 설정을 확인하세요.",
-    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/m/c.js?v=0.1.0"
+    "hasCloudflare": true,
+    "notes": "한국어판 kr.xchina.co의 성인(NSFW) 화보(사진 갤러리) 확장입니다. 표지·사진은 img.xchina.io 에서 불러오며 이미지 Accept 헤더가 필요해 getHeaders에 넣어 두었습니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 쿠키(_xcs·xc_vp·cf_clearance)를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하세요. 화보 2쪽 이후는 방문자 쿠키(_xcs·xc_gate·xc_vp)가 필요하며, 사진이 안 보이면 앱의 네트워크 설정을 확인하세요.",
+    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/m/c.js?v=0.1.1"
   },
   {
     "id": 146891072,
