@@ -5,14 +5,14 @@
     "lang": "ko",
     "baseUrl": "https://www.4khd.com",
     "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/a.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "국내 통신사 회선에서 차단된 이력이 있는 사이트입니다. 목록이나 사진이 안 열리면 앱 설정의 'SNI 파편화'를 켜거나 이 확장의 출구 노드를 골라 보세요. 사진은 pic.4khd.com(→googleusercontent.com)에서 불러옵니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/a.js?v=0.1.0"
+    "notes": "국내 통신사 회선에서 차단된 이력이 있는 사이트입니다. 목록이나 사진이 안 열리면 앱 설정의 'SNI 파편화'를 켜거나 이 확장의 출구 노드를 골라 보세요. 0.1.1에서는 열린 HTML을 잠깐 메모리에 캐시해 상세→1쪽을 다시 받지 않고, 여러 쪽 게시물의 나머지 쪽을 3개씩 병렬로 미리 받아 쪽 넘김이 빨라졌습니다. 사진 화질 설정(빠르게 800px / 원본 1300px)을 추가해 기본은 빠르게입니다. 사진은 pic.4khd.com(→googleusercontent.com)에서 불러옵니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/a.js?v=0.1.1"
   },
   {
     "id": 966794602,
@@ -35,14 +35,14 @@
     "lang": "ko",
     "baseUrl": "https://kr.xchina.co",
     "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/c.png",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "한국어판 kr.xchina.co의 성인(NSFW) 화보(사진 갤러리) 확장입니다. 표지·사진은 img.xchina.io 에서 불러오며 이미지 Accept 헤더가 필요해 getHeaders에 넣어 두었습니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 쿠키(_xcs·xc_vp·cf_clearance)를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하세요. 화보 2쪽 이후는 방문자 쿠키(_xcs·xc_gate·xc_vp)가 필요하며, 사진이 안 보이면 앱의 네트워크 설정을 확인하세요.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/c.js?v=0.1.1"
+    "notes": "한국어판 kr.xchina.co의 성인(NSFW) 화보(사진 갤러리) 확장입니다. 표지·사진은 img.xchina.io 에서 불러오며 이미지 Accept 헤더가 필요해 getHeaders에 넣어 두었습니다. 0.1.2에서 열린 HTML을 잠깐 메모리에 캐시해 상세→1쪽을 다시 받지 않고, 화보의 여러 쪽(2쪽~)을 일반 연결에서는 3개씩 병렬로, WebView 모드에서는 한 번의 WebView 안에서 병렬로 미리 받아 쪽 넘김이 빨라졌습니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 cf_clearance 쿠키를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하세요. 화보 2쪽 이후는 방문자 쿠키(_xcs·xc_gate·xc_vp)가 필요하며, 사진이 안 보이면 앱의 네트워크 설정을 확인하세요. 사진은 사이트가 주는 600px 미리보기 WebP 하나뿐이라 더 작은 화질은 없습니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/c.js?v=0.1.2"
   },
   {
     "id": 146891072,
