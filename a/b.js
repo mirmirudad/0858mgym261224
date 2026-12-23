@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "ko",
     "baseUrl": "https://kr.xchina.co",
     "iconUrl": "https://example.invalid/xchina/icon/xchina.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 1,
     "isManga": false,
     "isNsfw": true,
-    "hasCloudflare": false,
-    "notes": "\ud55c\uad6d\uc5b4\ud310 kr.xchina.co\uc758 \uc131\uc778(NSFW) \ub3d9\uc601\uc0c1 \ud655\uc7a5\uc785\ub2c8\ub2e4. \uc601\uc0c1\uc740 HLS(m3u8, AES-128) \uc2a4\ud2b8\ub9bc\uc774\uace0 \uc7ac\uc0dd\ud560 \ub54c \ud398\uc774\uc9c0 Referer\uc640 \ubaa8\ubc14\uc77c Chrome UA\uac00 \ud544\uc694\ud569\ub2c8\ub2e4. \ubaa9\ub85d\u00b7\uc601\uc0c1\uc774 \uc5f4\ub9ac\uc9c0 \uc54a\uc73c\uba74 \uc571\uc758 HLS \ud504\ub85d\uc2dc\uc640 \ub124\ud2b8\uc6cc\ud06c \uc124\uc815\uc744 \ud655\uc778\ud558\uc138\uc694."
+    "hasCloudflare": true,
+    "notes": "\ud55c\uad6d\uc5b4\ud310 kr.xchina.co\uc758 \uc131\uc778(NSFW) \ub3d9\uc601\uc0c1 \ud655\uc7a5\uc785\ub2c8\ub2e4. \uc601\uc0c1\uc740 HLS(m3u8, AES-128) \uc2a4\ud2b8\ub9bc\uc774\uace0 \uc7ac\uc0dd\ud560 \ub54c \ud398\uc774\uc9c0 Referer\uc640 \ubaa8\ubc14\uc77c Chrome UA\uac00 \ud544\uc694\ud569\ub2c8\ub2e4. \ubaa9\ub85d\u00b7\uc0c1\uc138 \uc694\uccad\uc774 HTTP 403(Cloudflare \ubd07 \uac80\uc0ac)\uc73c\ub85c \ub9c9\ud788\uba74 \uc571\uc758 WebView\ub85c \ud55c \ubc88 \ub354 \ubd88\ub7ec\uc635\ub2c8\ub2e4. WebView\ub294 cf_clearance \ucfe0\ud0a4\ub97c \uc800\uc7a5\ud558\uc9c0 \uc54a\uc73c\ubbc0\ub85c 403\uc774 \uacc4\uc18d\ub418\uba74 \uc571 \uc124\uc815\uc758 \ucd9c\uad6c \ub178\ub4dc\ub098 VPN\uc744 \uc0ac\uc6a9\ud558\uace0, \uc601\uc0c1\u00b7\uc7ac\uc0dd \ubaa9\ub85d \uc694\uccad\ub3c4 \uac19\uc740 \uc774\uc720\ub85c \ub9c9\ud788\uba74 \ucd9c\uad6c \ub178\ub4dc/VPN\uc774 \ud544\uc694\ud569\ub2c8\ub2e4. \ubaa9\ub85d\u00b7\uc601\uc0c1\uc774 \uc5f4\ub9ac\uc9c0 \uc54a\uc73c\uba74 \uc571\uc758 HLS \ud504\ub85d\uc2dc\uc640 \ub124\ud2b8\uc6cc\ud06c \uc124\uc815\uc744 \ud655\uc778\ud558\uc138\uc694."
 }];
 
 // \uc778\uc571 \ucf54\ub4dc \ud3b8\uc9d1\uae30\ub85c \ub9cc\ub4e0 \uc18c\uc2a4\ub294 index.json \uba54\ud0c0\ub370\uc774\ud130(baseUrl \ub4f1)\uac00 \ube44\uc5b4 \uc788\uc744 \uc218 \uc788\uc5b4,
@@ -19,6 +19,27 @@ const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
 
 // Chrome/158 \uc740 2026-12 \uae30\uc900 \ud604\uc7ac \uba54\uc774\uc800 \ubc84\uc804. \uc0ac\uc774\ud2b8\ub294 \ubaa8\ubc14\uc77c Chrome UA \ub85c 200 \uc744 \uc900\ub2e4.
 const USER_AGENT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36";
+
+// \ube0c\ub77c\uc6b0\uc800\uc758 \uc77c\ubc18 \ubb38\uc11c \uc774\ub3d9\uacfc \uac19\uc740 \ud5e4\ub354 \uc870\ud569(\uc2a4\ud0ac \u00a78.3). Cloudflare \ubd07 \uac80\uc0ac\ub294
+// \ube0c\ub77c\uc6b0\uc800 UA \ub97c \uc8fc\uc7a5\ud558\uba74\uc11c Sec-CH-UA\u00b7Sec-Fetch \uacc4\uc5f4\uc774 \ube60\uc9c4 \uc694\uccad\uc744 \uac70\ubd80\ud560 \uc218 \uc788\ub2e4.
+const ACCEPT_LANGUAGE = "ko-KR,ko;q=0.9,zh-TW;q=0.8,en;q=0.7";
+const DOCUMENT_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7";
+const SEC_CH_UA = "\"Not_A Brand\";v=\"24\", \"Chromium\";v=\"158\", \"Google Chrome\";v=\"158\"";
+
+// Cloudflare \ucc4c\ub9b0\uc9c0/\ucc28\ub2e8 \ud398\uc774\uc9c0 \uc9c0\ubb38(\uc2a4\ud0ac \u00a78.2). \uc2e4\uc81c \ud398\uc774\uc9c0\uc5d0\ub3c4 \ubd07 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \ub4e4\uc5b4\uac00\ubbc0\ub85c
+// /cdn-cgi/challenge-platform/ \uacbd\ub85c\ub294 \ubcf4\uc9c0 \uc54a\ub294\ub2e4.
+const CHALLENGE_RE = /cf-chl-|cf-turnstile|<title>\s*Just a moment|id="challenge-(?:running|form|error-text)"|Sorry, you have been blocked|Attention Required!\s*\|\s*Cloudflare/i;
+
+// headless WebView(\uc2a4\ud0ac \u00a78.2)\ub85c \ud398\uc774\uc9c0\ub97c \ubc1b\ub294\ub2e4. \ucc4c\ub9b0\uc9c0\uac00 \uc0ac\ub77c\uc9c4 \ub4a4 WebView \uc548\uc5d0\uc11c
+// \uac19\uc740 \uc8fc\uc18c\ub97c fetch \ud574 \uc11c\ubc84 \uc6d0\ubcf8 HTML \uc744 \ubc1b\uc544 \uc628\ub2e4(JS \uac00 \ubc14\uafb8\uae30 \uc804\uc758 \uc6d0\ubb38, \uac19\uc740 \ucfe0\ud0a4\u00b7\uc9c0\ubb38).
+const WEBVIEW_SCRIPT = "(function(){" +
+    "if(/just a moment/i.test(document.title)||document.querySelector(\"#challenge-running, #cf-chl-widget, .cf-turnstile, #challenge-form, #challenge-error-text\"))return;" +
+    "fetch(location.href,{credentials:\"include\",cache:\"no-store\"}).then(function(r){return r.text()})" +
+    ".then(function(t){window.flutter_inappwebview.callHandler(\"setResponse\",t)})" +
+    ".catch(function(){window.flutter_inappwebview.callHandler(\"setResponse\",document.documentElement.outerHTML)})" +
+    "})()";
+// \ucd08. \ud55c \ud638\ucd9c \uc81c\ud55c 40\ucd08 \uc548\uc5d0\uc11c Client(15\ucd08) \ub2e4\uc74c\uc5d0 \ub4e4\uc5b4\uac00\ub3c4\ub85d \uc9e7\uac8c \uc7a1\ub294\ub2e4.
+const WEBVIEW_TIMEOUT = 15;
 
 // \uc0ac\uc774\ud2b8 \ubd84\ub958\u00b7\ud0dc\uadf8 \uce69\uacfc \uac19\uc740 \ubaa9\ub85d. 2026-12-23 kr.xchina.co \ud655\uc778 \uae30\uc900.
 // \uac12\uc740 [\ud544\ud130 \uac12, \ud45c\uc2dc \uc774\ub984, \ubaa9\ub85d \uae30\uc900 \uacbd\ub85c] \uc774\uace0, \ucabd \ubc88\ud638\ub294 \uacbd\ub85c \ub4a4\uc5d0 /N \uc73c\ub85c \ubd99\ub294\ub2e4
@@ -114,7 +135,52 @@ class DefaultExtension extends MProvider {
         // \uc571\uc740 \uba54\ud0c0\ub370\uc774\ud130\uc758 baseUrl \ub85c \uc774 \uba54\uc11c\ub4dc\ub97c \ubd80\ub978\ub2e4. \uc0ac\uc774\ud2b8 \uc8fc\uc18c \uc124\uc815\uc774 \uc774\uaca8\uc57c \ud55c\ub2e4.
         const m = /^https?:\/\/[^\/?#]+/i.exec(url || "");
         const origin = m ? m[0] : "";
-        return { "User-Agent": USER_AGENT, Referer: (!origin || origin === this.source.baseUrl ? this.baseUrl : origin) + "/" };
+        return this.browserHeaders((!origin || origin === this.source.baseUrl ? this.baseUrl : origin) + "/");
+    }
+
+    browserHeaders(referer) {
+        return {
+            "User-Agent": USER_AGENT,
+            "Referer": referer,
+            "Accept": DOCUMENT_ACCEPT,
+            "Accept-Language": ACCEPT_LANGUAGE,
+            "Upgrade-Insecure-Requests": "1",
+            "Sec-CH-UA": SEC_CH_UA,
+            "Sec-CH-UA-Mobile": "?1",
+            "Sec-CH-UA-Platform": "\"Android\"",
+            "Sec-Fetch-Dest": "document",
+            "Sec-Fetch-Mode": "navigate",
+            "Sec-Fetch-Site": "none",
+            "Sec-Fetch-User": "?1"
+        };
+    }
+
+    // \uc2a4\ud0ac \u00a78.2: Cloudflare \ucc4c\ub9b0\uc9c0\uac00 \uc0ac\ub77c\uc9c4 \ud398\uc774\uc9c0\uc758 HTML \uc744 headless WebView \ub85c \ubc1b\ub294\ub2e4.
+    // \ube0c\ub9ac\uc9c0\uac00 \uc5c6\ub294 \uc571\uc774\uac70\ub098 \uc2e4\ud328\u00b7\ucc28\ub2e8 \ud398\uc774\uc9c0\uba74 "" \uc744 \ub3cc\ub824\uc900\ub2e4.
+    async viaWebview(url) {
+        if (typeof evaluateJavascriptViaWebview !== "function") return "";
+        let html = "";
+        try {
+            html = await evaluateJavascriptViaWebview(url, {}, [WEBVIEW_SCRIPT], WEBVIEW_TIMEOUT);
+        } catch (e) {
+            return "";
+        }
+        html = String(html === undefined || html === null ? "" : html);
+        if (!html || CHALLENGE_RE.test(html)) return "";
+        return html;
+    }
+
+    prefString(key) {
+        try { return String(new SharedPreferences().getString(key, "") || ""); } catch (e) { return ""; }
+    }
+
+    setPrefString(key, value) {
+        try { new SharedPreferences().setString(key, value); } catch (e) { }
+    }
+
+    cloudflareError(status) {
+        const code = status >= 400 ? status : 403;
+        return "\uc0ac\uc774\ud2b8\uac00 Cloudflare\ub85c \uc694\uccad\uc744 \uac70\ubd80\ud588\uc2b5\ub2c8\ub2e4 (HTTP " + code + "). \uc571 \uc124\uc815\uc758 \ucd9c\uad6c \ub178\ub4dc\ub098 VPN\uc744 \ud655\uc778\ud574 \uc8fc\uc138\uc694.";
     }
 
     getSourcePreferences() {
@@ -129,12 +195,46 @@ class DefaultExtension extends MProvider {
         }];
     }
 
+    // \ub2e8\uacc4\ubcc4 \uc694\uccad: \u2460 \ube0c\ub77c\uc6b0\uc800\uc640 \uac19\uc740 \ud5e4\ub354\ub85c Client \u2192 \u2461 403/\ucc4c\ub9b0\uc9c0\uba74 headless WebView.
+    // WebView \ub85c \ud55c \ubc88 \uc131\uacf5\ud558\uba74 "webview" \ub97c 1 \ub85c \uae30\uc5b5\ud574 \ub2e4\uc74c\ubd80\ud130 WebView \ub97c \uba3c\uc800 \uc4f4\ub2e4.
+    // (Glitch WebView \ube0c\ub9ac\uc9c0\ub294 \ucfe0\ud0a4\ub97c \uc800\uc7a5\ud558\uc9c0 \uc54a\uc73c\ubbc0\ub85c HTML \ubb38\uc11c \uc694\uccad\uc5d0\ub9cc \uc4f4\ub2e4.)
     async fetch(path, headers = this.getHeaders()) {
+        const url = absoluteUrl(path, this.baseUrl + "/");
+        const preferWebview = this.prefString("webview") === "1";
+        if (preferWebview) {
+            const html = await this.viaWebview(url);
+            if (html) return html;
+        }
         for (let attempt = 0; attempt < 2; attempt++) {
-            const res = await this.client.get(absoluteUrl(path, this.baseUrl + "/"), headers);
-            if (res.statusCode >= 200 && res.statusCode < 300) return res.body;
-            if (![408, 500, 502, 503, 504].includes(res.statusCode) || attempt === 1)
-                throw new Error("\uc0ac\uc774\ud2b8 \uc694\uccad\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4 (HTTP " + res.statusCode + ").");
+            let res;
+            try {
+                res = await this.client.get(url, headers);
+            } catch (e) {
+                // \uc804\uc1a1 \uc624\ub958(\uc5f0\uacb0 \ub9ac\uc14b\u00b7\uc2dc\uac04 \ucd08\uacfc)\ub3c4 WebView \ub85c \ud55c \ubc88 \uc2dc\ub3c4\ud55c\ub2e4.
+                const html = await this.viaWebview(url);
+                if (html) { this.setPrefString("webview", "1"); return html; }
+                throw e;
+            }
+            const status = res && typeof res.statusCode === "number" ? res.statusCode : 0;
+            const body = res && res.body !== undefined && res.body !== null ? String(res.body) : "";
+            const challenged = CHALLENGE_RE.test(body);
+            if (status >= 200 && status < 300 && !challenged) {
+                if (preferWebview) this.setPrefString("webview", "");
+                return body;
+            }
+            if (status === 403 || challenged) {
+                // Cloudflare \uc758 \ubd07 \uac80\uc0ac \uac70\ubd80. \uc7ac\uc2dc\ub3c4\ud574\ub3c4 \uac19\uc740 \uc751\ub2f5\uc774\ub77c WebView \ub85c \ud55c \ubc88 \ub118\uaca8 \ubcf8\ub2e4.
+                const html = await this.viaWebview(url);
+                if (html) { this.setPrefString("webview", "1"); return html; }
+                throw new Error(this.cloudflareError(status));
+            }
+            if (![408, 500, 502, 503, 504].includes(status) || attempt === 1) {
+                if (status === 503) {
+                    const html = await this.viaWebview(url);
+                    if (html) { this.setPrefString("webview", "1"); return html; }
+                }
+                throw new Error("\uc0ac\uc774\ud2b8 \uc694\uccad\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4 (HTTP " + status + ").");
+            }
             await new Promise(r => setTimeout(r, 1000));
         }
     }
@@ -397,7 +497,8 @@ class DefaultExtension extends MProvider {
         const part = pm ? Number(pm[1]) : 1;
         const doc = await this.doc(path);
         const pageUrl = absoluteUrl(path, this.baseUrl + "/");
-        const headers = { "User-Agent": USER_AGENT, Referer: pageUrl };
+        // HLS \uc7ac\uc0dd \ubaa9\ub85d\u00b7\ud0a4\u00b7\uc138\uadf8\uba3c\ud2b8(CDN)\uc6a9 \ud5e4\ub354. \ubb38\uc11c \uc774\ub3d9\uc6a9 Sec-Fetch-* \ub294 \ub123\uc9c0 \uc54a\ub294\ub2e4.
+        const headers = { "User-Agent": USER_AGENT, "Referer": pageUrl, "Accept": "*/*", "Accept-Language": ACCEPT_LANGUAGE };
 
         let src = "";
         const box = doc.selectFirst("#xv-parts");

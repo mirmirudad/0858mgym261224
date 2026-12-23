@@ -20,14 +20,14 @@
     "lang": "ko",
     "baseUrl": "https://kr.xchina.co",
     "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/b.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 1,
     "isManga": false,
     "isNsfw": true,
-    "hasCloudflare": false,
-    "notes": "한국어판 kr.xchina.co의 성인(NSFW) 동영상 확장입니다. 영상은 HLS(m3u8, AES-128) 스트림이고 재생할 때 페이지 Referer와 모바일 Chrome UA가 필요합니다. 목록·영상이 열리지 않으면 앱의 HLS 프록시와 네트워크 설정을 확인하세요.",
-    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/a/b.js?v=0.1.0"
+    "hasCloudflare": true,
+    "notes": "한국어판 kr.xchina.co의 성인(NSFW) 동영상 확장입니다. 영상은 HLS(m3u8, AES-128) 스트림이고 재생할 때 페이지 Referer와 모바일 Chrome UA가 필요합니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 cf_clearance 쿠키를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하고, 영상·재생 목록 요청도 같은 이유로 막히면 출구 노드/VPN이 필요합니다. 목록·영상이 열리지 않으면 앱의 HLS 프록시와 네트워크 설정을 확인하세요.",
+    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/a/b.js?v=0.1.1"
   },
   {
     "id": 816914149,
@@ -50,13 +50,13 @@
     "lang": "zh-tw",
     "baseUrl": "https://rou.video",
     "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/d.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 1,
     "isManga": false,
     "isNsfw": true,
-    "hasCloudflare": false,
-    "notes": "肉視頻(rou.video, 중국어 번체) 성인(NSFW) 동영상 확장입니다. 둘러보기·검색·상세·에피소드 목록은 동작합니다. 영상은 서버가 재생 목록과 세그먼트를 PNG 파일(roUd 청크)로 감싸 제공하고 사이트 자체 플레이어(Shaka)가 풀어서 재생하는 방식이라, Mangayomi 앱의 HLS 프록시/플레이어에서는 재생되지 않을 수 있습니다. 스트림 주소는 서명 토큰(약 21시간)이 붙은 임시 주소입니다.",
-    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/a/d.js?v=0.1.0"
+    "hasCloudflare": true,
+    "notes": "肉視頻(rou.video, 중국어 번체) 성인(NSFW) 동영상 확장입니다. 둘러보기·검색·상세·에피소드 목록은 동작합니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 cf_clearance 쿠키를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하고, 영상·재생 목록 요청도 같은 이유로 막히면 출구 노드/VPN이 필요합니다. 영상은 서버가 재생 목록과 세그먼트를 PNG 파일(roUd 청크)로 감싸 제공하고 사이트 자체 플레이어(Shaka)가 풀어서 재생하는 방식이라, 표준 m3u8/MP4 주소가 없고 Mangayomi 앱의 HLS 프록시/플레이어에서는 재생되지 않습니다. 스트림 주소는 서명 토큰(약 21시간)이 붙은 임시 주소입니다.",
+    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/a/d.js?v=0.1.1"
   }
 ]
