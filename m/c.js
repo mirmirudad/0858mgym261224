@@ -1,0 +1,536 @@
+const mangayomiSources = [{
+    "id": 816914149,
+    "name": "xChina \ud654\ubcf4",
+    "lang": "ko",
+    "baseUrl": "https://kr.xchina.co",
+    "iconUrl": "https://example.invalid/xchina-photos/icon/xchina-photos.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 0,
+    "isManga": true,
+    "isNsfw": true,
+    "hasCloudflare": false,
+    "notes": "\ud55c\uad6d\uc5b4\ud310 kr.xchina.co\uc758 \uc131\uc778(NSFW) \ud654\ubcf4(\uc0ac\uc9c4 \uac24\ub7ec\ub9ac) \ud655\uc7a5\uc785\ub2c8\ub2e4. \ud45c\uc9c0\u00b7\uc0ac\uc9c4\uc740 img.xchina.io \uc5d0\uc11c \ubd88\ub7ec\uc624\uba70 \uc774\ubbf8\uc9c0 Accept \ud5e4\ub354\uac00 \ud544\uc694\ud574 getHeaders\uc5d0 \ub123\uc5b4 \ub450\uc5c8\uc2b5\ub2c8\ub2e4. \uc0ac\uc9c4\uc774 \uc548 \ubcf4\uc774\uba74 \uc571\uc758 \ub124\ud2b8\uc6cc\ud06c \uc124\uc815\uc744 \ud655\uc778\ud558\uc138\uc694."
+}];
+
+// \uc778\uc571 \ucf54\ub4dc \ud3b8\uc9d1\uae30\ub85c \ub9cc\ub4e0 \uc18c\uc2a4\ub294 index.json \uba54\ud0c0\ub370\uc774\ud130(baseUrl \ub4f1)\uac00 \ube44\uc5b4 \uc788\uc744 \uc218 \uc788\uc5b4,
+// \uadf8\ub7f4 \ub54c \uc4f0\ub294 \uae30\ubcf8 \uc8fc\uc18c\ub294 \ud30c\uc77c \uc704 \ud5e4\ub354\uc758 baseUrl \ud558\ub098\ub9cc \ub454\ub2e4.
+const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
+
+// Chrome/158 \uc740 2026-12 \uae30\uc900 \ud604\uc7ac \uba54\uc774\uc800 \ubc84\uc804. \uc0ac\uc774\ud2b8\ub294 \ubaa8\ubc14\uc77c Chrome UA \ub85c 200 \uc744 \uc900\ub2e4.
+const USER_AGENT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36";
+
+// img.xchina.io(\ud45c\uc9c0\u00b7\uc0ac\uc9c4 CDN)\ub294 Accept \ud5e4\ub354\uac00 \uc5c6\uc73c\uba74 Cloudflare 403("Sorry, you have been blocked")\uc744 \uc900\ub2e4.
+// 2026-12-23 \ud655\uc778: Accept: image/... \ub97c \ubd99\uc774\uba74 600x0.webp \ub97c 206 image/webp \ub85c \ub3cc\ub824\uc900\ub2e4.
+const IMAGE_ACCEPT = "image/avif,image/webp,image/apng,image/*,*/*;q=0.8";
+const HTML_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
+
+// \ud654\ubcf4 \ubaa9\ub85d \ubd84\ub958. 2026-12-23 kr.xchina.co(/photos, /categories?type=photo) \ud655\uc778 \uae30\uc900.
+// \uac12\uc740 [\ud544\ud130 \uac12, \ud45c\uc2dc \uc774\ub984, \ubaa9\ub85d \uae30\uc900 \uacbd\ub85c] \uc774\uace0, \ucabd \ubc88\ud638\ub294 \uacbd\ub85c \ub4a4\uc5d0 /N \uc73c\ub85c \ubd99\ub294\ub2e4
+// (\uc608: /photos/new/2, /photo-series/6310ce9b90056/2, /photo-album/10/2).
+const CATEGORIES = [
+    ["latest", "\ucd5c\uc2e0 \ud654\ubcf4", "/photos/new"],
+    ["album_10", "\uc568\ubc94 \u00b7 \uc6d0\ubcf8 \uc774\ubbf8\uc9c0 \ub2e4\uc6b4\ub85c\ub4dc \uc788\uc74c", "/photo-album/10"],
+    ["album_11", "\uc568\ubc94 \u00b7 \ub3d9\uc601\uc0c1 \ud3ec\ud568", "/photo-album/11"],
+    ["album_13", "\uc568\ubc94 \u00b7 \uc61b\ub0a0 \uae30\uc5b5", "/photo-album/13"],
+    ["series_others", "\uc2a4\ud29c\ub514\uc624 \u00b7 \ub2e4\ub978 \uc0ac\uc9c4\ub4e4", "/photo-series/618e4909ea9b6"],
+    ["series_cn", "\uc2a4\ud29c\ub514\uc624 \u00b7 \uc911\uad6d \uc2a4\ud29c\ub514\uc624", "/photo-series/665f65ec88e78"],
+    ["series_xiuren", "\uc2a4\ud29c\ub514\uc624 \u00b7 Xiuren", "/photo-series/6660093348354"],
+    ["series_tw", "\uc2a4\ud29c\ub514\uc624 \u00b7 \ub300\ub9cc \uc2a4\ud29c\ub514\uc624", "/photo-series/665f7c561767e"],
+    ["series_etc", "\uc2a4\ud29c\ub514\uc624 \u00b7 \uae30\ud0c0", "/photo-series/665f66f97ec4d"],
+    ["series_jp", "\uc2a4\ud29c\ub514\uc624 \u00b7 \uc77c\ubcf8 \uc2a4\ud29c\ub514\uc624", "/photo-series/665f65d784f88"],
+    ["series_kr", "\uc2a4\ud29c\ub514\uc624 \u00b7 \ud55c\uad6d \uc2a4\ud29c\ub514\uc624", "/photo-series/665f6627c7295"],
+    ["series_pans", "\uc2dc\ub9ac\uc988 \u00b7 PANS", "/photo-series/6310ce9b90056"],
+    ["series_puremedia", "\uc2dc\ub9ac\uc988 \u00b7 Pure Media", "/photo-series/6224e755e21f4"],
+    ["series_artgravia", "\uc2dc\ub9ac\uc988 \u00b7 ArtGravia", "/photo-series/60a4a953ca563"],
+    ["series_jvid", "\uc2dc\ub9ac\uc988 \u00b7 JVID", "/photo-series/637b2029d2347"],
+    ["series_litu", "\uc2dc\ub9ac\uc988 \u00b7 Litu1005", "/photo-series/5f1d784995865"],
+    ["series_metcn", "\uc2dc\ub9ac\uc988 \u00b7 MetCN", "/photo-series/5f1dcdeaee582"],
+    ["series_ai", "\uc2dc\ub9ac\uc988 \u00b7 AI \uc0ac\uc9c4", "/photo-series/6443d480eb757"],
+    ["series_graphis", "\uc2dc\ub9ac\uc988 \u00b7 Graphis", "/photo-series/6450b47c9db0b"]
+];
+
+// \ud654\ubcf4 \ud0dc\uadf8(/photos/tag/<\uac12>). 2026-12-23 /categories?type=photo \uc758 "\ud654\ubcf4 \ud0dc\uadf8" \ubaa9\ub85d \uc21c\uc11c \uadf8\ub300\ub85c.
+const TAGS = [
+    ["pussy-visible", "\ubcf4\uc9c0 \ub178\ucd9c"],
+    ["interaction", "\uc0c1\ud638\uc791\uc6a9"],
+    ["sex", "\uc139\uc2a4"],
+    ["exposure", "\ub178\ucd9c\ud50c\ub808\uc774"],
+    ["stockings", "\uc2a4\ud0c0\ud0b9"],
+    ["lingerie", "\ub780\uc81c\ub9ac"],
+    ["props", "\uc18c\ud488"],
+    ["shaved", "\ubb34\ubaa8"],
+    ["bondage", "\ubcf8\ub514\uc9c0"],
+    ["lesbian", "\ub808\uc988"],
+    ["cosplay", "\ucf54\uc2a4\ud504\ub808"],
+    ["maid", "\uba54\uc774\ub4dc"],
+    ["jk", "\uad50\ubcf5"],
+    ["ol", "\uc624\ud53c\uc2a4\ub8e9"],
+    ["ancient", "\uace0\uc804\uc758\uc0c1"],
+    ["nurse", "\uac04\ud638\uc0ac"],
+    ["police", "\uacbd\ucc30\ubcf5"],
+    ["bunny-girl", "\ubc14\ub2c8\uac78"],
+    ["air-hostess", "\uc2b9\ubb34\uc6d0"],
+    ["teacher", "\uc120\uc0dd\ub2d8"],
+    ["one-piece-swimsuit", "\uc6d0\ud53c\uc2a4\uc218\uc601\ubcf5"],
+    ["fishnet", "\ub9dd\uc0ac\uc2a4\ud0c0\ud0b9"],
+    ["garter", "\uac00\ud130\ubca8\ud2b8"],
+    ["pantyhose", "\ud32c\ud2f0\uc2a4\ud0c0\ud0b9"],
+    ["white-stockings", "\ud654\uc774\ud2b8\uc2a4\ud0c0\ud0b9"],
+    ["black-stockings", "\ube14\ub799\uc2a4\ud0c0\ud0b9"],
+    ["color-stockings", "\uceec\ub7ec\uc2a4\ud0c0\ud0b9"],
+    ["high-heels", "\ud558\uc774\ud790"],
+    ["outdoor", "\uc57c\uc678"],
+    ["bathroom", "\uc695\uc2e4"],
+    ["car", "\ucc28\uc548"],
+    ["classroom", "\uad50\uc2e4"],
+    ["wedding-dress", "\uc6e8\ub529\ub4dc\ub808\uc2a4"],
+    ["bikini", "\ube44\ud0a4\ub2c8"],
+    ["cheongsam", "\uce58\ud30c\uc624"],
+    ["spreading", "\ubcf4\uc9c0 \ubc8c\ub9ac\uae30"],
+    ["peeing", "\uc18c\ubcc0"]
+];
+
+// \uc0ac\uc774\ud2b8\uac00 \uccab \ubc29\ubb38\uc790 \uc138\uc158\uc5d0 \ub0b4\ub824 \uc8fc\ub294 _xcs \ucfe0\ud0a4. \ud654\ubcf4 N\ucabd(/photo/<id>/N)\uc740 \uc774 \ucfe0\ud0a4\uac00 \uc5c6\uc73c\uba74
+// 302 \ub85c ?go=\u2026 \uc548\ub0b4 \ud398\uc774\uc9c0(1\ucabd \ub0b4\uc6a9)\ub97c \uc8fc\uae30 \ub54c\ubb38\uc5d0, \ubc1b\uc740 \uac12\uc744 \uac1c\uc778 \uc800\uc7a5\uc18c\uc5d0 \uae30\uc5b5\ud574 \ub450\uace0 \ub2e4\uc2dc \ubcf4\ub0b8\ub2e4.
+const XCS_KEY = "xcs";
+
+const clean = s => String(s === undefined || s === null ? "" : s).replace(/\s+/g, " ").trim();
+const nodeText = n => clean(n && n.text);
+const attr = (n, k) => String((n && n.attr(k)) || "").trim();
+
+function addUnique(arr, value) {
+    const v = clean(value);
+    if (v && arr.indexOf(v) < 0) arr.push(v);
+}
+
+// QuickJS \uc5d0\ub294 URL \uc804\uc5ed \uac1d\uccb4\uac00 \uc5c6\ub2e4. \uc608\uc81c \uc18c\uc2a4\uc758 \uc808\ub300 URL \ud574\uc11d\uae30\ub97c \uadf8\ub300\ub85c \uc4f4\ub2e4.
+function absoluteUrl(value, base) {
+    value = String(value || "").trim();
+    if (!value) return "";
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value)) {
+        if (!/^https?:\/\/[^/?#\s]+/i.test(value)) throw new Error("\uc9c0\uc6d0\ud558\uc9c0 \uc54a\ub294 \uc8fc\uc18c\uc785\ub2c8\ub2e4.");
+        return value;
+    }
+    const match = /^(https?):\/\/([^/?#]+)([^?#]*)(\?[^#]*)?/i.exec(base);
+    if (!match) throw new Error("\uc798\ubabb\ub41c \uae30\ubcf8 \uc8fc\uc18c\uc785\ub2c8\ub2e4.");
+    if (value.startsWith("//")) return absoluteUrl(match[1] + ":" + value, base);
+    const origin = match[1] + "://" + match[2];
+    const path = match[3] || "/";
+    if (value.startsWith("#")) return origin + path + (match[4] || "") + value;
+    if (value.startsWith("?")) return origin + path + value;
+    const parts = /^([^?#]*)([\s\S]*)$/.exec(value);
+    const segments = (parts[1].startsWith("/") ? parts[1] : path.slice(0, path.lastIndexOf("/") + 1) + parts[1]).split("/");
+    const resolved = [];
+    for (const part of segments) {
+        if (part === "..") { if (resolved.length > 1) resolved.pop(); }
+        else if (part !== ".") resolved.push(part);
+    }
+    const directory = /(?:^|\/)(?:\.|\.\.)$/.test(parts[1]);
+    return origin + (resolved.join("/") || "/") + (directory && resolved.length > 1 ? "/" : "") + parts[2];
+}
+
+// \ud654\ubcf4 \uc8fc\uc18c(/photo/<id> \ub610\ub294 /photo/<id>/<\ucabd>)\uc5d0\uc11c \ud654\ubcf4 id \ub9cc \ubf51\ub294\ub2e4.
+// \uc0c1\ub300 \uacbd\ub85c(/photo/<id>)\ub85c \ub3cc\ub824\uc918\uc57c \uc0ac\uc6a9\uc790\uac00 \uc0ac\uc774\ud2b8 \uc8fc\uc18c \uc124\uc815\uc744 \ubc14\uafe8\uc744 \ub54c\ub3c4 \uac19\uc740 \uacbd\ub85c\ub85c \uc694\uccad\ud55c\ub2e4.
+function photoId(href) {
+    const v = String(href || "").trim();
+    const m = /(?:^|\/)photo\/([0-9a-zA-Z_-]+)(?:[\/?#]|$)/.exec(v);
+    if (!m) return "";
+    return m[1];
+}
+
+function photoPath(href) {
+    const id = photoId(href);
+    return id ? "/photo/" + id : "";
+}
+
+// \ud654\ubcf4 \uc8fc\uc18c\uc758 \ucabd \ubc88\ud638(\uc5c6\uc73c\uba74 1\ucabd).
+function photoPage(href) {
+    const v = String(href || "").trim();
+    const m = /\/photo\/[0-9a-zA-Z_-]+\/(\d+)(?:[\/?#]|$)/.exec(v);
+    return m ? Number(m[1]) : 1;
+}
+
+// \ud45c\uc9c0\ucc98\ub7fc \uc2e4\ud328\ud574\ub3c4 \ub418\ub294 \uc774\ubbf8\uc9c0: \uc798\ubabb\ub41c \uc8fc\uc18c\ub294 \ube48 \ubb38\uc790\uc5f4\ub85c.
+function resolveImage(raw, base) {
+    const v = String(raw || "").trim();
+    if (!v) return "";
+    try { return absoluteUrl(v, base); } catch (e) { return ""; }
+}
+
+class DefaultExtension extends MProvider {
+    get supportsLatest() { return true; }
+
+    // \ucd08 \ub2e8\uc704. \uc9c0\uc815\ud558\uc9c0 \uc54a\uc73c\uba74 \uc751\ub2f5\uc774 \uba48\ucdc4\uc744 \ub54c \uc571\uc758 \ud638\ucd9c \uc81c\ud55c 40\ucd08\ub97c \ub2e4 \uc368 \ubc84\ub9b0\ub2e4.
+    get client() { return this._client || (this._client = new Client({ timeout: 15 })); }
+
+    pref(key) { try { return String(new SharedPreferences().get(key) || "").trim(); } catch (e) { return ""; } }
+
+    get baseUrl() {
+        const url = (this.pref("base_url") || this.source.baseUrl || DEFAULT_BASE).replace(/\/+$/, "");
+        if (!/^https?:\/\/[^\/\s?#@]+$/i.test(url))
+            throw new Error("\uc0ac\uc774\ud2b8 \uc8fc\uc18c\ub294 https://kr.xchina.co \ucc98\ub7fc \uacbd\ub85c\u00b7\ucffc\ub9ac\u00b7\uc778\uc99d \uc815\ubcf4 \uc5c6\ub294 http(s) \uc8fc\uc18c\uc5ec\uc57c \ud569\ub2c8\ub2e4.");
+        return url;
+    }
+
+    getHeaders(url) {
+        // \uc571\uc740 \uba54\ud0c0\ub370\uc774\ud130\uc758 baseUrl \ub85c \uc774 \uba54\uc11c\ub4dc\ub97c \ubd80\ub978\ub2e4(\ud45c\uc9c0\u00b7\uc0ac\uc9c4 \uc694\uccad\uc5d0\ub3c4 \uc774 \ud5e4\ub354\ub97c \uc4f4\ub2e4).
+        // \uc0ac\uc774\ud2b8 \uc8fc\uc18c \uc124\uc815\uc774 \uc774\uaca8\uc57c \ud558\uace0, \uc774\ubbf8\uc9c0 CDN \uc774 \uc694\uad6c\ud558\ub294 Accept \ud5e4\ub354\ub97c \ud568\uaed8 \ubcf4\ub0b8\ub2e4.
+        const m = /^https?:\/\/[^\/?#]+/i.exec(url || "");
+        const origin = m ? m[0] : "";
+        return {
+            "User-Agent": USER_AGENT,
+            "Referer": (!origin || origin === this.source.baseUrl ? this.baseUrl : origin) + "/",
+            "Accept": IMAGE_ACCEPT
+        };
+    }
+
+    getSourcePreferences() {
+        return [{
+            key: "base_url",
+            editTextPreference: {
+                title: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
+                summary: "\ube44\uc6cc \ub450\uba74 \uae30\ubcf8 \uc8fc\uc18c(https://kr.xchina.co)\ub97c \uc501\ub2c8\ub2e4",
+                value: "", dialogTitle: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
+                dialogMessage: "\uc608: https://kr.xchina.co"
+            }
+        }];
+    }
+
+    // --- _xcs \ucfe0\ud0a4 ----------------------------------------------------------
+
+    cookieValue() {
+        if (this._xcs) return this._xcs;
+        try {
+            const v = String(new SharedPreferences().getString(XCS_KEY, "") || "").trim();
+            if (v) this._xcs = v;
+            return this._xcs || "";
+        } catch (e) { return ""; }
+    }
+
+    // \uc751\ub2f5\uc758 Set-Cookie \uc5d0\uc11c _xcs \uac12\ub9cc \uaebc\ub0b4 \uae30\uc5b5\ud55c\ub2e4. \ub2e4\ub978 \ucfe0\ud0a4\u00b7\ub2e4\ub978 \ud638\uc2a4\ud2b8\uc5d0\ub294 \uc4f0\uc9c0 \uc54a\ub294\ub2e4.
+    captureCookies(res) {
+        const headers = res && res.headers;
+        if (!headers) return;
+        let raw = "";
+        for (const k of Object.keys(headers)) {
+            if (String(k).toLowerCase() !== "set-cookie") continue;
+            const v = headers[k];
+            raw += (Array.isArray(v) ? v.join("\n") : String(v || "")) + "\n";
+        }
+        if (!raw) return;
+        const m = /(?:^|[;\s,])_xcs=([^;,\s]+)/.exec(raw);
+        if (!m) return;
+        const v = m[1];
+        if (!v || v === this.cookieValue()) return;
+        this._xcs = v;
+        try { new SharedPreferences().setString(XCS_KEY, v); } catch (e) { /* \uc800\uc7a5\uc744 \ubabb \ud558\uba74 \uc774\ubc88 \uc2e4\ud589\uc5d0\uc11c\ub9cc \uae30\uc5b5\ud55c\ub2e4 */ }
+    }
+
+    pageHeaders() {
+        const h = {
+            "User-Agent": USER_AGENT,
+            "Referer": this.baseUrl + "/",
+            "Accept": HTML_ACCEPT,
+            "Accept-Language": "ko-KR,ko;q=0.9"
+        };
+        const c = this.cookieValue();
+        if (c) h["Cookie"] = "_xcs=" + c;
+        return h;
+    }
+
+    async fetch(path) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+            const res = await this.client.get(absoluteUrl(path, this.baseUrl + "/"), this.pageHeaders());
+            this.captureCookies(res);
+            if (res.statusCode >= 200 && res.statusCode < 300) return res.body;
+            if (![408, 500, 502, 503, 504].includes(res.statusCode) || attempt === 1)
+                throw new Error("\uc0ac\uc774\ud2b8 \uc694\uccad\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4 (HTTP " + res.statusCode + ").");
+            await new Promise(r => setTimeout(r, 1000));
+        }
+    }
+
+    async doc(path) {
+        return new Document(await this.fetch(path));
+    }
+
+    // \ud398\uc774\uc9c0 \uc774\ub3d9 \ud3fc\uc774 \uc54c\ub824 \uc8fc\ub294 "\uc9c0\uae08 \ucabd" \ubc88\ud638. \uc5c6\uc73c\uba74 0.
+    pageCurrent(doc) {
+        for (const f of doc.select("[data-page-jump]")) {
+            const cur = Number(attr(f, "data-current"));
+            if (cur > 0) return cur;
+        }
+        return 0;
+    }
+
+    // \ud654\ubcf4 N\ucabd(N>1)\uc744 \ubc1b\ub294\ub2e4. \ucc98\uc74c \uc628 \ubc29\ubb38\uc790\uc5d0\uac8c\ub294 \uc11c\ubc84\uac00 302(?go=\u2026)\ub85c 1\ucabd \uc548\ub0b4 \ud398\uc774\uc9c0\ub97c \uc8fc\uace0
+    // _xcs \ucfe0\ud0a4\ub294 \uadf8 302 \uc5d0\ub9cc \ubd99\uc5ec \uc8fc\ubbc0\ub85c, 1\ucabd(/photo/<id>)\uc744 \ud55c \ubc88 \ubc1b\uc544 \ucfe0\ud0a4\ub97c \ubc1b\uc740 \ub4a4 \ub2e4\uc2dc \uc694\uccad\ud55c\ub2e4.
+    async page(path, expectedPage) {
+        const pageNo = expectedPage || 1;
+        let doc = new Document(await this.fetch(path));
+        if (pageNo > 1 && this.pageCurrent(doc) !== pageNo) {
+            const id = photoId(path);
+            if (id) await this.fetch("/photo/" + id);
+            doc = new Document(await this.fetch(path));
+            if (this.pageCurrent(doc) !== pageNo)
+                throw new Error("\ud654\ubcf4 " + pageNo + "\ucabd\uc744 \ubd88\ub7ec\uc624\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.");
+        }
+        return doc;
+    }
+
+    // \ubaa9\ub85d \uce74\ub4dc: a.group.block > (\ud45c\uc9c0 img, \uc81c\ubaa9 span.block.truncate, \ubaa8\ub378\u00b7\ud0dc\uadf8 span).
+    // \uad11\uace0 \uce78\uc740 a.group.block \uc774 \uc544\ub2c8\ub77c \uc7a1\ud788\uc9c0 \uc54a\ub294\ub2e4.
+    cards(root) {
+        const list = [], seen = new Set();
+        for (const a of root.select("a.group.block")) {
+            const link = photoPath(attr(a, "href"));
+            if (!link || seen.has(link)) continue;
+            const img = a.selectFirst("img");
+            let name = nodeText(a.selectFirst("span.block.truncate"));
+            if (!name && img) name = clean(attr(img, "alt"));
+            if (!name) continue;
+            seen.add(link);
+            const raw = img ? (attr(img, "src") || attr(img, "data-src")) : "";
+            list.push({ name: name, link: link, imageUrl: resolveImage(raw, this.baseUrl + "/") });
+        }
+        return list;
+    }
+
+    // \ubaa9\ub85d\u00b7\uc0c1\uc138 \uc704\ucabd\uc758 \ud398\uc774\uc9c0 \uc774\ub3d9 \ud3fc\uc774 \ud604\uc7ac \ucabd/\uc804\uccb4 \ucabd\uc744 \uc54c\ub824 \uc900\ub2e4.
+    //   <form data-page-jump data-current="1" data-total="200">
+    // (\uc0c1\uc138\uc758 data-total \uc740 \ud654\ubcf4 \ucabd \uc218, \ubaa9\ub85d\uc758 data-total \uc740 \ubaa9\ub85d \ucabd \uc218\ub2e4.)
+    hasNext(doc, page) {
+        let found = false;
+        for (const f of doc.select("[data-page-jump]")) {
+            const cur = Number(attr(f, "data-current"));
+            const total = Number(attr(f, "data-total"));
+            if (cur > 0 && total > 0) {
+                found = true;
+                if (cur < total) return true;
+            }
+        }
+        if (found) return false;
+        if (attr(doc.selectFirst("a[data-page-next]"), "href") !== "") return true;
+        const next = doc.selectFirst("a[rel='next']");
+        if (next && attr(next, "href")) return true;
+        return false;
+    }
+
+    // \uce74\ub4dc\uac00 \uc5c6\uc744 \ub54c: \uc9c4\uc9dc \ube48 \uacb0\uacfc\uc778\uc9c0, \uc8fc\uc18c\uac00 \ubc14\ub010 \uc548\ub0b4 \ud398\uc774\uc9c0\uc778\uc9c0 \uac00\ub978\ub2e4.
+    frameOk(doc, isSearch) {
+        if (isSearch) return nodeText(doc.selectFirst("h1")).indexOf("\uac80\uc0c9") >= 0;
+        if (doc.select("[data-page-jump]").length) return true;
+        if (attr(doc.selectFirst("a[data-page-next]"), "href") !== "") return true;
+        return attr(doc.selectFirst("a[href='/photos/new']"), "href") !== "";
+    }
+
+    categoryPath(category, page) {
+        const key = category || "latest";
+        let base = "";
+        for (const c of CATEGORIES) if (c[0] === key) base = c[2];
+        if (!base) throw new Error("\uc54c \uc218 \uc5c6\ub294 \ubd84\ub958\uc785\ub2c8\ub2e4.");
+        return page > 1 ? base + "/" + page : base;
+    }
+
+    tagPath(tag, page) {
+        let ok = false;
+        for (const t of TAGS) if (t[0] === tag) ok = true;
+        if (!ok) throw new Error("\uc54c \uc218 \uc5c6\ub294 \ud0dc\uadf8\uc785\ub2c8\ub2e4.");
+        const base = "/photos/tag/" + tag;
+        return page > 1 ? base + "/" + page : base;
+    }
+
+    searchPath(q, page) {
+        const base = "/search?q=" + encodeURIComponent(q) + "&type=photo";
+        return page > 1 ? base + "&page=" + page : base;
+    }
+
+    listing(path, page, isSearch) {
+        if (!Number.isInteger(page) || page < 1) throw new Error("\uc798\ubabb\ub41c \ucabd \ubc88\ud638\uc785\ub2c8\ub2e4.");
+        return this.doc(path).then(doc => {
+            const list = this.cards(doc);
+            if (!list.length && !this.frameOk(doc, isSearch))
+                throw new Error("\uc608\uc0c1\uacfc \ub2e4\ub978 \ud398\uc774\uc9c0\uc785\ub2c8\ub2e4. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uc5c8\ub294\uc9c0 \ud655\uc778\ud558\uc138\uc694.");
+            return { list: list, hasNextPage: list.length > 0 && this.hasNext(doc, page) };
+        });
+    }
+
+    // \uc778\uae30: /photos \uccab \ud654\uba74\uc758 "\uc624\ub298\uc758 \uc778\uae30" \uc139\uc158 12\uac1c. \uc0ac\uc774\ud2b8\uc5d0 \uc774 \uc139\uc158\uc758 \ub2e4\uc74c \ucabd\uc740 \uc5c6\ub2e4.
+    getPopular(page) {
+        if (!Number.isInteger(page) || page < 1) return Promise.reject(new Error("\uc798\ubabb\ub41c \ucabd \ubc88\ud638\uc785\ub2c8\ub2e4."));
+        if (page > 1) return Promise.resolve({ list: [], hasNextPage: false });
+        return this.doc("/photos").then(doc => {
+            let list = [];
+            for (const sec of doc.select("section")) {
+                const h = sec.selectFirst("h2");
+                if (h && clean(h.text) === "\uc624\ub298\uc758 \uc778\uae30") { list = this.cards(sec); break; }
+            }
+            if (!list.length) throw new Error("\uc608\uc0c1\uacfc \ub2e4\ub978 \ud398\uc774\uc9c0\uc785\ub2c8\ub2e4. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uc5c8\ub294\uc9c0 \ud655\uc778\ud558\uc138\uc694.");
+            return { list: list, hasNextPage: false };
+        });
+    }
+
+    getLatestUpdates(page) { return this.listing(this.categoryPath("latest", page), page, false); }
+
+    search(query, page, filters) {
+        const q = String(query || "").trim().slice(0, 100);
+        if (q) return this.listing(this.searchPath(q, page), page, true);
+        let category = "latest", tag = "";
+        for (const f of (filters || [])) {
+            if (!f) continue;
+            if (f.type === "category") {
+                const opt = f.values && f.values[f.state];
+                category = (opt && opt.value) || "latest";
+            } else if (f.type === "tag") {
+                const opt = f.values && f.values[f.state];
+                tag = (opt && opt.value) || "";
+            }
+        }
+        if (tag) return this.listing(this.tagPath(tag, page), page, false);
+        return this.listing(this.categoryPath(category, page), page, false);
+    }
+
+    getFilterList() {
+        const tagValues = [{ type_name: "SelectOption", name: "\uc120\ud0dd \uc548 \ud568", value: "" }];
+        for (const t of TAGS) tagValues.push({ type_name: "SelectOption", name: t[1], value: t[0] });
+        return [
+            { type_name: "HeaderFilter", name: "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uba74 \uc544\ub798 \ud544\ud130\ub294 \ubb34\uc2dc\ub429\ub2c8\ub2e4." },
+            {
+                type_name: "SelectFilter", type: "category", name: "\ubd84\ub958", state: 0,
+                values: CATEGORIES.map(c => ({ type_name: "SelectOption", name: c[1], value: c[0] }))
+            },
+            {
+                type_name: "SelectFilter", type: "tag", name: "\ud0dc\uadf8", state: 0,
+                values: tagValues
+            }
+        ];
+    }
+
+    // \uc0c1\uc138: \uc81c\ubaa9(h1), \ubaa8\ub378\u00b7\uc2dc\ub9ac\uc988\u00b7\ud0dc\uadf8 \ub9c1\ud06c, \uc0ac\uc9c4 \uc218(\uc608: "20P + 1V"), \uac8c\uc2dc\uc77c([YYYY-MM-DD]),
+    // \ub3d9\uc601\uc0c1 \ud3ec\ud568 \uc5ec\ubd80(data-inline-videos), \ucabd \ub098\ub214(data-page-jump \uc758 data-total).
+    async getDetail(url) {
+        const path = photoPath(url);
+        if (!path) throw new Error("\uc798\ubabb\ub41c \ud654\ubcf4 \uc8fc\uc18c\uc785\ub2c8\ub2e4.");
+        const doc = await this.page(path, 1);
+        // selectFirst \ub294 \ubabb \ucc3e\uc73c\uba74 \ube48 \uaecd\ub370\uae30 Element \ub97c \uc8fc\ubbc0\ub85c class \uc18d\uc131\uc73c\ub85c \ucc3e\uc558\ub294\uc9c0 \uac00\ub978\ub2e4.
+        const hd = doc.selectFirst("header.card");
+        if (attr(hd, "class").indexOf("card") < 0) throw new Error("\ud654\ubcf4 \uc815\ubcf4\ub97c \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.");
+        const name = nodeText(hd.selectFirst("h1"));
+        if (!name) throw new Error("\ud654\ubcf4 \uc81c\ubaa9\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.");
+        const pageUrl = absoluteUrl(path, this.baseUrl + "/");
+
+        let imageUrl = "";
+        for (const m of doc.select("meta")) {
+            if (attr(m, "property") === "og:image" || attr(m, "name") === "og:image") { imageUrl = attr(m, "content"); break; }
+        }
+        if (!imageUrl) {
+            for (const a of doc.select("a")) {
+                if (attr(a, "href").indexOf("photoShow.html") < 0) continue;
+                const img = a.selectFirst("img");
+                const src = img ? attr(img, "src") : "";
+                if (src) { imageUrl = src; break; }
+            }
+        }
+        imageUrl = resolveImage(imageUrl, pageUrl);
+
+        // \ud5e4\ub354 \uce74\ub4dc \uc548\uc758 \ub9c1\ud06c\ub9cc \ubcf8\ub2e4(\uc0ac\uc774\ud2b8 \uba54\ub274\uc5d0\ub3c4 /photo-series/ \ub9c1\ud06c\uac00 \uc788\uc5b4\uc11c).
+        const models = [], series = [], tags = [];
+        for (const a of hd.select("a[href^='/model/']")) addUnique(models, nodeText(a));
+        for (const a of hd.select("a[href^='/photo-series/']")) {
+            if (attr(a, "href").indexOf("?") >= 0) continue; // "?filter=1" \uac19\uc740 \ubcc0\ud615 \uce69\uc740 \ube80\ub2e4
+            addUnique(series, nodeText(a));
+        }
+        for (const a of hd.select("a[href^='/photos/tag/']")) addUnique(tags, nodeText(a).replace(/^#+/, ""));
+
+        const headerText = clean(hd.text);
+        const dateMatch = /\[(\d{4}-\d{2}-\d{2})\]/.exec(headerText);
+        const dateText = dateMatch ? dateMatch[1] : "";
+
+        // \uc0ac\uc9c4 \uc218 \ud45c\uc2dc: "20P + 1V", "208P" \uac19\uc740 \uce69.
+        let count = "";
+        for (const sp of hd.select("span")) {
+            const t = clean(sp.text);
+            if (/^\d+P(\s*\+\s*\d+V)?$/.test(t)) { count = t; break; }
+        }
+
+        // \ubcf8\ubb38\uc5d0 \ubc15\ud78c \ub3d9\uc601\uc0c1(\uc608: "20P + 1V"): <div data-inline-videos="[{&quot;src&quot;:&quot;\u2026mp4&quot;,\u2026}]">
+        let videos = 0;
+        for (const v of doc.select("[data-inline-videos]")) {
+            const raw = attr(v, "data-inline-videos");
+            if (!raw || raw === "[]") continue;
+            const hits = raw.match(/\.mp4/g);
+            videos += hits ? hits.length : 1;
+        }
+
+        // \ud654\ubcf4 \ucabd \ub098\ub214: 24\uc7a5\uc529 /photo/<id>/2, /photo/<id>/3 \u2026 (\ucabd\ub9c8\ub2e4 "N\ucabd" \ucc55\ud130 \ud558\ub098).
+        let total = 0;
+        for (const f of doc.select("[data-page-jump]")) {
+            const t = Number(attr(f, "data-total"));
+            if (t > total) total = t;
+        }
+        const chapters = [];
+        if (total > 1) {
+            for (let n = 1; n <= total; n++)
+                chapters.push({ name: n + "\ucabd", url: n === 1 ? path : path + "/" + n, dateUpload: null, scanlator: null });
+        } else {
+            chapters.push({ name: "1\ucabd", url: path, dateUpload: null, scanlator: null });
+        }
+
+        const author = models.join(", ");
+        const genre = [];
+        for (const s of series) addUnique(genre, s);
+        for (const t of tags) addUnique(genre, t);
+
+        const summary = [];
+        if (series.length) summary.push("\ubd84\ub958: " + series.join(" \u203a "));
+        if (author) summary.push("\ubaa8\ub378: " + author);
+        if (count) summary.push("\uc0ac\uc9c4: " + count);
+        if (dateText) summary.push("\uac8c\uc2dc\uc77c: " + dateText);
+        if (tags.length) summary.push("\ud0dc\uadf8: " + tags.join(", "));
+        if (videos) summary.push("\ub3d9\uc601\uc0c1: " + videos + "\uac1c");
+        if (chapters.length > 1) summary.push("\ucd1d " + chapters.length + "\ucabd");
+
+        return {
+            name: name,
+            link: path,
+            imageUrl: imageUrl,
+            description: summary.join("\n"),
+            author: author,
+            artist: "",
+            genre: genre,
+            status: 1,
+            chapters: chapters
+        };
+    }
+
+    // \ud654\ubcf4 \ud55c \ucabd\uc758 \uc0ac\uc9c4\ub4e4. \uac24\ub7ec\ub9ac \uce78\uc740 a[href*="photoShow.html"] > img \uc774\uace0
+    // \uc0ac\uc9c4\uc740 https://img.xchina.io/photos/<id>/<\ubc88\ud638>_600x0.webp (600px \ud3ed \ubbf8\ub9ac\ubcf4\uae30)\uc774\ub2e4.
+    // 2026-12-23 \ud655\uc778: \uc6d0\ubcf8 \ud06c\uae30 URL \uaddc\uce59(00001.webp, _0x0, _1800x0)\uc740 \uc5c6\uac70\ub098 \uc774\ubbf8\uc9c0\uac00 \uc544\ub2c8\uc5b4\uc11c
+    // \ud398\uc774\uc9c0\uac00 \uc2e4\uc81c\ub85c \uc8fc\ub294 600x0.webp \uc8fc\uc18c\ub97c \uadf8\ub300\ub85c \uc4f4\ub2e4.
+    async getPageList(url) {
+        const path = photoPath(url);
+        if (!path) throw new Error("\uc798\ubabb\ub41c \ud654\ubcf4 \uc8fc\uc18c\uc785\ub2c8\ub2e4.");
+        const part = photoPage(url);
+        const full = part > 1 ? path + "/" + part : path;
+        const doc = await this.page(full, part);
+        const pageUrl = absoluteUrl(full, this.baseUrl + "/");
+        const headers = { "User-Agent": USER_AGENT, "Referer": pageUrl, "Accept": IMAGE_ACCEPT };
+        const pages = [], seen = new Set();
+        for (const a of doc.select("a")) {
+            if (attr(a, "href").indexOf("photoShow.html") < 0) continue;
+            for (const img of a.select("img")) {
+                let src = attr(img, "src");
+                if (!src || /^(data|blob):/i.test(src)) src = attr(img, "data-src");
+                if (!src || /^(data|blob):/i.test(src)) continue;
+                if (src.indexOf("/photos/") < 0) continue;
+                let abs;
+                try { abs = absoluteUrl(src, pageUrl); } catch (e) { continue; }
+                if (seen.has(abs)) continue;
+                seen.add(abs);
+                pages.push({ url: abs, headers: headers });
+            }
+        }
+        if (!pages.length) throw new Error("\uc774 \ucabd\uc5d0\uc11c \uc0ac\uc9c4\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.");
+        return pages;
+    }
+}
