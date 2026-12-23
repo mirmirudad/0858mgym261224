@@ -1,0 +1,47 @@
+[
+  {
+    "id": 792057029,
+    "name": "4KHD",
+    "lang": "ko",
+    "baseUrl": "https://www.4khd.com",
+    "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/a.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 0,
+    "isManga": true,
+    "isNsfw": true,
+    "hasCloudflare": false,
+    "notes": "국내 통신사 회선에서 차단된 이력이 있는 사이트입니다. 목록이나 사진이 안 열리면 앱 설정의 'SNI 파편화'를 켜거나 이 확장의 출구 노드를 골라 보세요. 사진은 pic.4khd.com(→googleusercontent.com)에서 불러옵니다.",
+    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/m/a.js?v=0.1.0"
+  },
+  {
+    "id": 966794602,
+    "name": "xChina",
+    "lang": "ko",
+    "baseUrl": "https://kr.xchina.co",
+    "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/b.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 1,
+    "isManga": false,
+    "isNsfw": true,
+    "hasCloudflare": false,
+    "notes": "한국어판 kr.xchina.co의 성인(NSFW) 동영상 확장입니다. 영상은 HLS(m3u8, AES-128) 스트림이고 재생할 때 페이지 Referer와 모바일 Chrome UA가 필요합니다. 목록·영상이 열리지 않으면 앱의 HLS 프록시와 네트워크 설정을 확인하세요.",
+    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/a/b.js?v=0.1.0"
+  },
+  {
+    "id": 816914149,
+    "name": "xChina 화보",
+    "lang": "ko",
+    "baseUrl": "https://kr.xchina.co",
+    "iconUrl": "https://yongho28.github.io/8300b5xsgi5r/i/c.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 0,
+    "isManga": true,
+    "isNsfw": true,
+    "hasCloudflare": false,
+    "notes": "한국어판 kr.xchina.co의 성인(NSFW) 화보(사진 갤러리) 확장입니다. 표지·사진은 img.xchina.io 에서 불러오며 이미지 Accept 헤더가 필요해 getHeaders에 넣어 두었습니다. 사진이 안 보이면 앱의 네트워크 설정을 확인하세요.",
+    "sourceCodeUrl": "https://yongho28.github.io/8300b5xsgi5r/m/c.js?v=0.1.0"
+  }
+]
