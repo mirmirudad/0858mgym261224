@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "ko",
     "baseUrl": "https://kr.xchina.co",
     "iconUrl": "https://example.invalid/xchina/icon/xchina.png",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 1,
     "isManga": false,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "\ud55c\uad6d\uc5b4\ud310 kr.xchina.co\uc758 \uc131\uc778(NSFW) \ub3d9\uc601\uc0c1 \ud655\uc7a5\uc785\ub2c8\ub2e4. \uc601\uc0c1\uc740 HLS(m3u8, AES-128) \uc2a4\ud2b8\ub9bc\uc774\uace0 \uc7ac\uc0dd\ud560 \ub54c \ud398\uc774\uc9c0 Referer\uc640 \ubaa8\ubc14\uc77c Chrome UA\uac00 \ud544\uc694\ud569\ub2c8\ub2e4. \ubaa9\ub85d\u00b7\uc0c1\uc138 \uc694\uccad\uc774 HTTP 403(Cloudflare \ubd07 \uac80\uc0ac)\uc73c\ub85c \ub9c9\ud788\uba74 \uc571\uc758 WebView\ub85c \ud55c \ubc88 \ub354 \ubd88\ub7ec\uc635\ub2c8\ub2e4. WebView\ub294 cf_clearance \ucfe0\ud0a4\ub97c \uc800\uc7a5\ud558\uc9c0 \uc54a\uc73c\ubbc0\ub85c 403\uc774 \uacc4\uc18d\ub418\uba74 \uc571 \uc124\uc815\uc758 \ucd9c\uad6c \ub178\ub4dc\ub098 VPN\uc744 \uc0ac\uc6a9\ud558\uace0, \uc601\uc0c1\u00b7\uc7ac\uc0dd \ubaa9\ub85d \uc694\uccad\ub3c4 \uac19\uc740 \uc774\uc720\ub85c \ub9c9\ud788\uba74 \ucd9c\uad6c \ub178\ub4dc/VPN\uc774 \ud544\uc694\ud569\ub2c8\ub2e4. \ubaa9\ub85d\u00b7\uc601\uc0c1\uc774 \uc5f4\ub9ac\uc9c0 \uc54a\uc73c\uba74 \uc571\uc758 HLS \ud504\ub85d\uc2dc\uc640 \ub124\ud2b8\uc6cc\ud06c \uc124\uc815\uc744 \ud655\uc778\ud558\uc138\uc694."
+    "notes": "\ud55c\uad6d\uc5b4\ud310 kr.xchina.co\uc758 \uc131\uc778(NSFW) \ub3d9\uc601\uc0c1 \ud655\uc7a5\uc785\ub2c8\ub2e4. \uc601\uc0c1\uc740 HLS(m3u8, AES-128) \uc2a4\ud2b8\ub9bc\uc774\uace0 \uc7ac\uc0dd\ud560 \ub54c \ud398\uc774\uc9c0 Referer\uc640 \ubaa8\ubc14\uc77c Chrome UA\uac00 \ud544\uc694\ud569\ub2c8\ub2e4. 0.1.2\uc5d0\uc11c \uc601\uc0c1 \uc7ac\uc0dd \ubaa9\ub85d\u00b7\ud0a4\u00b7\uc138\uadf8\uba3c\ud2b8 \uc694\uccad(Video.headers)\uc5d0 \ube0c\ub77c\uc6b0\uc800 \uc11c\ube0c\ub9ac\uc18c\uc2a4 \ud5e4\ub354(Sec-CH-UA*\u00b7Sec-Fetch-Dest: empty\u00b7Sec-Fetch-Mode: cors\u00b7Sec-Fetch-Site: same-origin\u00b7Origin)\ub97c \ucd94\uac00\ud588\uc2b5\ub2c8\ub2e4. \ubaa9\ub85d\u00b7\uc0c1\uc138 \uc694\uccad\uc774 HTTP 403(Cloudflare \ubd07 \uac80\uc0ac)\uc73c\ub85c \ub9c9\ud788\uba74 \uc571\uc758 WebView\ub85c \ud55c \ubc88 \ub354 \ubd88\ub7ec\uc635\ub2c8\ub2e4. WebView\ub294 cf_clearance \ucfe0\ud0a4\ub97c \uc800\uc7a5\ud558\uc9c0 \uc54a\uc73c\ubbc0\ub85c 403\uc774 \uacc4\uc18d\ub418\uba74 \uc571 \uc124\uc815\uc758 \ucd9c\uad6c \ub178\ub4dc\ub098 VPN\uc744 \uc0ac\uc6a9\ud558\uace0, 0.1.2\uc5d0\uc11c\ub3c4 Cloudflare\uac00 HLS \ud504\ub85d\uc2dc \uc694\uccad\uc744 \ub9c9\uc73c\uba74 \ucd9c\uad6c \ub178\ub4dc/VPN\uc774 \ud544\uc694\ud569\ub2c8\ub2e4. \ubaa9\ub85d\u00b7\uc601\uc0c1\uc774 \uc5f4\ub9ac\uc9c0 \uc54a\uc73c\uba74 \uc571\uc758 HLS \ud504\ub85d\uc2dc\uc640 \ub124\ud2b8\uc6cc\ud06c \uc124\uc815\uc744 \ud655\uc778\ud558\uc138\uc694."
 }];
 
 // \uc778\uc571 \ucf54\ub4dc \ud3b8\uc9d1\uae30\ub85c \ub9cc\ub4e0 \uc18c\uc2a4\ub294 index.json \uba54\ud0c0\ub370\uc774\ud130(baseUrl \ub4f1)\uac00 \ube44\uc5b4 \uc788\uc744 \uc218 \uc788\uc5b4,
@@ -152,6 +152,27 @@ class DefaultExtension extends MProvider {
             "Sec-Fetch-Mode": "navigate",
             "Sec-Fetch-Site": "none",
             "Sec-Fetch-User": "?1"
+        };
+    }
+
+    // HLS \uc7ac\uc0dd \ubaa9\ub85d\u00b7\ubcc0\ud615\u00b7\ud0a4\u00b7\uc138\uadf8\uba3c\ud2b8(CDN)\uc6a9 \ud5e4\ub354. \uc2e4\uc81c \ud398\uc774\uc9c0 \ud50c\ub808\uc774\uc5b4\uc758 fetch/XHR \uc11c\ube0c\ub9ac\uc18c\uc2a4
+    // \uc694\uccad\uacfc \uac19\uc740 \uc870\ud569\uc774\ub2e4(\ubb38\uc11c \uc774\ub3d9\uc6a9\uc778 Sec-Fetch-User\u00b7Upgrade-Insecure-Requests \ub294 \ube60\uc9c0\uace0
+    // Sec-Fetch-Dest: empty / Mode: cors \uac00 \ub4e4\uc5b4\uac04\ub2e4).
+    // Cloudflare \ub97c \uac70\uce58\ub294 \uacf3\uc740 kr.xchina.co(\uc7ac\uc0dd \ubaa9\ub85d\u00b7\ud0a4)\ubfd0\uc774\uace0 cdn.xchina.download \uc138\uadf8\uba3c\ud2b8\ub294
+    // nginx \ub77c, \uac19\uc740 \ucd9c\ucc98 \uc694\uccad \uae30\uc900\uc73c\ub85c Referer \ub294 \uc601\uc0c1 \ud398\uc774\uc9c0 URL, Sec-Fetch-Site \ub294 same-origin.
+    hlsHeaders(pageUrl) {
+        return {
+            "User-Agent": USER_AGENT,
+            "Referer": pageUrl,
+            "Origin": this.baseUrl,
+            "Accept": "*/*",
+            "Accept-Language": ACCEPT_LANGUAGE,
+            "Sec-CH-UA": SEC_CH_UA,
+            "Sec-CH-UA-Mobile": "?1",
+            "Sec-CH-UA-Platform": "\"Android\"",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "same-origin"
         };
     }
 
@@ -497,8 +518,8 @@ class DefaultExtension extends MProvider {
         const part = pm ? Number(pm[1]) : 1;
         const doc = await this.doc(path);
         const pageUrl = absoluteUrl(path, this.baseUrl + "/");
-        // HLS \uc7ac\uc0dd \ubaa9\ub85d\u00b7\ud0a4\u00b7\uc138\uadf8\uba3c\ud2b8(CDN)\uc6a9 \ud5e4\ub354. \ubb38\uc11c \uc774\ub3d9\uc6a9 Sec-Fetch-* \ub294 \ub123\uc9c0 \uc54a\ub294\ub2e4.
-        const headers = { "User-Agent": USER_AGENT, "Referer": pageUrl, "Accept": "*/*", "Accept-Language": ACCEPT_LANGUAGE };
+        // HLS \uc7ac\uc0dd \ubaa9\ub85d\u00b7\ud0a4\u00b7\uc138\uadf8\uba3c\ud2b8(CDN)\uc6a9 \ud5e4\ub354. \ube0c\ub77c\uc6b0\uc800 \uc11c\ube0c\ub9ac\uc18c\uc2a4 \uc694\uccad\uacfc \uac19\uc740 Sec-Fetch-*\u00b7Sec-CH-UA*.
+        const headers = this.hlsHeaders(pageUrl);
 
         let src = "";
         const box = doc.selectFirst("#xv-parts");
