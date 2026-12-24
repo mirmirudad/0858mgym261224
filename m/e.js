@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "en",
     "baseUrl": "https://hotnakedwomen.com",
     "iconUrl": "https://example.invalid/nakedpics/icon/nakedpics.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "hotnakedwomen.com(NakedPics)\uc758 \uc131\uc778(NSFW) \ub204\ub4dc \uc0ac\uc9c4 \uac24\ub7ec\ub9ac \ud655\uc7a5\uc785\ub2c8\ub2e4. \ubaa9\ub85d\uc740 \uc0ac\uc774\ud2b8\uac00 \uc4f0\ub294 JSON \uc5d4\ub4dc\ud3ec\uc778\ud2b8(/recent/, /popular/, /search/<q>/, /<\ud0dc\uadf8>/ + ?cat=\u2026&limit=&offset=)\ub85c \ubd88\ub7ec\uc624\uace0, \uac24\ub7ec\ub9ac \uc0c1\uc138\uc758 1280px \uc6d0\ubcf8 \uc0ac\uc9c4\uc744 \uc21c\uc11c\ub300\ub85c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4. 2026-12-24 \uae30\uc900 \ud655\uc7a5 \uc791\uc5c5 \uc11c\ubc84(\ubbf8\uad6d AWS)\uc5d0\uc11c\ub294 \uc0ac\uc774\ud2b8\uac00 HTTP 403(Angie)\ub85c \uc811\uc18d\uc744 \uac70\ubd80\ud574 \uc11c\ubc84 \ub77c\uc774\ube0c \ud655\uc778\uc744 \ubabb \ud588\uace0, \uc77c\ubcf8 \uacbd\uc720 \ube0c\ub77c\uc6b0\uc800\ub85c \uc2e4\uc81c \ud398\uc774\uc9c0\u00b7JSON \uad6c\uc870\ub97c \ud655\uc778\ud574 \uc791\uc131\ud588\uc2b5\ub2c8\ub2e4. \uc571\uc5d0\uc11c 403\uc774 \ub728\uac70\ub098 \ubaa9\ub85d\uc774 \uc548 \uc5f4\ub9ac\uba74 \uc571 \uc124\uc815\uc758 '\ucd9c\uad6c \ub178\ub4dc'(\ub610\ub294 VPN)\ub97c \ucf1c \uc8fc\uc138\uc694. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uba74 \uc18c\uc2a4 \uc124\uc815\uc758 '\uc0ac\uc774\ud2b8 \uc8fc\uc18c'\ub97c \ubc14\uafd4 \uc8fc\uc138\uc694."
+    "notes": "hotnakedwomen.com(NakedPics)\uc758 \uc131\uc778(NSFW) \ub204\ub4dc \uc0ac\uc9c4 \uac24\ub7ec\ub9ac \ud655\uc7a5\uc785\ub2c8\ub2e4. \ubaa9\ub85d\uc740 \uc0ac\uc774\ud2b8\uac00 \uc4f0\ub294 JSON \uc5d4\ub4dc\ud3ec\uc778\ud2b8(/recent/, /popular/, /search/<q>/, /<\ud0dc\uadf8>/ + ?cat=\u2026&limit=&offset=)\ub85c \ubd88\ub7ec\uc624\uace0, \uac24\ub7ec\ub9ac \uc0c1\uc138\uc758 1280px \uc6d0\ubcf8 \uc0ac\uc9c4\uc744 \uc21c\uc11c\ub300\ub85c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4. 2026-12-24 \uae30\uc900 \ud655\uc7a5 \uc791\uc5c5 \uc11c\ubc84(\ubbf8\uad6d AWS)\uc5d0\uc11c\ub294 \uc0ac\uc774\ud2b8\uac00 HTTP 403(Angie)\ub85c \uc811\uc18d\uc744 \uac70\ubd80\ud574 \uc11c\ubc84 \ub77c\uc774\ube0c \ud655\uc778\uc744 \ubabb \ud588\uace0, \uc77c\ubcf8 \uacbd\uc720 \ube0c\ub77c\uc6b0\uc800\ub85c \uc2e4\uc81c \ud398\uc774\uc9c0\u00b7JSON \uad6c\uc870\ub97c \ud655\uc778\ud574 \uc791\uc131\ud588\uc2b5\ub2c8\ub2e4. \uc571\uc5d0\uc11c 403\uc774 \ub728\uac70\ub098 \ubaa9\ub85d\uc774 \uc548 \uc5f4\ub9ac\uba74 \uc571 \uc124\uc815\uc758 '\ucd9c\uad6c \ub178\ub4dc'(\ub610\ub294 VPN)\ub97c \ucf1c \uc8fc\uc138\uc694. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uba74 \uc18c\uc2a4 \uc124\uc815\uc758 '\uc0ac\uc774\ud2b8 \uc8fc\uc18c'\ub97c \ubc14\uafd4 \uc8fc\uc138\uc694. 0.1.1\uc5d0\uc11c\ub294 \uc18c\uc2a4 \uc124\uc815\uc5d0 '\uae30\ubcf8 \uce74\ud14c\uace0\ub9ac'(\ucd5c\uc2e0\u00b7\uc778\uae30 \ud0ed\uc5d0 \ubcf4\uc5ec\uc904 \ubd84\ub958)\uc640 '\uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac'(\uc27c\ud45c\ub85c \uad6c\ubd84\ud55c \uc2ac\ub7ec\uadf8)\ub97c \ucd94\uac00\ud574, \uace0\ub978 \ubd84\ub958\ub97c \ucd5c\uc2e0\u00b7\uc778\uae30 \ud0ed\uc5d0\uc11c \ubc14\ub85c \ubcf4\uc5ec\uc8fc\uace0 \uac80\uc0c9 \ud544\ud130\uc5d0\uc11c\ub3c4 \uc0ac\uc6a9\uc790 \uc815\uc758 \uc2ac\ub7ec\uadf8\ub97c \uace0\ub97c \uc218 \uc788\uc2b5\ub2c8\ub2e4."
 }];
 
 // \ud30c\uc77c \uc704 \ud5e4\ub354\uc758 baseUrl \ud558\ub098\ub9cc \uae30\ubcf8 \uc8fc\uc18c\ub85c \ub454\ub2e4(\uc778\uc571 \ud3b8\uc9d1\uae30\uac00 \ub9cc\ub4e0 \uc18c\uc2a4\ub294 index.json \uba54\ud0c0\ub370\uc774\ud130\uac00 \ub2e4\ub97c \uc218 \uc788\ub2e4).
@@ -148,6 +148,27 @@ function titleFromSlug(path) {
     return s.replace(/\b[a-z]/g, c => c.toUpperCase());
 }
 
+// \uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac \uc124\uc815(custom_categories) \ud30c\uc2f1: \uc27c\ud45c\u00b7\uc904\ubc14\uafc8\u00b7\uc138\ubbf8\ucf5c\ub860\uc73c\ub85c \uad6c\ubd84\ud55c \uc2ac\ub7ec\uadf8.
+//  - \uc608: "korean, uniform" \u2192 ["korean", "uniform"]
+//  - \ub300\ubb38\uc790\u00b7\uc55e\ub4a4 \uacf5\ubc31\u00b7\uc804\uccb4 \uc8fc\uc18c(https://hotnakedwomen.com/uniform/)\u00b7\uc55e\ub4a4 \uc2ac\ub798\uc2dc\ub294 \uc2ac\ub7ec\uadf8\ub85c \ub2e4\ub4ec\uace0,
+//    \uc2ac\ub7ec\uadf8\ub85c \uc4f8 \uc218 \uc5c6\ub294 \uac12(\ube48 \uac12, 40\uc790 \ucd08\uacfc)\uc740 \ubc84\ub9b0\ub2e4.
+function parseCustomSlugs(raw) {
+    const out = [];
+    const parts = String(raw === undefined || raw === null ? "" : raw).split(/[,;\n\r]+/);
+    for (const part of parts) {
+        let s = clean(part).toLowerCase();
+        if (!s) continue;
+        s = s.replace(/^https?:\/\/[^\/\s]+/i, "");
+        s = s.split("?")[0].split("#")[0];
+        s = s.replace(/^\/+|\/+$/g, "");
+        if (s.indexOf("/") >= 0) s = s.split("/").filter(Boolean).pop() || "";
+        s = s.replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "");
+        if (!s || s.length > 40) continue;
+        if (out.indexOf(s) < 0) out.push(s);
+    }
+    return out;
+}
+
 class DefaultExtension extends MProvider {
     get supportsLatest() { return true; }
 
@@ -229,16 +250,83 @@ class DefaultExtension extends MProvider {
         return "\uc0ac\uc774\ud2b8\uac00 \uc774 \ub124\ud2b8\uc6cc\ud06c\uc758 \uc811\uc18d\uc744 \uac70\ubd80\ud588\uc2b5\ub2c8\ub2e4 (HTTP " + status + "). \uc571 \uc124\uc815\uc758 \ucd9c\uad6c \ub178\ub4dc\ub098 VPN\uc744 \ucf1c \uc8fc\uc138\uc694.";
     }
 
+    // \ub0b4\uc7a5 CATEGORIES \ub4a4\uc5d0 \uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac(pref: custom_categories)\ub97c \ubd99\uc778 \ubaa9\ub85d.
+    customCategories() {
+        const out = [];
+        for (const s of parseCustomSlugs(this.pref("custom_categories"))) {
+            let builtin = false;
+            for (const c of CATEGORIES) if (c[0] === s) { builtin = true; break; }
+            if (builtin) continue;
+            if (out.length >= 40) break;
+            out.push([s, s]);
+        }
+        return out;
+    }
+
+    categories() { return CATEGORIES.concat(this.customCategories()); }
+
+    // \uac12(\uc2ac\ub7ec\uadf8)\uc774 \ub0b4\uc7a5/\uc0ac\uc6a9\uc790 \uc815\uc758 \ubd84\ub958\uc5d0 \uc788\ub294\uc9c0 \ud655\uc778\ud574 \uc815\uaddc\ud654\ub41c \uc2ac\ub7ec\uadf8\ub97c \ub3cc\ub824\uc900\ub2e4. \ubaa8\ub974\ub294 \uac12\uc774\uba74 "".
+    normalizeCategory(value) {
+        const v = clean(value).toLowerCase();
+        if (!v) return "";
+        for (const c of this.categories()) if (c[0] === v) return c[0];
+        return "";
+    }
+
+    // \uc18c\uc2a4 \uc124\uc815 default_category \uc758 \uc720\ud6a8\ud55c \uac12. \ube44\uc5b4 \uc788\uac70\ub098 \ubaa8\ub974\ub294 \uac12\uc774\uba74 "recent"(\ucd5c\uc2e0) \ub85c \uc548\uc804\ud558\uac8c \ud3f4\ubc31.
+    defaultCategory() {
+        return this.normalizeCategory(this.pref("default_category")) || "recent";
+    }
+
+    // \ubd84\ub958 \u2192 \ubaa9\ub85d \uc9c8\uc758. recent/popular \ub294 \uc804\uc6a9 \uacbd\ub85c, \ub098\uba38\uc9c0(\ub0b4\uc7a5\u00b7\uc0ac\uc6a9\uc790 \uc815\uc758)\ub294 /<\uc2ac\ub7ec\uadf8>/?cat=<\uc2ac\ub7ec\uadf8>.
+    queryForCategory(category, page) {
+        const cat = this.normalizeCategory(category) || "recent";
+        if (cat === "popular") return this.apiQuery("/popular/", "popular", page);
+        if (cat === "recent") return this.apiQuery("/recent/", "recent", page);
+        return this.categoryPath(cat, page);
+    }
+
     getSourcePreferences() {
-        return [{
-            key: "base_url",
-            editTextPreference: {
-                title: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
-                summary: "\ube44\uc6cc \ub450\uba74 \uae30\ubcf8 \uc8fc\uc18c(https://hotnakedwomen.com)\ub97c \uc501\ub2c8\ub2e4",
-                value: "", dialogTitle: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
-                dialogMessage: "\uc608: https://hotnakedwomen.com"
+        const values = [], entries = [];
+        const saved = this.normalizeCategory(this.pref("default_category"));
+        let idx = 0;
+        for (const c of this.categories()) {
+            if (values.indexOf(c[0]) >= 0) continue;
+            if (c[0] === saved) idx = values.length;
+            values.push(c[0]);
+            entries.push(c[1]);
+        }
+        return [
+            {
+                key: "base_url",
+                editTextPreference: {
+                    title: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
+                    summary: "\ube44\uc6cc \ub450\uba74 \uae30\ubcf8 \uc8fc\uc18c(https://hotnakedwomen.com)\ub97c \uc501\ub2c8\ub2e4",
+                    value: "", dialogTitle: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
+                    dialogMessage: "\uc608: https://hotnakedwomen.com"
+                }
+            },
+            {
+                key: "default_category",
+                listPreference: {
+                    title: "\uae30\ubcf8 \uce74\ud14c\uace0\ub9ac",
+                    summary: "%s",
+                    valueIndex: idx,
+                    entries: entries,
+                    entryValues: values
+                }
+            },
+            {
+                key: "custom_categories",
+                editTextPreference: {
+                    title: "\uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac",
+                    summary: "\uc27c\ud45c\ub85c \uad6c\ubd84\ud55c \uc2ac\ub7ec\uadf8 (\uc608: korean, uniform). \uac80\uc0c9 \ud544\ud130\uc640 \uae30\ubcf8 \uce74\ud14c\uace0\ub9ac\uc5d0\uc11c \uace0\ub97c \uc218 \uc788\uc2b5\ub2c8\ub2e4",
+                    value: this.pref("custom_categories"),
+                    dialogTitle: "\uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac",
+                    dialogMessage: "NakedPics \ud0dc\uadf8 \uc2ac\ub7ec\uadf8\ub97c \uc27c\ud45c(,)\ub85c \uad6c\ubd84\ud574 \uc801\uc73c\uc138\uc694. \uc608: korean, uniform"
+                }
             }
-        }];
+        ];
     }
 
     // HTML \ubb38\uc11c \uc694\uccad. 403 \uc740 \ucd9c\uad6c \ub178\ub4dc/VPN \uc548\ub0b4, 404 \ub294 \uc5c6\ub294 \uac24\ub7ec\ub9ac \uc548\ub0b4.
@@ -329,9 +417,16 @@ class DefaultExtension extends MProvider {
         return this.apiQuery("/search/" + seg + "/", q, page);
     }
 
-    getPopular(page) { return this.listing(this.apiQuery("/popular/", "popular", page), page); }
+    // \uae30\ubcf8\uac12(recent)\uc77c \ub54c \uc778\uae30 \ud0ed\uc740 \uc6d0\ub798 \uc778\uae30 \ubaa9\ub85d\uc744 \ubcf4\uc5ec\uc900\ub2e4. \uae30\ubcf8 \uce74\ud14c\uace0\ub9ac\ub97c \uace0\ub974\uba74 \uadf8 \ubd84\ub958\ub97c \ubcf4\uc5ec\uc900\ub2e4.
+    getPopular(page) {
+        const cat = this.defaultCategory();
+        if (cat === "recent") return this.listing(this.apiQuery("/popular/", "popular", page), page);
+        return this.listing(this.queryForCategory(cat, page), page);
+    }
 
-    getLatestUpdates(page) { return this.listing(this.apiQuery("/recent/", "recent", page), page); }
+    getLatestUpdates(page) {
+        return this.listing(this.queryForCategory(this.defaultCategory(), page), page);
+    }
 
     search(query, page, filters) {
         if (!Number.isInteger(page) || page < 1) return Promise.reject(new Error("\uc798\ubabb\ub41c \ucabd \ubc88\ud638\uc785\ub2c8\ub2e4."));
@@ -343,12 +438,7 @@ class DefaultExtension extends MProvider {
             const opt = f.values && f.values[f.state];
             category = (opt && opt.value) || "recent";
         }
-        let ok = false;
-        for (const c of CATEGORIES) if (c[0] === category) ok = true;
-        if (!ok) category = "recent";
-        if (category === "popular") return this.listing(this.apiQuery("/popular/", "popular", page), page);
-        if (category === "recent") return this.listing(this.apiQuery("/recent/", "recent", page), page);
-        return this.listing(this.categoryPath(category, page), page);
+        return this.listing(this.queryForCategory(category, page), page);
     }
 
     getFilterList() {
@@ -356,7 +446,7 @@ class DefaultExtension extends MProvider {
             { type_name: "HeaderFilter", name: "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uba74 \uc544\ub798 \ubd84\ub958\ub294 \ubb34\uc2dc\ub429\ub2c8\ub2e4." },
             {
                 type_name: "SelectFilter", type: "category", name: "\ubd84\ub958", state: 0,
-                values: CATEGORIES.map(c => ({ type_name: "SelectOption", name: c[1], value: c[0] }))
+                values: this.categories().map(c => ({ type_name: "SelectOption", name: c[1], value: c[0] }))
             }
         ];
     }

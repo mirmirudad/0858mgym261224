@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "ja",
     "baseUrl": "https://jjgirls.com",
     "iconUrl": "https://example.invalid/jjgirls/icon/jjgirls.png",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "jjgirls.com(JJGirls, \uc77c\ubcf8 AV \uc0ac\uc9c4 \uc0ac\uc774\ud2b8)\uc758 \uc131\uc778(NSFW) \uc0ac\uc9c4 \uac24\ub7ec\ub9ac \ud655\uc7a5\uc785\ub2c8\ub2e4. \ubaa9\ub85d\uc740 /archive/<\ucabd> \uc544\uce74\uc774\ube0c\uc640 /match.php?model=<\uac80\uc0c9\uc5b4> \uac80\uc0c9\uc744 \uc4f0\uace0, \uac24\ub7ec\ub9ac \uc0c1\uc138\uc758 \uc6d0\ubcf8 JPG(\uc608: 851\u00d71220, \uac24\ub7ec\ub9ac\uc5d0 \ub530\ub77c 10~80\uc7a5)\ub97c \ud30c\uc77c \ubc88\ud638 \uc21c\uc11c\ub300\ub85c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4. \uc0ac\uc774\ud2b8\uc5d0 \uc778\uae30 \ubaa9\ub85d\uc774 \ub530\ub85c \uc5c6\uc5b4 \uc778\uae30 \ud0ed\ub3c4 \ucd5c\uc2e0 \uc544\uce74\uc774\ube0c\ub97c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4(0.1.1). 2026-12-24 \uae30\uc900 \ud655\uc7a5 \uc791\uc5c5 \uc11c\ubc84(\ubbf8\uad6d AWS)\uc5d0\uc11c\ub294 Cloudflare\uac00 \uc774 \ub124\ud2b8\uc6cc\ud06c(ASN)\ub97c \ub9c9\uc544(HTTP 403, error code 1005) \uc11c\ubc84 \ub77c\uc774\ube0c \ud655\uc778\uc744 \ubabb \ud588\uace0, \uc77c\ubcf8 \uacbd\uc720 \ube0c\ub77c\uc6b0\uc800\uc640 \uc544\uce74\uc774\ube0c \ucea1\ucc98\ub85c \uc2e4\uc81c \uad6c\uc870\ub97c \ud655\uc778\ud574 \uc791\uc131\ud588\uc2b5\ub2c8\ub2e4. \uc571\uc5d0\uc11c 403\u00b7\uc5f0\uacb0 \ub04a\uae40\uc774 \ub098\uba74 VPN\uc774\ub098 \uc571 \uc124\uc815\uc758 '\ucd9c\uad6c \ub178\ub4dc'\ub97c \uc0ac\uc6a9\ud558\uc138\uc694. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uba74 \uc18c\uc2a4 \uc124\uc815\uc758 '\uc0ac\uc774\ud2b8 \uc8fc\uc18c'\ub97c \ubc14\uafd4 \uc8fc\uc138\uc694. 0.1.1\uc5d0\uc11c\ub294 \uc81c\ubaa9 h2\uac00 \uc5c6\ub294 TGP\u00b7\uc81c\ud734 \uac24\ub7ec\ub9ac(/cosplay/\u00b7/kogal/\u00b7/asian4you/\u00b7/xjapanese/\u00b7/idols69/\u00b7/jsexnetwork/\u00b7/photo/ \ub4f1)\ub3c4 <title>\uacfc \ud398\uc774\uc9c0 \uc548 \uc0ac\uc9c4 \ub9c1\ud06c\ub85c \uc5f4\ub3c4\ub85d \uace0\ucce4\uc2b5\ub2c8\ub2e4. 0.1.2\uc5d0\uc11c\ub294 \uc77c\ubcf8\uc5b4\uac00 \uae68\uc838 \ub098\uc624\ub358 \ubb38\uc81c\ub97c \uace0\ucce4\uc2b5\ub2c8\ub2e4. \uc0ac\uc774\ud2b8\ub294 HTTP \uc751\ub2f5 \ud5e4\ub354\uc5d0 charset\uc744 \ub123\uc9c0 \uc54a\uace0 HTML\uc758 <meta>\ub85c\ub9cc \uc778\ucf54\ub529\uc744 \uc54c\ub824 \uc8fc\uba70(\ub300\ubd80\ubd84 UTF-8, /xjapanese/ \ub4f1 \uc77c\ubd80 TGP \ud398\uc774\uc9c0\ub294 Shift_JIS), \uc571\uc774 \ubcf8\ubb38\uc744 \ud55c \ubc14\uc774\ud2b8=\ud55c \ubb38\uc790(Latin-1)\ub85c \uc77d\uc5b4 \ub118\uae30\uae30 \ub54c\ubb38\uc5d0 \ud655\uc7a5\uc774 <meta> charset\uc744 \ubcf4\uace0 UTF-8\u00b7Shift_JIS\u00b7EUC-JP\ub85c \uc9c1\uc811 \ub2e4\uc2dc \ub514\ucf54\ub529\ud569\ub2c8\ub2e4."
+    "notes": "jjgirls.com(JJGirls, \uc77c\ubcf8 AV \uc0ac\uc9c4 \uc0ac\uc774\ud2b8)\uc758 \uc131\uc778(NSFW) \uc0ac\uc9c4 \uac24\ub7ec\ub9ac \ud655\uc7a5\uc785\ub2c8\ub2e4. \ubaa9\ub85d\uc740 /archive/<\ucabd> \uc544\uce74\uc774\ube0c\uc640 /match.php?model=<\uac80\uc0c9\uc5b4> \uac80\uc0c9\uc744 \uc4f0\uace0, \uac24\ub7ec\ub9ac \uc0c1\uc138\uc758 \uc6d0\ubcf8 JPG(\uc608: 851\u00d71220, \uac24\ub7ec\ub9ac\uc5d0 \ub530\ub77c 10~80\uc7a5)\ub97c \ud30c\uc77c \ubc88\ud638 \uc21c\uc11c\ub300\ub85c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4. \uc0ac\uc774\ud2b8\uc5d0 \uc778\uae30 \ubaa9\ub85d\uc774 \ub530\ub85c \uc5c6\uc5b4 \uc778\uae30 \ud0ed\ub3c4 \ucd5c\uc2e0 \uc544\uce74\uc774\ube0c\ub97c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4(0.1.1). 2026-12-24 \uae30\uc900 \ud655\uc7a5 \uc791\uc5c5 \uc11c\ubc84(\ubbf8\uad6d AWS)\uc5d0\uc11c\ub294 Cloudflare\uac00 \uc774 \ub124\ud2b8\uc6cc\ud06c(ASN)\ub97c \ub9c9\uc544(HTTP 403, error code 1005) \uc11c\ubc84 \ub77c\uc774\ube0c \ud655\uc778\uc744 \ubabb \ud588\uace0, \uc77c\ubcf8 \uacbd\uc720 \ube0c\ub77c\uc6b0\uc800\uc640 \uc544\uce74\uc774\ube0c \ucea1\ucc98\ub85c \uc2e4\uc81c \uad6c\uc870\ub97c \ud655\uc778\ud574 \uc791\uc131\ud588\uc2b5\ub2c8\ub2e4. \uc571\uc5d0\uc11c 403\u00b7\uc5f0\uacb0 \ub04a\uae40\uc774 \ub098\uba74 VPN\uc774\ub098 \uc571 \uc124\uc815\uc758 '\ucd9c\uad6c \ub178\ub4dc'\ub97c \uc0ac\uc6a9\ud558\uc138\uc694. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uba74 \uc18c\uc2a4 \uc124\uc815\uc758 '\uc0ac\uc774\ud2b8 \uc8fc\uc18c'\ub97c \ubc14\uafd4 \uc8fc\uc138\uc694. 0.1.1\uc5d0\uc11c\ub294 \uc81c\ubaa9 h2\uac00 \uc5c6\ub294 TGP\u00b7\uc81c\ud734 \uac24\ub7ec\ub9ac(/cosplay/\u00b7/kogal/\u00b7/asian4you/\u00b7/xjapanese/\u00b7/idols69/\u00b7/jsexnetwork/\u00b7/photo/ \ub4f1)\ub3c4 <title>\uacfc \ud398\uc774\uc9c0 \uc548 \uc0ac\uc9c4 \ub9c1\ud06c\ub85c \uc5f4\ub3c4\ub85d \uace0\ucce4\uc2b5\ub2c8\ub2e4. 0.1.2\uc5d0\uc11c\ub294 \uc77c\ubcf8\uc5b4\uac00 \uae68\uc838 \ub098\uc624\ub358 \ubb38\uc81c\ub97c \uace0\ucce4\uc2b5\ub2c8\ub2e4. \uc0ac\uc774\ud2b8\ub294 HTTP \uc751\ub2f5 \ud5e4\ub354\uc5d0 charset\uc744 \ub123\uc9c0 \uc54a\uace0 HTML\uc758 <meta>\ub85c\ub9cc \uc778\ucf54\ub529\uc744 \uc54c\ub824 \uc8fc\uba70(\ub300\ubd80\ubd84 UTF-8, /xjapanese/ \ub4f1 \uc77c\ubd80 TGP \ud398\uc774\uc9c0\ub294 Shift_JIS), \uc571\uc774 \ubcf8\ubb38\uc744 \ud55c \ubc14\uc774\ud2b8=\ud55c \ubb38\uc790(Latin-1)\ub85c \uc77d\uc5b4 \ub118\uae30\uae30 \ub54c\ubb38\uc5d0 \ud655\uc7a5\uc774 <meta> charset\uc744 \ubcf4\uace0 UTF-8\u00b7Shift_JIS\u00b7EUC-JP\ub85c \uc9c1\uc811 \ub2e4\uc2dc \ub514\ucf54\ub529\ud569\ub2c8\ub2e4. 0.1.3\uc5d0\uc11c\ub294 \uc2e4\uc81c \uc0ac\uc774\ud2b8\uc5d0\uc11c \ub3d9\uc791\ud558\ub294 \ubd84\ub958 \ubaa9\ub85d(\ucd5c\uc2e0 \uc544\uce74\uc774\ube0c\u00b7\uc139\uc158 /avgirls/\u00b7/amateur/\u00b7/wife/\u00b7/hardcore/\u00b7/porntube/\u00b7/asian/, /category/<\uc2ac\ub7ec\uadf8> 36\uc885, /wiki/<\ud0dc\uadf8> \ud0dc\uadf8)\uc744 \uac80\uc0c9 \ud544\ud130(getFilterList)\uc5d0 \ucd94\uac00\ud558\uace0, \uc18c\uc2a4 \uc124\uc815\uc5d0 '\uae30\ubcf8 \uce74\ud14c\uace0\ub9ac'(\ucd5c\uc2e0\u00b7\uc778\uae30 \ud0ed\uc5d0 \ubcf4\uc5ec\uc904 \ubd84\ub958)\uc640 '\uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac'(\uc27c\ud45c\ub85c \uad6c\ubd84\ud55c \ud0dc\uadf8/\uacbd\ub85c)\ub97c \ucd94\uac00\ud588\uc2b5\ub2c8\ub2e4. \uc0ac\uc6a9\uc790 \uc815\uc758\ub294 '\u719f\u5973'(\u2192 /wiki/\u719f\u5973), 'category:korean'(\u2192 /category/korean), '/avgirls' \uac19\uc740 \uacbd\ub85c\ub97c \uadf8\ub300\ub85c \ubc1b\uc2b5\ub2c8\ub2e4."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -223,6 +223,136 @@ function normalizePath(p) {
     return s;
 }
 
+// 2026-12-24 \uc77c\ubcf8 \ucd9c\uad6c \ube0c\ub77c\uc6b0\uc800\ub85c \uc9c1\uc811 \ud655\uc778\ud55c jjgirls.com \ubd84\ub958 \ubaa9\ub85d.
+// \uac12\uc740 \uc0ac\uc774\ud2b8 \uc0c1\ub300 \uacbd\ub85c(\ucabd \ubc88\ud638 \uc81c\uc678)\uc774\uba70, \ubaa9\ub85d \ucabd\uc740 "<\uacbd\ub85c>/<\ucabd>" \uc73c\ub85c \uc694\uccad\ud55c\ub2e4.
+//  - /archive/<\ucabd>              \ucd5c\uc2e0 \uc544\uce74\uc774\ube0c (\uae30\ubcf8\uac12, \ub9c8\uc9c0\ub9c9 /archive/99)
+//  - /avgirls/, /amateur/, /wife/, /hardcore/, /porntube/, /asian/  \u2014 \ud648 \uc0c1\ub2e8 \ub0b4\ube44\uac8c\uc774\uc158 \uc139\uc158 (\ucabd \ubc88\ud638 \uc788\uc74c, \uc608 /avgirls/1)
+//  - /category/<\uc2ac\ub7ec\uadf8>         \ud648 "JJGirls Category" \ubaa9\ub85d 36\uac1c (\uc608 /category/korean/1)
+//  - /wiki/<\ud0dc\uadf8>               \uac24\ub7ec\ub9ac \uc0c1\uc138 \uc81c\ubaa9\uc758 "Tag:" \ub9c1\ud06c (\uc608 /wiki/\u4eba\u59bb/1, \uc77c\ubd80 /xjapanese/ \ub294 Shift_JIS)
+// /sex/GetMore \ub294 \uc81c\ud734(\ubc30\ub108) \ubaa9\ub85d\uc774\ub77c \uac24\ub7ec\ub9ac \ubaa9\ub85d\uc774 \uc544\ub2c8\ubbc0\ub85c \ub123\uc9c0 \uc54a\ub294\ub2e4.
+const CATEGORIES = [
+    ["/archive", "\ucd5c\uc2e0 \uc544\uce74\uc774\ube0c"],
+    ["/avgirls", "\uc778\uae30 AV \ubc30\uc6b0"],
+    ["/amateur", "\uc544\ub9c8\ucd94\uc5b4"],
+    ["/wife", "\uc720\ubd80\ub140\u00b7\uc219\ub140"],
+    ["/hardcore", "\ubb34\uc218\uc815"],
+    ["/porntube", "\ud3ec\ub974\ub178\ud29c\ube0c"],
+    ["/asian", "\ub3d9\ub0a8\uc544"],
+    ["/category/GirlsDelta", "GirlsDelta"],
+    ["/category/javhd", "JavHD"],
+    ["/category/heyzo", "HEYZO"],
+    ["/category/Caribbeancom", "Caribbeancom"],
+    ["/category/1pondo", "1Pondo"],
+    ["/category/CaribbeancomPR", "CaribbeancomPR"],
+    ["/category/jsexnetwork", "JsexNetwork"],
+    ["/category/Javmodel", "JavModel"],
+    ["/category/Idols69", "Idols69"],
+    ["/category/tokyohot", "TokyoHot"],
+    ["/category/korean", "Korean"],
+    ["/category/kogal", "Kogal"],
+    ["/category/cosplay", "Cosplay"],
+    ["/category/schoolgirls", "SchoolGirls"],
+    ["/category/busty", "Big Boobs"],
+    ["/category/theblackalley", "TheBlackAlley"],
+    ["/category/av69", "AV69"],
+    ["/category/shiofuky", "Shiofuky"],
+    ["/category/ferame", "Ferame"],
+    ["/category/Spermmania", "Sperm Mania"],
+    ["/category/handjobjapan", "HandjobJapan"],
+    ["/category/tokyofacefuck", "TokyoFaceFuck"],
+    ["/category/ladyboy", "LadyBoy"],
+    ["/category/heymilf", "HeyMILF"],
+    ["/category/SchoolGirlsHD", "SchoolGirlsHD"],
+    ["/category/GangAv", "GangAv"],
+    ["/category/AvAnal", "AvAnal"],
+    ["/category/AvTits", "AvTits"],
+    ["/category/AvStockings", "AvStockings"],
+    ["/category/HeyOutdoor", "HeyOutdoor"],
+    ["/category/LingerieAV", "LingerieAV"],
+    ["/category/legsjapan", "LegsJapan"],
+    ["/category/JapanHDV", "JapanHDV"],
+    ["/category/FellatioJapan", "FellatioJapan"],
+    ["/category/uralesbian", "UraLesbian"],
+    ["/category/transexjapan", "TranSexJapan"],
+    ["/wiki/\u4eba\u59bb", "\u4eba\u59bb"],
+    ["/wiki/\u719f\u5973", "\u719f\u5973"],
+    ["/wiki/\u7d20\u4eba\u5a18", "\u7d20\u4eba\u5a18"],
+    ["/wiki/\u4e2d\u51fa\u3057", "\u4e2d\u51fa\u3057"],
+    ["/wiki/\u75f4\u5973", "\u75f4\u5973"],
+    ["/wiki/\u304a\u59c9\u3055\u3093\u7cfb", "\u304a\u59c9\u3055\u3093\u7cfb"],
+    ["/wiki/\u30df\u30bb\u30b9", "\u30df\u30bb\u30b9"],
+    ["/wiki/\u5965\u69d8", "\u5965\u69d8"],
+    ["/wiki/\u751f\u30cf\u30e1", "\u751f\u30cf\u30e1"],
+    ["/wiki/\u4eba\u59bb\u65ac\u308a", "\u4eba\u59bb\u65ac\u308a"],
+    ["/wiki/\u4eba\u59bb\u7cfb", "\u4eba\u59bb\u7cfb"],
+    ["/wiki/\u4eba\u59bb\u7269", "\u4eba\u59bb\u7269"],
+    ["/wiki/\u30a8\u30c3\u30c1\u306a0930", "\u30a8\u30c3\u30c1\u306a0930"],
+    ["/wiki/\u30a8\u30c3\u30c1\u306a4610", "\u30a8\u30c3\u30c1\u306a4610"],
+    ["/wiki/\u9ed2\u4e73\u9996", "\u9ed2\u4e73\u9996"],
+    ["/wiki/\u8272\u767d", "\u8272\u767d"],
+    ["/wiki/\u7f8e\u5f62", "\u7f8e\u5f62"],
+    ["/wiki/\u7f8e\u4e73", "\u7f8e\u4e73"],
+    ["/wiki/\u5c0f\u67c4", "\u5c0f\u67c4"],
+    ["/wiki/D\u30ab\u30c3\u30d7", "D\u30ab\u30c3\u30d7"]
+];
+
+// \uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac \uc124\uc815(custom_categories) \ud30c\uc2f1: \uc27c\ud45c\u00b7\uc904\ubc14\uafc8\u00b7\uc138\ubbf8\ucf5c\ub860\uc73c\ub85c \uad6c\ubd84\ud55c \ud0dc\uadf8/\uacbd\ub85c.
+//  - "\u719f\u5973" \u2192 /wiki/\u719f\u5973 (\uc2ac\ub798\uc2dc \uc5c6\ub294 \uac12\uc740 \ud0dc\uadf8\ub85c \ubcf8\ub2e4)
+//  - "category:korean" \u2192 /category/korean, "wiki:\u4eba\u59bb"/"tag:\u4eba\u59bb" \u2192 /wiki/\u4eba\u59bb
+//  - "/avgirls", "avgirls", "/category/korean", "https://jjgirls.com/wiki/\u4eba\u59bb" \uac19\uc740 \uacbd\ub85c\ub3c4 \ubc1b\ub294\ub2e4.
+//  - \ub05d\uc5d0 \ubd99\uc740 \ucabd \ubc88\ud638(/avgirls/1 \ub4f1)\ub294 \ub5c0\ub2e4. \uacf5\ubc31\u00b7"?"\u00b7"#"\u00b7".." \uac00 \ub4e0 \uac12\uc740 \ubc84\ub9b0\ub2e4.
+function parseCustomCategories(raw) {
+    const out = [];
+    const parts = String(raw === undefined || raw === null ? "" : raw).split(/[,\uff0c;\n\r]+/);
+    for (const part of parts) {
+        let s = clean(part);
+        if (!s) continue;
+        s = s.replace(/^https?:\/\/(?:www\.)?jjgirls\.com/i, "");
+        s = s.split("?")[0].split("#")[0].trim();
+        let kind = "";
+        const k = /^(wiki|tag|category)\s*:\s*(.+)$/i.exec(s);
+        if (k) {
+            kind = k[1].toLowerCase();
+            s = k[2].trim();
+        }
+        if (!s) continue;
+        try { s = decodeURIComponent(s); } catch (e) { }
+        s = s.replace(/^\/+|\/+$/g, "");
+        if (!s || /\s/.test(s) || s.indexOf("..") >= 0) continue;
+        if (kind === "wiki" || kind === "tag") s = "wiki/" + s.replace(/^wiki\//i, "");
+        else if (kind === "category") s = "category/" + s.replace(/^category\//i, "");
+        if (s.indexOf("/") < 0) {
+            const direct = "/" + s;
+            let builtin = false;
+            for (const c of CATEGORIES) if (c[0] === direct) { builtin = true; break; }
+            s = builtin ? s : "wiki/" + s;
+        }
+        const segs = s.split("/").filter(Boolean);
+        if (!segs.length || segs.length > 4) continue;
+        if (/^(gallery|match\.php|sex)$/i.test(segs[0])) continue;
+        if (segs.length >= 2 && /^\d+$/.test(segs[segs.length - 1])) segs.pop();
+        if (!segs.length) continue;
+        const path = "/" + segs.join("/");
+        if (path.length > 120) continue;
+        if (out.indexOf(path) < 0) out.push(path);
+    }
+    return out;
+}
+
+// \uc0ac\uc6a9\uc790 \uc815\uc758 \ubd84\ub958\uc758 \ud45c\uc2dc \uc774\ub984(\uacbd\ub85c\uc758 \ub9c8\uc9c0\ub9c9 \uc870\uac01, /wiki/<\ud0dc\uadf8> \ub294 \ud0dc\uadf8 \uc774\ub984).
+function customLabel(path) {
+    const segs = String(path || "").split("/").filter(Boolean);
+    if (segs.length >= 2 && segs[0] === "wiki") return segs.slice(1).join("/");
+    return segs[segs.length - 1] || path;
+}
+
+// \uc694\uccad \uc8fc\uc18c\uc758 \uacbd\ub85c \uc870\uac01(\uc77c\ubcf8\uc5b4 \ud0dc\uadf8 \ub4f1)\uc744 \ud37c\uc13c\ud2b8 \uc778\ucf54\ub529\ud55c\ub2e4. HTML \uc548\uc758 \ub9c1\ud06c\uc640 \ub9de\ucd9c \ub54c\ub294 \uc6d0\ub798 \uacbd\ub85c\ub97c \uc4f4\ub2e4.
+function encodePath(path) {
+    return String(path || "").split("/").map(function (seg) {
+        try { return encodeURIComponent(seg); } catch (e) { return seg; }
+    }).join("/");
+}
+
 // \ubaa9\ub85d\uc758 \uac24\ub7ec\ub9ac \ub9c1\ud06c\ub294 /gallery/<id>/<\uc774\ub984>/<\uc2e4\uc81c \uc8fc\uc18c> \uaf34\uc774\ub2e4(\uc608:
 // /gallery/542655/\u5ca1\u5d0e\u7f8e\u9234/https://jjgirls.com/japanese/misuzu-okazaki/3/).
 // jjgirls.com \uc548\uc758 \uc2e4\uc81c \uacbd\ub85c\ub9cc \uaebc\ub0b4 \uc0c1\ub300 \uacbd\ub85c\ub85c \ub3cc\ub824\uc8fc\uace0, \ub2e4\ub978 \uc0ac\uc774\ud2b8(javtube \ub4f1)\ub85c \uac00\ub294 \ub9c1\ud06c\ub294 \uac74\ub108\ub6f4\ub2e4.
@@ -416,16 +546,78 @@ class DefaultExtension extends MProvider {
         return "\uc0ac\uc774\ud2b8\uac00 \uc694\uccad\uc744 \uac70\ubd80\ud588\uc2b5\ub2c8\ub2e4 (HTTP " + status + "). VPN\uc774\ub098 \uc571 \uc124\uc815\uc758 \ucd9c\uad6c \ub178\ub4dc\ub97c \ud655\uc778\ud574 \uc8fc\uc138\uc694.";
     }
 
+    // \ub0b4\uc7a5 CATEGORIES \ub4a4\uc5d0 \uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac(pref: custom_categories)\ub97c \ubd99\uc778 \ubaa9\ub85d.
+    customCategories() {
+        const out = [];
+        for (const p of parseCustomCategories(this.pref("custom_categories"))) {
+            let builtin = false;
+            for (const c of CATEGORIES) if (c[0] === p) { builtin = true; break; }
+            if (builtin) continue;
+            if (out.length >= 40) break;
+            out.push([p, customLabel(p)]);
+        }
+        return out;
+    }
+
+    categories() { return CATEGORIES.concat(this.customCategories()); }
+
+    // \ubd84\ub958 \uac12(\uacbd\ub85c)\uc744 \ub0b4\uc7a5/\uc0ac\uc6a9\uc790 \uc815\uc758 \ubaa9\ub85d\uc5d0\uc11c \ud655\uc778\ud574 \uc815\uaddc\ud654\ub41c \uacbd\ub85c\ub97c \ub3cc\ub824\uc900\ub2e4. \ube48 \uac12\u00b7\ubaa8\ub974\ub294 \uac12\uc774\uba74 "/archive".
+    normalizeCategory(value) {
+        let v = clean(value);
+        if (!v) return "/archive";
+        if (v.charAt(0) !== "/") v = "/" + v;
+        while (v.length > 1 && v.charAt(v.length - 1) === "/") v = v.slice(0, -1);
+        for (const c of CATEGORIES) if (c[0] === v) return c[0];
+        for (const c of this.customCategories()) if (c[0] === v) return c[0];
+        return "/archive";
+    }
+
+    // \uc18c\uc2a4 \uc124\uc815 default_category \uc758 \uc720\ud6a8\ud55c \uac12. \ube44\uc5b4 \uc788\uac70\ub098 \ubaa8\ub974\ub294 \uac12\uc774\uba74 "/archive"(\ucd5c\uc2e0 \uc544\uce74\uc774\ube0c).
+    defaultCategory() {
+        return this.normalizeCategory(this.pref("default_category"));
+    }
+
     getSourcePreferences() {
-        return [{
-            key: "base_url",
-            editTextPreference: {
-                title: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
-                summary: "\ube44\uc6cc \ub450\uba74 \uae30\ubcf8 \uc8fc\uc18c(https://jjgirls.com)\ub97c \uc501\ub2c8\ub2e4",
-                value: "", dialogTitle: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
-                dialogMessage: "\uc608: https://jjgirls.com"
+        const values = [], entries = [];
+        const saved = clean(this.pref("default_category"));
+        let idx = 0;
+        for (const c of this.categories()) {
+            if (values.indexOf(c[0]) >= 0) continue;
+            if (c[0] === saved) idx = values.length;
+            values.push(c[0]);
+            entries.push(c[1]);
+        }
+        return [
+            {
+                key: "base_url",
+                editTextPreference: {
+                    title: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
+                    summary: "\ube44\uc6cc \ub450\uba74 \uae30\ubcf8 \uc8fc\uc18c(https://jjgirls.com)\ub97c \uc501\ub2c8\ub2e4",
+                    value: "", dialogTitle: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
+                    dialogMessage: "\uc608: https://jjgirls.com"
+                }
+            },
+            {
+                key: "default_category",
+                listPreference: {
+                    title: "\uae30\ubcf8 \uce74\ud14c\uace0\ub9ac",
+                    summary: "%s",
+                    valueIndex: idx,
+                    entries: entries,
+                    entryValues: values
+                }
+            },
+            {
+                key: "custom_categories",
+                editTextPreference: {
+                    title: "\uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac",
+                    summary: "\uc27c\ud45c\ub85c \uad6c\ubd84\ud55c \ud0dc\uadf8/\uacbd\ub85c (\uc608: \u719f\u5973, category:korean, /avgirls). \uac80\uc0c9 \ud544\ud130\uc640 \uae30\ubcf8 \uce74\ud14c\uace0\ub9ac\uc5d0\uc11c \uace0\ub97c \uc218 \uc788\uc2b5\ub2c8\ub2e4",
+                    value: this.pref("custom_categories"),
+                    dialogTitle: "\uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac",
+                    dialogMessage: "\ud0dc\uadf8 \uc774\ub984(\u2192 /wiki/<\ud0dc\uadf8>)\uc774\ub098 \uacbd\ub85c\ub97c \uc27c\ud45c(,)\ub85c \uad6c\ubd84\ud574 \uc801\uc73c\uc138\uc694. \uc608: \u719f\u5973, category:korean, /avgirls"
+                }
             }
-        }];
+        ];
     }
 
     async fetchHtml(path, fresh) {
@@ -481,14 +673,18 @@ class DefaultExtension extends MProvider {
         return list;
     }
 
-    archiveHasNext(doc, page) {
-        if (page >= ARCHIVE_LAST) return false;
-        const want = "/archive/" + (page + 1);
+    listingHasNext(doc, basePath, page) {
+        if (basePath === "/archive" && page >= ARCHIVE_LAST) return false;
+        const want = basePath + "/" + (page + 1);
         for (const a of doc.select("a")) {
-            if (attr(a, "href") === want) return true;
+            const h = attr(a, "href");
+            if (h === want || h === want + "/") return true;
         }
         for (const a of doc.select("a")) {
-            if (nodeText(a) === "Next" && attr(a, "href")) return true;
+            const h = attr(a, "href");
+            if (!h) continue;
+            const t = nodeText(a);
+            if (/^next$/i.test(t) && (h === want || h.indexOf(basePath + "/") === 0)) return true;
         }
         return false;
     }
@@ -512,23 +708,67 @@ class DefaultExtension extends MProvider {
         const list = this.cards(doc);
         if (!list.length && !doc.select("a[href='/archive/1']").length && !doc.select("a[href='/archive/" + page + "']").length)
             throw new Error("\uc608\uc0c1\uacfc \ub2e4\ub978 \ud398\uc774\uc9c0\uc785\ub2c8\ub2e4. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uc5c8\ub294\uc9c0 \ud655\uc778\ud558\uc138\uc694.");
-        return { list: list, hasNextPage: list.length > 0 && this.archiveHasNext(doc, page) };
+        return { list: list, hasNextPage: list.length > 0 && this.listingHasNext(doc, "/archive", page) };
     }
 
-    // \uc0ac\uc774\ud2b8\uc5d0 \ubcc4\ub3c4 \uc778\uae30 \ubaa9\ub85d\uc774 \uc5c6\uc5b4 \ucd5c\uc2e0 \uc544\uce74\uc774\ube0c\ub97c \uadf8\ub300\ub85c \uc4f4\ub2e4.
-    getPopular(page) { return this.archiveListing(page); }
+    // \ubd84\ub958 \ubaa9\ub85d(/avgirls/1, /category/korean/1, /wiki/\u4eba\u59bb/1 \u2026): \uce74\ub4dc \ud615\uc2dd\uc740 \uc544\uce74\uc774\ube0c\uc640 \uac19\ub2e4.
+    async categoryListing(basePath, page) {
+        if (!Number.isInteger(page) || page < 1) throw new Error("\uc798\ubabb\ub41c \ucabd \ubc88\ud638\uc785\ub2c8\ub2e4.");
+        const base = this.normalizeCategory(basePath);
+        if (base === "/archive") return this.archiveListing(page);
+        if (page > ARCHIVE_LAST) return { list: [], hasNextPage: false };
+        const path = base + "/" + page;
+        const doc = new Document(await this.fetchHtml(encodePath(path)));
+        const list = this.cards(doc);
+        const hasNext = this.listingHasNext(doc, base, page);
+        if (!list.length && !hasNext) {
+            let selfLink = false;
+            for (const a of doc.select("a")) {
+                const h = attr(a, "href");
+                if (h === path || h === path + "/" || h === base) { selfLink = true; break; }
+            }
+            if (!selfLink) throw new Error("\uc608\uc0c1\uacfc \ub2e4\ub978 \ud398\uc774\uc9c0\uc785\ub2c8\ub2e4. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uc5c8\ub294\uc9c0 \ud655\uc778\ud558\uc138\uc694.");
+        }
+        return { list: list, hasNextPage: list.length > 0 && hasNext };
+    }
 
-    getLatestUpdates(page) { return this.archiveListing(page); }
+    // \uc0ac\uc774\ud2b8\uc5d0 \ubcc4\ub3c4 \uc778\uae30 \ubaa9\ub85d\uc774 \uc5c6\uc5b4 \uae30\ubcf8\uac12(/archive)\uc77c \ub54c \uc778\uae30 \ud0ed\ub3c4 \ucd5c\uc2e0 \uc544\uce74\uc774\ube0c\ub97c \uc4f4\ub2e4.
+    // \uae30\ubcf8 \uce74\ud14c\uace0\ub9ac\ub97c \uace0\ub974\uba74 \uc778\uae30 \ud0ed\ub3c4 \uadf8 \ubd84\ub958\ub97c \ubcf4\uc5ec\uc900\ub2e4.
+    getPopular(page) {
+        const cat = this.defaultCategory();
+        if (cat === "/archive") return this.archiveListing(page);
+        return this.categoryListing(cat, page);
+    }
+
+    getLatestUpdates(page) { return this.categoryListing(this.defaultCategory(), page); }
 
     async search(query, page, filters) {
         if (!Number.isInteger(page) || page < 1) throw new Error("\uc798\ubabb\ub41c \ucabd \ubc88\ud638\uc785\ub2c8\ub2e4.");
         const q = clean(query).slice(0, 60);
-        if (!q) return this.archiveListing(page);
+        if (!q) {
+            let category = "/archive";
+            for (const f of (filters || [])) {
+                if (!f || f.type !== "category") continue;
+                const opt = f.values && f.values[f.state];
+                category = (opt && opt.value) || "/archive";
+            }
+            return this.categoryListing(this.normalizeCategory(category), page);
+        }
         let path = "/match.php?model=" + encodeURIComponent(q);
         if (page > 1) path += "&page=" + page;
         const doc = new Document(await this.fetchHtml(path));
         const list = this.cards(doc);
         return { list: list, hasNextPage: list.length > 0 && this.searchHasNext(doc, page) };
+    }
+
+    getFilterList() {
+        return [
+            { type_name: "HeaderFilter", name: "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uba74 \uc544\ub798 \ubd84\ub958\ub294 \ubb34\uc2dc\ub429\ub2c8\ub2e4." },
+            {
+                type_name: "SelectFilter", type: "category", name: "\ubd84\ub958", state: 0,
+                values: this.categories().map(c => ({ type_name: "SelectOption", name: c[1], value: c[0] }))
+            }
+        ];
     }
 
     // \uac24\ub7ec\ub9ac \ubcf8\ubb38 \uc0ac\uc9c4 \uc8fc\uc18c(\uc6d0\ubcf8 JPG). \ud398\uc774\uc9c0\uc5d0\ub294 \ubc88\ud638\uac00 \ub4a4\uc11e\uc5ec \uc788\uc5b4 \ud30c\uc77c \ub05d \ubc88\ud638\ub85c \uc815\ub82c\ud55c\ub2e4.
