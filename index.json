@@ -358,5 +358,20 @@
     "hasCloudflare": false,
     "notes": "cosplaytele.com(CosplayTele)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. WordPress(Flatsome 테마)라 목록은 최신(/page/N/), 분류(/category/<슬러그>/page/N/), 인기(/24-hours/)와 검색(/?s=<검색어>)을 쓰고, 게시물 상세의 갤러리 사진(wp-content/uploads WebP, attachment-full)을 순서대로 보여줍니다. 2026-12-24 기준 서버에서 목록·분류·검색·상세 200 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(분류)와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
     "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/x.js?v=0.1.0"
+  },
+  {
+    "id": 2122956931,
+    "name": "Xasiat",
+    "lang": "en",
+    "baseUrl": "https://www.xasiat.com",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/y.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 0,
+    "isManga": true,
+    "isNsfw": true,
+    "hasCloudflare": true,
+    "notes": "www.xasiat.com(Xasiat — 아시아 사진 앨범 갤러리)의 성인(NSFW) 사진 앨범 확장입니다. 목록은 최신 앨범(/albums/, /albums/N/), 분류(/albums/categories/<슬러그>/), 모델(/albums/models/<슬러그>/), 태그(/albums/tags/<슬러그>/)와 검색(/search/?q= 의 앨범 카드)을 씁니다. 앨범 상세 화면(div.images a.item)에 전체 사진이 들어 있고, 사진 주소는 www.xasiat.com/get_image/2/<해시>/sources/...jpg/?i-acctoken=... 게이트웨이(원본, 브라우저 확인 4644×6963)입니다. 썸네일(pic.xascdn.li/contents/albums/main/200x150/...)만 공개라 원본은 이 게이트웨이 주소로만 받을 수 있습니다. 2026-12-24 기준 서버 curl 은 Cloudflare 관리 챌린지(HTTP 403 Just a moment...)를 주지만 실제 브라우저(일본 경유)로는 정상 열렸고, 403/챌린지·차단 페이지(error 1005 등)면 앱 WebView 로 한 번 더 받습니다. 사진도 같은 도메인의 Cloudflare 를 거치므로 앱에서 사진이 안 보이면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/y.js?v=0.1.0"
   }
 ]
