@@ -185,14 +185,14 @@
     "lang": "en",
     "baseUrl": "https://www.metarthunter.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/m.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "www.metarthunter.com(MetArt Hunter)의 성인(NSFW) 누드 사진 세트 확장입니다. 목록은 최신(/sort/newest/), 인기(/sort/popular/), 트렌딩(/sort/trending/)을 씁니다. 사용자 정의 카테고리에는 model:<모델>, tag:<태그>, collection:<컬렉션> 형식으로 적으면 해당 목록을 보여줍니다. 세트 상세의 1200px JPG 원본(cdn.metarthunter.com)을 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/m.js?v=0.1.0"
+    "notes": "www.metarthunter.com(MetArt Hunter)의 성인(NSFW) 누드 사진 세트 확장입니다. 목록은 최신(/sort/newest/), 인기(/sort/popular/), 트렌딩(/sort/trending/)을 씁니다. 사용자 정의 카테고리에는 model:<모델>, tag:<태그>, collection:<컬렉션> 형식으로 적으면 해당 목록을 보여줍니다. 세트 상세의 1200px JPG 원본(cdn.metarthunter.com)을 사진 번호 순서(01→마지막)로 정렬해 보여줍니다(0.1.1: 사진 순서를 파일 번호로 바로잡음). 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/m.js?v=0.1.1"
   },
   {
     "id": 281403816,
@@ -245,14 +245,14 @@
     "lang": "zh-tw",
     "baseUrl": "https://meijuntu.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/q.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "meijuntu.com(俊美圖)의 성인(NSFW) 사진집 갤러리 확장입니다. 목록은 최신(/beauty/index-N.html), 熱門排行(/beauty/hot-N.html), 街拍(/street/), 帥哥(/handsome/), 사용자 정의 카테고리의 모델 슬러그(/model/<슬러그>.html)를 쓰고, 검색은 /search/?q= 가 넘어가는 모델 페이지를 읽습니다. 사진집 상세는 페이지당 사진 1장이라 남은 쪽을 3개씩 병렬로 미리 받아 합칩니다(최대 120쪽, 최대 14초). 사진은 s.wujituku.com 에서 불러옵니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/q.js?v=0.1.0"
+    "notes": "meijuntu.com(俊美圖)의 성인(NSFW) 사진집 갤러리 확장입니다. 목록은 최신(/beauty/index-N.html), 熱門排行(/beauty/hot-N.html), 街拍(/street/), 帥哥(/handsome/), 사용자 정의 카테고리의 모델 슬러그(/model/<슬러그>.html)를 쓰고, 검색은 /search/?q= 가 넘어가는 모델 페이지를 읽습니다. 사진집 상세는 페이지당 사진 1장이고 파일 이름이 번호순(.../0001.webp …)이라, 첫 쪽과 마지막 쪽만 확인해 전체 사진 주소를 만들고(규칙이 다르면 남은 쪽을 5개씩 병렬로 모두 받음) 전 사진을 보여줍니다(0.1.1: 쪽이 많은 사진집에서 중간에 끊기던 문제 수정). 사진은 s.wujituku.com 에서 불러옵니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/q.js?v=0.1.1"
   },
   {
     "id": 130301753,
@@ -275,14 +275,14 @@
     "lang": "en",
     "baseUrl": "https://hentai-cosplay-xxx.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/s.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/s.js?v=0.1.0"
+    "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 0.1.1: 목록 선택자를 넓히고, Cloudflare 확인·차단 등으로 목록을 받지 못했을 때 빈 목록 대신 이유를 알려주는 오류를 띄웁니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/s.js?v=0.1.1"
   },
   {
     "id": 172230004,
@@ -290,14 +290,14 @@
     "lang": "en",
     "baseUrl": "https://cosplayrule34.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/t.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "cosplayrule34.com(CosplayRule34)의 성인(NSFW) 코스프레·rule34 사진 갤러리 확장입니다. 목록은 최신(/?page=), 인기(/top), 분류(/category/<슬러그>)와 검색(/search/<검색어>)을 씁니다. 게시물당 공개 사진은 미리보기 2장뿐이고(제목의 전체 장수는 다운로드용), 1280 또는 604 WebP 원본 두 장을 보여줍니다. 2026-12-24 기준 Cloudflare 관리 챌린지가 간헐적으로 떠서(레퍼러 없는 하위 요청에서 HTTP 403) HTML 요청에 Referer 를 붙이고 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 403이 계속되면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/t.js?v=0.1.0"
+    "notes": "cosplayrule34.com(CosplayRule34)의 성인(NSFW) 코스프레·rule34 사진 갤러리 확장입니다. 목록은 최신(/?page=), 인기(/top), 분류(/category/<슬러그>)와 검색(/search/<검색어>)을 씁니다. 게시물 화면은 처음 2장만 HTML 에 있고 나머지는 스크롤할 때 사이트의 공개 API(/cms/load-more-photos.php)로 불러오므로, 0.1.1 은 같은 방법으로 남은 사진을 끝까지 받아 공개된 사진을 모두 번호순으로 보여줍니다(사이트에 파일이 없는 번호는 건너뜀). 2026-12-24 기준 Cloudflare 관리 챌린지가 간헐적으로 떠서(레퍼러 없는 하위 요청에서 HTTP 403) HTML 요청에 Referer 를 붙이고 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 403이 계속되면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/t.js?v=0.1.1"
   },
   {
     "id": 581168071,
@@ -313,5 +313,50 @@
     "hasCloudflare": false,
     "notes": "3600000.xyz(3600000 Beauty, WordPress 사진집 갤러리)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/page/N/)과 분류(/category/<슬러그>/page/N/)를 쓰고, 상세 사진(reiobox.top 호스팅 WebP)을 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 목록·상세는 정상이지만, 사이트 내 검색(?s=)과 태그 페이지는 서버 메모리 초과(PHP Fatal error)로 열리지 않아 검색어를 입력하면 안내 오류를 띄우고 검색 필터의 '분류'나 소스 설정의 '기본 카테고리'로 찾도록 했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(분류)와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
     "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/u.js?v=0.1.0"
+  },
+  {
+    "id": 512846732,
+    "name": "XiuTaku",
+    "lang": "zh-tw",
+    "baseUrl": "https://xiutaku.com",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/v.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 0,
+    "isManga": true,
+    "isNsfw": true,
+    "hasCloudflare": false,
+    "notes": "xiutaku.com(XiuTaku)의 성인(NSFW) XiuRen 계열 사진집 갤러리 확장입니다. kiutaku.com 과 같은 CMS 를 씁니다. 목록은 최신(/), 분류 브랜드(/brand/<번호>)·모델(/girl/<번호>), 검색(/?search=)을 쓰고 페이지는 ?start=20 단위입니다. 상세는 페이지당 사진이 여러 장인 /<번호>?page=N 쪽을 합쳐 원본(i.xiutaku.com JPG)을 순서대로 보여줍니다. 2026-12-24 기준 서버에서 목록·상세 200 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(브랜드)와 '사용자 정의 카테고리'(brand:<번호>, girl:<번호>)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/v.js?v=0.1.0"
+  },
+  {
+    "id": 648391507,
+    "name": "YesPornPics",
+    "lang": "en",
+    "baseUrl": "https://yespornpics.com",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/w.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 0,
+    "isManga": true,
+    "isNsfw": true,
+    "hasCloudflare": true,
+    "notes": "yespornpics.com(YesPornPics)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/)·다음 쪽(/sex/N), 태그·모델(/sex/<슬러그>/N)을 쓰고 검색어는 /sex/<슬러그> 로 찾습니다. 상세의 원본 사진(x.uuu.cam 호스팅 JPG)을 순서대로 보여줍니다. 2026-12-24 기준 서버 curl 은 Cloudflare error 1005(HTTP 403, 해외 호스팅 ASN 차단)로 막혔고 브라우저(일본 경유)로는 정상 열렸습니다. 403/챌린지면 앱 WebView 로 한 번 더 받으며, 계속 403이면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그·모델 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/w.js?v=0.1.0"
+  },
+  {
+    "id": 739215486,
+    "name": "CosplayTele",
+    "lang": "en",
+    "baseUrl": "https://cosplaytele.com",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/x.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 0,
+    "isManga": true,
+    "isNsfw": true,
+    "hasCloudflare": false,
+    "notes": "cosplaytele.com(CosplayTele)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. WordPress(Flatsome 테마)라 목록은 최신(/page/N/), 분류(/category/<슬러그>/page/N/), 인기(/24-hours/)와 검색(/?s=<검색어>)을 쓰고, 게시물 상세의 갤러리 사진(wp-content/uploads WebP, attachment-full)을 순서대로 보여줍니다. 2026-12-24 기준 서버에서 목록·분류·검색·상세 200 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(분류)와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/x.js?v=0.1.0"
   }
 ]

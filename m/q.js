@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "zh-tw",
     "baseUrl": "https://meijuntu.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/q.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "meijuntu.com(俊美圖)의 성인(NSFW) 사진집 갤러리 확장입니다. 목록은 최신(/beauty/index-N.html), 熱門排行(/beauty/hot-N.html), 街拍(/street/), 帥哥(/handsome/), 사용자 정의 카테고리의 모델 슬러그(/model/<슬러그>.html)를 쓰고, 검색은 /search/?q= 가 넘어가는 모델 페이지를 읽습니다. 사진집 상세는 페이지당 사진 1장이라 남은 쪽을 3개씩 병렬로 미리 받아 합칩니다(최대 120쪽, 최대 14초). 사진은 s.wujituku.com 에서 불러옵니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "meijuntu.com(俊美圖)의 성인(NSFW) 사진집 갤러리 확장입니다. 목록은 최신(/beauty/index-N.html), 熱門排行(/beauty/hot-N.html), 街拍(/street/), 帥哥(/handsome/), 사용자 정의 카테고리의 모델 슬러그(/model/<슬러그>.html)를 쓰고, 검색은 /search/?q= 가 넘어가는 모델 페이지를 읽습니다. 사진집 상세는 페이지당 사진 1장이고 파일 이름이 번호순(.../0001.webp …)이라, 첫 쪽과 마지막 쪽만 확인해 전체 사진 주소를 만들고(규칙이 다르면 남은 쪽을 5개씩 병렬로 모두 받음) 전 사진을 보여줍니다(0.1.1: 쪽이 많은 사진집에서 중간에 끊기던 문제 수정). 사진은 s.wujituku.com 에서 불러옵니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -615,7 +615,7 @@ class DefaultExtension extends BaseExtension {
     albumPhotos(doc, pageUrl) {
         const out = [];
         for (const img of doc.select(".pictures img, .content .pictures img")) {
-            const raw = attr(img, "src") || attr(img, "data-src");
+            const raw = attr(img, "data-lazy-src") || attr(img, "data-src") || attr(img, "src");
             if (!raw) continue;
             let abs;
             try { abs = absoluteUrl(raw, pageUrl); } catch (e) { continue; }
@@ -635,29 +635,108 @@ class DefaultExtension extends BaseExtension {
         return max;
     }
 
+    // 사진 주소(.../99711/0001.webp)에서 번호 부분을 뽑는다.
+    numberedPhoto(url) {
+        const m = /^(.*\/)(\d+)\.([A-Za-z0-9]+)$/.exec(String(url || "").replace(/[?#].*$/, ""));
+        return m ? { prefix: m[1], digits: m[2].length, num: Number(m[2]), ext: m[3] } : null;
+    }
+
+    coverPhoto(url) {
+        const m = /^(.*\/)cover\.([A-Za-z0-9]+)$/i.exec(String(url || "").replace(/[?#].*$/, ""));
+        return m ? m[0] : "";
+    }
+
+    // 사이트는 쪽당 사진 1장이고 파일 이름이 .../0001.webp, .../0002.webp 처럼 번호순이다(한 쪽은 cover.webp).
+    // 첫 쪽(1페이지)과 마지막 쪽 HTML 만 확인해 번호 규칙이 쪽 수와 맞으면 100쪽이 넘는
+    // 사진집도 HTML 페이지를 하나하나 받지 않고 전체 주소를 만든다. 규칙이 안 맞으면 null.
+    derivePhotos(first, lastPhotos, total) {
+        if (first.length !== 1 || lastPhotos.length !== 1) return null;
+        const f = first[0], l = lastPhotos[0];
+        if (f === l) return null;
+        const fCover = this.coverPhoto(f), lCover = this.coverPhoto(l);
+        const fNum = this.numberedPhoto(f), lNum = this.numberedPhoto(l);
+        let cover = "", firstIsCover = false, max = 0;
+        if (fCover && lNum) {
+            if (fCover.replace(/cover\.[A-Za-z0-9]+$/i, "") !== lNum.prefix) return null;
+            cover = fCover; firstIsCover = true; max = lNum.num;
+            if (max !== total - 1) return null;
+        } else if (fNum && lCover) {
+            if (lCover.replace(/cover\.[A-Za-z0-9]+$/i, "") !== fNum.prefix) return null;
+            if (fNum.num !== 1) return null;
+            cover = lCover; firstIsCover = false; max = total - 1;
+        } else if (fNum && lNum) {
+            if (fNum.prefix !== lNum.prefix || fNum.ext !== lNum.ext) return null;
+            if (fNum.num !== 1) return null;
+            max = lNum.num;
+            if (max !== total) return null;
+        } else return null;
+        const np = fNum || lNum;
+        const out = [];
+        if (firstIsCover) out.push(cover);
+        for (let n = 1; n <= max; n++) {
+            let s = String(n);
+            while (s.length < np.digits) s = "0" + s;
+            out.push(np.prefix + s + "." + np.ext);
+        }
+        if (cover && !firstIsCover) out.push(cover);
+        return out.length === total ? out : null;
+    }
+
+    // common.js 의 parallel 은 전체 예산이 14초라 쪽이 많은 사진집에서 중간에 멈춘다.
+    // 메이쥔투 전용으로 예산 제한 없이 남은 쪽을 5개씩 병렬로 받는다(쪽당 8초 제한은 그대로).
+    async fetchAllPages(base, from, to, concurrency) {
+        const count = to - from + 1;
+        if (count <= 0) return [];
+        const results = new Array(count);
+        let next = from;
+        const worker = async () => {
+            while (next <= to) {
+                const p = next++;
+                const pp = base + "-" + p + ".html";
+                try {
+                    const html = await this.fetchQuiet(pp);
+                    results[p - from] = html ? this.albumPhotos(new Document(html), this.urlOf(pp)) : [];
+                } catch (e) { results[p - from] = []; }
+            }
+        };
+        const ws = [];
+        const n = Math.min(concurrency || 5, count);
+        for (let i = 0; i < n; i++) ws.push(worker());
+        for (const w of ws) await w;
+        const out = [];
+        for (const arr of results) if (arr) for (const u of arr) if (out.indexOf(u) < 0) out.push(u);
+        return out;
+    }
+
     async parseGallery(doc, pageUrl, path) {
         const name = nodeText(doc.selectFirst("h1")) || nodeText(doc.selectFirst("h2"));
         if (!name) throw new Error("사진집 제목을 찾을 수 없습니다.");
-        const photos = this.albumPhotos(doc, pageUrl);
+        const first = this.albumPhotos(doc, pageUrl);
         const total = this.totalPages(doc, path);
+        let photos = first;
         if (total > 1) {
             const base = path.replace(/\.html$/i, "");
-            const max = Math.min(total, 120);
-            const pages = [];
-            for (let p = 2; p <= max; p++) pages.push(p);
-            const results = await this.parallel(pages, async (p) => {
-                const pp = base + "-" + p + ".html";
-                const html = await this.fetchQuiet(pp);
-                if (!html) return [];
-                return this.albumPhotos(new Document(html), this.urlOf(pp));
-            });
-            for (const arr of results) for (const u of arr) if (photos.indexOf(u) < 0) photos.push(u);
+            const max = Math.min(total, 400);
+            const lastUrl = base + "-" + max + ".html";
+            let lastPhotos = [];
+            try {
+                const html = await this.fetchQuiet(lastUrl);
+                if (html) lastPhotos = this.albumPhotos(new Document(html), this.urlOf(lastUrl));
+            } catch (e) { lastPhotos = []; }
+            let derived = this.derivePhotos(first, lastPhotos, max);
+            if (derived) {
+                photos = derived;
+            } else {
+                const rest = await this.fetchAllPages(base, 2, max, 5);
+                photos = first.slice();
+                for (const u of rest) if (photos.indexOf(u) < 0) photos.push(u);
+            }
         }
         const genre = [];
-        for (const a of doc.select(".tags a, a[href^='/tags/']")) {
+        for (const a of doc.select(".tags a, .relation_tags > a, a[href^='/tags/']")) {
             const t = nodeText(a);
             if (t && genre.indexOf(t) < 0 && t.length <= 30) genre.push(t);
         }
-        return { name: name, photos: photos, genre: genre, extra: total > 1 ? "전체 " + total + "장" : "" };
+        return { name: name, photos: photos, genre: genre, extra: total > 1 ? "전체 " + photos.length + "장" : "" };
     }
 }

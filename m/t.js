@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "en",
     "baseUrl": "https://cosplayrule34.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/t.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "cosplayrule34.com(CosplayRule34)의 성인(NSFW) 코스프레·rule34 사진 갤러리 확장입니다. 목록은 최신(/?page=), 인기(/top), 분류(/category/<슬러그>)와 검색(/search/<검색어>)을 씁니다. 게시물당 공개 사진은 미리보기 2장뿐이고(제목의 전체 장수는 다운로드용), 1280 또는 604 WebP 원본 두 장을 보여줍니다. 2026-12-24 기준 Cloudflare 관리 챌린지가 간헐적으로 떠서(레퍼러 없는 하위 요청에서 HTTP 403) HTML 요청에 Referer 를 붙이고 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 403이 계속되면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "cosplayrule34.com(CosplayRule34)의 성인(NSFW) 코스프레·rule34 사진 갤러리 확장입니다. 목록은 최신(/?page=), 인기(/top), 분류(/category/<슬러그>)와 검색(/search/<검색어>)을 씁니다. 게시물 화면은 처음 2장만 HTML 에 있고 나머지는 스크롤할 때 사이트의 공개 API(/cms/load-more-photos.php)로 불러오므로, 0.1.1 은 같은 방법으로 남은 사진을 끝까지 받아 공개된 사진을 모두 번호순으로 보여줍니다(사이트에 파일이 없는 번호는 건너뜀). 2026-12-24 기준 Cloudflare 관리 챌린지가 간헐적으로 떠서(레퍼러 없는 하위 요청에서 HTTP 403) HTML 요청에 Referer 를 붙이고 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 403이 계속되면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -582,13 +582,97 @@ class DefaultExtension extends BaseExtension {
         return { list: list, hasNext: list.length > 0 && this.nextExists(doc, pageUrl) };
     }
 
+    // 페이지 스크립트의 const/let 이름 = 값; 에서 값을 읽는다.
+    scriptConst(doc, name) {
+        const re = new RegExp("(?:const|let|var)\\s+" + name + "\\s*=\\s*([^;\\n]+);");
+        for (const sc of doc.select("script")) {
+            const m = re.exec(String(sc.text || ""));
+            if (m) return m[1].trim();
+        }
+        return "";
+    }
+
+    jsScalar(raw) {
+        const s = String(raw || "").trim();
+        if ((s.charAt(0) === '"' && s.charAt(s.length - 1) === '"') || (s.charAt(0) === "'" && s.charAt(s.length - 1) === "'")) {
+            return s.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, "\\");
+        }
+        return s;
+    }
+
+    photoIndex(url) {
+        const m = /(\d+)\.[A-Za-z0-9]+(?:[?#].*)?$/.exec(String(url || ""));
+        return m ? Number(m[1]) : 0;
+    }
+
+    // 사이트는 처음 2장만 HTML 에 넣고 나머지는 스크롤할 때 /cms/load-more-photos.php 로
+    // 불러온다(로그인 불필요, 페이지 스크립트에 적힌 공개 값 그대로 POST). 같은 방법으로
+    // 남은 사진을 끝까지 받아 모든 공개 사진을 보여준다.
+    async loadRemainingPhotos(doc, pageUrl, photos) {
+        const albumRaw = this.scriptConst(doc, "albumId");
+        const ownerRaw = this.scriptConst(doc, "ownerId");
+        const totalRaw = this.scriptConst(doc, "totalPhotos");
+        const initialRaw = this.scriptConst(doc, "initialPhotos");
+        const perRaw = this.scriptConst(doc, "photosPerLoad");
+        const dlRaw = this.scriptConst(doc, "download");
+        const dlIdRaw = this.scriptConst(doc, "downloadId");
+        const titleRaw = this.scriptConst(doc, "title");
+        if (!albumRaw || !totalRaw) return;
+        const total = Math.min(Number(totalRaw) || 0, 300);
+        const perLoad = Number(perRaw) > 0 ? Number(perRaw) : 10;
+        const initial = Number(initialRaw) > 0 ? Number(initialRaw) : photos.length;
+        let counter = Number(this.scriptConst(doc, "counter")) || 3;
+        let offset = initial;
+        for (let guard = 0; guard < 30 && offset < total; guard++) {
+            const limit = Math.min(perLoad, total - offset);
+            let res;
+            try {
+                res = await this.client.post(this.urlOf("/cms/load-more-photos.php"), {
+                    "User-Agent": USER_AGENT,
+                    "Accept": "application/json, text/plain, */*",
+                    "Content-Type": "application/json",
+                    "Referer": pageUrl,
+                    "Origin": this.baseUrl,
+                    "Accept-Language": ACCEPT_LANGUAGE
+                }, {
+                    album_id: this.jsScalar(albumRaw),
+                    owner_id: this.jsScalar(ownerRaw),
+                    download: Number(dlRaw) || 0,
+                    download_id: Number(dlIdRaw) || 0,
+                    offset: offset,
+                    limit: limit,
+                    title: this.jsScalar(titleRaw),
+                    counter: counter
+                });
+            } catch (e) { break; }
+            const status = res && typeof res.statusCode === "number" ? res.statusCode : 0;
+            if (status < 200 || status >= 300) break;
+            let data;
+            try { data = JSON.parse(String((res && res.body) || "")); } catch (e) { break; }
+            const arr = (data && data.photos) || [];
+            if (!arr.length) break;
+            for (const p of arr) {
+                if (p && typeof p.counter === "number" && p.counter) counter = p.counter;
+                const html = String((p && p.html) || "");
+                if (html.indexOf("photo-item") < 0) continue;
+                const d = new Document(html);
+                for (const a of d.select("a[data-fancybox='gallery'][href]")) {
+                    const abs = absoluteUrl(attr(a, "href"), pageUrl);
+                    if (/^https?:\/\//i.test(abs) && photos.indexOf(abs) < 0) photos.push(abs);
+                }
+            }
+            offset += arr.length;
+            if (arr.length < limit) break;
+        }
+    }
+
     async parseGallery(doc, pageUrl, path) {
         const h1 = nodeText(doc.selectFirst("h1"));
         let name = "";
         let total = 0;
         // 페이지 안 스크립트의 const title = "..." 에 앨범 제목이 들어 있다.
         for (const sc of doc.select("script")) {
-            const m = /const title = "([^"]+)"/.exec(String(sc.text || ""));
+            const m = /(?:const|let)\s+title\s*=\s*"([^"]+)"/.exec(String(sc.text || ""));
             if (m && m[1]) { name = clean(m[1]); break; }
         }
         const tm = /(\d+)\s+leaked photos?/i.exec(h1);
@@ -608,6 +692,8 @@ class DefaultExtension extends BaseExtension {
             const abs = absoluteUrl(raw, pageUrl);
             if (/^https?:\/\//i.test(abs) && photos.indexOf(abs) < 0) photos.push(abs);
         }
+        if (photos.length) await this.loadRemainingPhotos(doc, pageUrl, photos);
+        photos.sort((a, b) => this.photoIndex(a) - this.photoIndex(b));
         const genre = [];
         for (const a of doc.select("a[href^='/cosplay/'], a[href^='/fandom/']")) {
             const t = nodeText(a);
@@ -615,7 +701,9 @@ class DefaultExtension extends BaseExtension {
         }
         let extra = "";
         if (total && photos.length && total > photos.length)
-            extra = "공개 미리보기 " + photos.length + "장 (전체 " + total + "장)";
+            extra = "공개 사진 " + photos.length + "장 (사이트 표기 " + total + "장)";
+        else if (total && photos.length >= total)
+            extra = "전체 " + total + "장";
         return { name: name, photos: photos, genre: genre, extra: extra };
     }
 }

@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "en",
     "baseUrl": "https://hentai-cosplay-xxx.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/s.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 0.1.1: 목록 선택자를 넓히고, Cloudflare 확인·차단 등으로 목록을 받지 못했을 때 빈 목록 대신 이유를 알려주는 오류를 띄웁니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -566,23 +566,57 @@ class DefaultExtension extends BaseExtension {
         return false;
     }
 
+    emptyListError() {
+        return "Hentai Cosplay 목록을 받지 못했습니다. Cloudflare 확인 페이지이거나 사이트가 차단한 상태입니다. VPN이나 앱 설정의 출구 노드를 켜고 다시 시도해 주세요 (HTTP 403).";
+    }
+
     parseListing(doc, pageUrl) {
         const list = [];
-        for (const it of doc.select("ul#image-list li")) {
-            const a = it.selectFirst(".image-list-item-image a[href]") || it.selectFirst("a[href^='/image/']");
+        const seen = {};
+        const add = function (link, name, imageUrl) {
+            if (!link || seen[link]) return;
+            seen[link] = true;
+            list.push({ name: name || link, link: link, imageUrl: imageUrl || "" });
+        };
+        const rows = doc.select("ul#image-list li");
+        const items = rows.length ? rows : doc.select(".image-list-item");
+        for (const it of items) {
+            const a = it.selectFirst(".image-list-item-image a[href]") || it.selectFirst(".image-list-item-title a[href]") || it.selectFirst("a[href]");
             if (!a) continue;
             const link = pathOf(attr(a, "href")).replace(/[?#].*$/, "");
             if (link.indexOf("/image/") !== 0) continue;
             const img = it.selectFirst("img");
             let name = nodeText(it.selectFirst(".image-list-item-title a")) || nodeText(it.selectFirst(".image-list-item-title"));
             if (!name && img) name = clean(attr(img, "alt"));
-            if (!name) name = link;
             let imageUrl = "";
             if (img) {
                 const raw = attr(img, "data-src") || attr(img, "src");
                 try { imageUrl = raw ? absoluteUrl(raw, pageUrl) : ""; } catch (e) { imageUrl = ""; }
             }
-            list.push({ name: name, link: link, imageUrl: imageUrl });
+            add(link, name, imageUrl);
+        }
+        // 목록 틀이 바뀐 경우: 페이지 안의 /image/ 게시물 링크를 모두 모아 카드로 만든다.
+        if (!list.length) {
+            for (const a of doc.select("a[href*='/image/']")) {
+                const link = pathOf(attr(a, "href")).replace(/[?#].*$/, "");
+                if (link.indexOf("/image/") !== 0) continue;
+                const img = a.selectFirst("img");
+                let name = nodeText(a);
+                if (!name && img) name = clean(attr(img, "alt"));
+                let imageUrl = "";
+                if (img) {
+                    const raw = attr(img, "data-src") || attr(img, "src");
+                    try { imageUrl = raw ? absoluteUrl(raw, pageUrl) : ""; } catch (e) { imageUrl = ""; }
+                }
+                add(link, name, imageUrl);
+            }
+        }
+        // 목록 화면이 아닌 HTML(Cloudflare 확인 페이지·차단 페이지·빈 응답)이면
+        // 빈 목록을 조용히 돌려주지 않고 이유를 알려준다.
+        if (!list.length) {
+            const hasShell = doc.select("ul#image-list, #image-list, .image-list-item").length > 0;
+            const hasLinks = doc.select("a[href]").length > 6;
+            if (!hasShell || !hasLinks) throw new Error(this.emptyListError());
         }
         return { list: list, hasNext: list.length > 0 && this.nextExists(doc, pageUrl) };
     }
@@ -591,11 +625,28 @@ class DefaultExtension extends BaseExtension {
         let name = nodeText(doc.selectFirst("h2")) || nodeText(doc.selectFirst("h1"));
         if (!name) throw new Error("갤러리 제목을 찾을 수 없습니다.");
         const photos = [];
-        for (const a of doc.select("#display_image_detail a[data-modal-gallery-image-item]")) {
-            const raw = attr(a, "href");
-            if (!raw) continue;
-            const abs = absoluteUrl(raw, pageUrl);
+        const pushPhoto = function (raw) {
+            if (!raw) return;
+            let abs;
+            try { abs = absoluteUrl(raw, pageUrl); } catch (e) { return; }
             if (/^https?:\/\//i.test(abs) && photos.indexOf(abs) < 0) photos.push(abs);
+        };
+        for (const a of doc.select("#display_image_detail a[data-modal-gallery-image-item]")) {
+            pushPhoto(attr(a, "href"));
+        }
+        if (!photos.length) {
+            for (const a of doc.select("#display_image_detail a[href]")) {
+                const raw = attr(a, "href");
+                if (!/\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(raw)) continue;
+                pushPhoto(raw);
+            }
+        }
+        if (!photos.length) {
+            for (const img of doc.select("#display_image_detail img")) {
+                const raw = attr(img, "data-src") || attr(img, "src");
+                if (!/\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(raw)) continue;
+                pushPhoto(raw);
+            }
         }
         const genre = [];
         for (const a of doc.select("a[href^='/search/tag/']")) {

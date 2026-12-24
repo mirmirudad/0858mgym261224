@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "en",
     "baseUrl": "https://www.metarthunter.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/m.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "www.metarthunter.com(MetArt Hunter)의 성인(NSFW) 누드 사진 세트 확장입니다. 목록은 최신(/sort/newest/), 인기(/sort/popular/), 트렌딩(/sort/trending/)을 씁니다. 사용자 정의 카테고리에는 model:<모델>, tag:<태그>, collection:<컬렉션> 형식으로 적으면 해당 목록을 보여줍니다. 세트 상세의 1200px JPG 원본(cdn.metarthunter.com)을 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "www.metarthunter.com(MetArt Hunter)의 성인(NSFW) 누드 사진 세트 확장입니다. 목록은 최신(/sort/newest/), 인기(/sort/popular/), 트렌딩(/sort/trending/)을 씁니다. 사용자 정의 카테고리에는 model:<모델>, tag:<태그>, collection:<컬렉션> 형식으로 적으면 해당 목록을 보여줍니다. 세트 상세의 1200px JPG 원본(cdn.metarthunter.com)을 사진 번호 순서(01→마지막)로 정렬해 보여줍니다(0.1.1: 사진 순서를 파일 번호로 바로잡음). 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -592,6 +592,26 @@ class DefaultExtension extends BaseExtension {
         return { list: list, hasNext: list.length > 0 && this.nextExists(doc, pageUrl) };
     }
 
+    // 파일 이름 끝의 사진 번호(예: .../0013-01_1200.jpg → 1, 0013-18_1200.jpg → 18).
+    // 번호가 없는 주소는 -1 로 두어 원래 순서 그대로 뒤에 남긴다.
+    photoNumber(url) {
+        const m = /-(\d+)(?:_\d+)?\.[a-z0-9]{2,5}(?:[?#].*)?$/i.exec(String(url || ""));
+        return m ? Number(m[1]) : -1;
+    }
+
+    // 사진은 세트의 첫 장(가장 작은 번호)부터 마지막 장(가장 큰 번호) 순서로 보여준다.
+    // 사이트 HTML 의 <li> 순서가 뒤집혀 오거나 순서가 바뀌어도 번호로 정렬해 바로잡는다.
+    sortPhotos(photos) {
+        const keyed = photos.map(function (u, i) { return { u: u, i: i, n: this.photoNumber(u) }; }.bind(this));
+        keyed.sort(function (a, b) {
+            if (a.n >= 0 && b.n >= 0) return a.n !== b.n ? a.n - b.n : a.i - b.i;
+            if (a.n >= 0) return -1;
+            if (b.n >= 0) return 1;
+            return a.i - b.i;
+        });
+        return keyed.map(function (x) { return x.u; });
+    }
+
     async parseGallery(doc, pageUrl, path) {
         const name = nodeText(doc.selectFirst("h1"));
         if (!name) throw new Error("세트 제목을 찾을 수 없습니다.");
@@ -611,6 +631,7 @@ class DefaultExtension extends BaseExtension {
                 if (/^https?:\/\//i.test(abs) && photos.indexOf(abs) < 0) photos.push(abs);
             }
         }
+        const ordered = this.sortPhotos(photos);
         const genre = [];
         for (const a of doc.select("a[href*='/tag/']")) {
             const t = nodeText(a);
@@ -619,6 +640,6 @@ class DefaultExtension extends BaseExtension {
         let author = "";
         const model = doc.selectFirst("a[href*='/model/']");
         if (model) author = nodeText(model);
-        return { name: name, photos: photos, genre: genre, author: author };
+        return { name: name, photos: ordered, genre: genre, author: author };
     }
 }
