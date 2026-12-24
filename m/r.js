@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "ja",
     "baseUrl": "https://www.everiaclub.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/r.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "www.everiaclub.com(Everia Club, 일본 写真集 사진 세트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/?page=)과 검색(/search.php?keyword=)을 쓰고, 상세 사진(files.pursue.cc 호스팅 JPG)을 순서대로 보여줍니다. 사이트에 분류 목록이 없어 소스 설정의 '사용자 정의 카테고리' 값은 검색 키워드로 씁니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "www.everiaclub.com(Everia Club, 일본 写真集 사진 세트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/?page=)과 검색(/search.php?keyword=)을 쓰고, 상세 사진(files.pursue.cc 호스팅 JPG)을 순서대로 보여줍니다. 0.1.1: 상세 페이지의 오른쪽 사이드바(div.mainright)에 붙은 다른 사진집 추천 썸네일 50장(img.alazy, 220px)까지 갤러리 사진으로 읽어, 본문 사진 뒤에 똑같은 사진이 반복되고 사진 수가 부풀던 문제를 고쳐 왼쪽 본문(div.mainleft) 사진만 보여줍니다. 사이트에 분류 목록이 없어 소스 설정의 '사용자 정의 카테고리' 값은 검색 키워드로 씁니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -575,7 +575,12 @@ class DefaultExtension extends BaseExtension {
         if (!name) name = nodeText(doc.selectFirst("title")).replace(/\s*-\s*Everia club\s*$/i, "");
         if (!name) throw new Error("사진집 제목을 찾을 수 없습니다.");
         const photos = [];
-        for (const img of doc.select("img[data-original], img[data-src], .content img, .main img")) {
+        // 0.1.1: 갤러리 사진은 왼쪽 본문 div.mainleft 의 img.lazy(data-original, width 1000px) 뿐이다.
+        // 오른쪽 div.mainright 에는 다른 사진집의 추천 썸네일 50장(img.alazy, width 220px)이 모든 갤러리에
+        // 똑같이 들어 있어서, 문서 전체 img 를 읽으면 본문 사진 뒤에 같은 추천 썸네일이 반복됐다.
+        for (const img of doc.select("div.mainleft img")) {
+            if (/\balazy\b/i.test(attr(img, "class"))) continue;
+            if (/^220(px)?$/i.test(attr(img, "width"))) continue;
             let raw = attr(img, "data-original") || attr(img, "data-src") || attr(img, "src");
             if (!raw || raw.indexOf("data:") === 0 || raw.indexOf("/static/") === 0) continue;
             let abs;
