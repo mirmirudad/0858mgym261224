@@ -95,14 +95,14 @@
     "lang": "ja",
     "baseUrl": "https://jjgirls.com",
     "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/g.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "jjgirls.com(JJGirls, 일본 AV 사진 사이트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 /archive/<쪽> 아카이브와 /match.php?model=<검색어> 검색을 쓰고, 갤러리 상세의 원본 JPG(예: 851×1220) 12장을 파일 번호 순서대로 보여줍니다. 사이트에 인기 목록이 따로 없어 인기 탭도 최신 아카이브를 보여줍니다(0.1.0). 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 Cloudflare가 이 네트워크(ASN)를 막아(HTTP 403, error code 1005) 서버 라이브 확인을 못 했고, 일본 경유 브라우저와 아카이브 캡처로 실제 구조를 확인해 작성했습니다. 앱에서 403·연결 끊김이 나면 VPN이나 앱 설정의 '출구 노드'를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/g.js?v=0.1.0"
+    "notes": "jjgirls.com(JJGirls, 일본 AV 사진 사이트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 /archive/<쪽> 아카이브와 /match.php?model=<검색어> 검색을 쓰고, 갤러리 상세의 원본 JPG(예: 851×1220, 갤러리에 따라 10~80장)를 파일 번호 순서대로 보여줍니다. 사이트에 인기 목록이 따로 없어 인기 탭도 최신 아카이브를 보여줍니다(0.1.1). 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 Cloudflare가 이 네트워크(ASN)를 막아(HTTP 403, error code 1005) 서버 라이브 확인을 못 했고, 일본 경유 브라우저와 아카이브 캡처로 실제 구조를 확인해 작성했습니다. 앱에서 403·연결 끊김이 나면 VPN이나 앱 설정의 '출구 노드'를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 제목 h2가 없는 TGP·제휴 갤러리(/cosplay/·/kogal/·/asian4you/·/xjapanese/·/idols69/·/jsexnetwork/·/photo/ 등)도 <title>과 페이지 안 사진 링크로 열도록 고쳤습니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/g.js?v=0.1.1"
   },
   {
     "id": 277164076,
