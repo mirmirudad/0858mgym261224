@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "en",
     "baseUrl": "https://hentai-cosplay-xxx.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/s.png",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 0.1.1: 목록 선택자를 넓히고, Cloudflare 확인·차단 등으로 목록을 받지 못했을 때 빈 목록 대신 이유를 알려주는 오류를 띄웁니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 0.1.1: 목록 선택자를 넓히고, Cloudflare 확인·차단 등으로 목록을 받지 못했을 때 빈 목록 대신 이유를 알려주는 오류를 띄웁니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 0.1.2: 최신 목록 HTML 의 추가 ul#image-list 블록(사이드바 위젯 빈 자리 템플릿 /image/side-recent-1/ 등)이 가짜 카드로 끼어들어, 그 카드를 누르면 Page not found 페이지에서 '사진을 찾을 수 없습니다' 오류가 나던 문제를 고쳤습니다(본 목록 첫 ul#image-list 만 읽고 side- 주소는 건너뜀). 사이트 머리글 h1(Hentai Cosplay)을 게시물 제목으로 오인하지 않고, 사진이 없는 페이지는 이유를 분명히 알려줍니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -575,10 +575,17 @@ class DefaultExtension extends BaseExtension {
         const seen = {};
         const add = function (link, name, imageUrl) {
             if (!link || seen[link]) return;
+            // 0.1.2: 페이지 아래 사이드바 위젯(최근 본 글·인기 등)은 서버 HTML 에 빈 자리 표시 템플릿 카드
+            // (/image/side-recent-1/ 등)를 두고 JS 로 채운다. 그대로 두면 목록에 가짜 카드가 끼어들어
+            // 눌렀을 때 'Page not found' 페이지가 열리고 사진을 찾지 못한다.
+            if (link.indexOf("/image/side-") === 0) return;
             seen[link] = true;
             list.push({ name: name || link, link: link, imageUrl: imageUrl || "" });
         };
-        const rows = doc.select("ul#image-list li");
+        // 0.1.2: 이 사이트는 ul#image-list 블록을 여러 개 둔다(본 목록 + 사이드바 목록).
+        // 가장 처음의 ul#image-list 가 본 목록이므로 거기서만 카드를 읽는다.
+        const main = doc.selectFirst("ul#image-list");
+        const rows = main ? main.select("li") : doc.select("ul#image-list li");
         const items = rows.length ? rows : doc.select(".image-list-item");
         for (const it of items) {
             const a = it.selectFirst(".image-list-item-image a[href]") || it.selectFirst(".image-list-item-title a[href]") || it.selectFirst("a[href]");
@@ -621,9 +628,24 @@ class DefaultExtension extends BaseExtension {
         return { list: list, hasNext: list.length > 0 && this.nextExists(doc, pageUrl) };
     }
 
+    // 게시물 제목. 사이트 머리글의 h1("Hentai Cosplay")과 'Page not found' 안내는 게시물 제목이 아니다.
+    galleryTitle(doc) {
+        const h2 = nodeText(doc.selectFirst("h2"));
+        if (h2) return h2;
+        const h1s = doc.selectFirst("h1") ? doc.select("h1") : [];
+        for (const h of h1s) {
+            const t = nodeText(h);
+            if (!t) continue;
+            if (/^hentai\s*cosplay$/i.test(t)) continue;
+            if (t.toLowerCase().indexOf("not found") >= 0) return "";
+            return t;
+        }
+        return "";
+    }
+
     async parseGallery(doc, pageUrl, path) {
-        let name = nodeText(doc.selectFirst("h2")) || nodeText(doc.selectFirst("h1"));
-        if (!name) throw new Error("갤러리 제목을 찾을 수 없습니다.");
+        const name = this.galleryTitle(doc);
+        if (!name) throw new Error("게시물을 찾지 못했습니다. 삭제되었거나 잘못된 주소(Page not found)입니다.");
         const photos = [];
         const pushPhoto = function (raw) {
             if (!raw) return;
@@ -631,23 +653,25 @@ class DefaultExtension extends BaseExtension {
             try { abs = absoluteUrl(raw, pageUrl); } catch (e) { return; }
             if (/^https?:\/\//i.test(abs) && photos.indexOf(abs) < 0) photos.push(abs);
         };
-        for (const a of doc.select("#display_image_detail a[data-modal-gallery-image-item]")) {
+        const box = "#display_image_detail, [data-modal-gallery-image-container]";
+        for (const a of doc.select("#display_image_detail a[data-modal-gallery-image-item], [data-modal-gallery-image-container] a[data-modal-gallery-image-item]")) {
             pushPhoto(attr(a, "href"));
         }
         if (!photos.length) {
-            for (const a of doc.select("#display_image_detail a[href]")) {
+            for (const a of doc.select("#display_image_detail a[href], [data-modal-gallery-image-container] a[href]")) {
                 const raw = attr(a, "href");
                 if (!/\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(raw)) continue;
                 pushPhoto(raw);
             }
         }
         if (!photos.length) {
-            for (const img of doc.select("#display_image_detail img")) {
+            for (const img of doc.select("#display_image_detail img, [data-modal-gallery-image-container] img")) {
                 const raw = attr(img, "data-src") || attr(img, "src");
                 if (!/\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(raw)) continue;
                 pushPhoto(raw);
             }
         }
+        if (!photos.length) throw new Error("이 게시물에서 사진을 찾지 못했습니다. 사진이 없는 페이지이거나 사이트 화면 구조가 바뀐 경우입니다.");
         const genre = [];
         for (const a of doc.select("a[href^='/search/tag/']")) {
             const t = nodeText(a);

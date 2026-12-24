@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "zh-tw",
     "baseUrl": "https://meijuntu.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/q.png",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "meijuntu.com(俊美圖)의 성인(NSFW) 사진집 갤러리 확장입니다. 목록은 최신(/beauty/index-N.html), 熱門排行(/beauty/hot-N.html), 街拍(/street/), 帥哥(/handsome/), 사용자 정의 카테고리의 모델 슬러그(/model/<슬러그>.html)를 쓰고, 검색은 /search/?q= 가 넘어가는 모델 페이지를 읽습니다. 사진집 상세는 페이지당 사진 1장이고 파일 이름이 번호순(.../0001.webp …)이라, 첫 쪽과 마지막 쪽만 확인해 전체 사진 주소를 만들고(규칙이 다르면 남은 쪽을 모두 받음) 전 사진을 보여줍니다. 0.1.2: 街拍(/street/) 상세(.news-body, data-original)의 여러 장 사진을 읽고, 오래된 사진집에서 쪽 HTML을 5개씩 빠르게 받다가 사이트의 요청 제한(10초에 약 19~20번, HTTP 429)에 걸려 19장에서 멈추던 문제를 고쳤습니다(쪽 요청 0.65초 간격 + 429 시 Retry-After 뒤 재시도, 첫 두 쪽이 해시 파일명인 사진집 규칙 추가). 사진은 s.wujituku.com·i.wujituku.com 에서 불러옵니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "meijuntu.com(俊美圖)의 성인(NSFW) 사진집 갤러리 확장입니다. 목록은 최신(/beauty/index-N.html), 熱門排行(/beauty/hot-N.html), 街拍(/street/), 帥哥(/handsome/), 사용자 정의 카테고리의 모델 슬러그(/model/<슬러그>.html)를 쓰고, 검색은 /search/?q= 가 넘어가는 모델 페이지를 읽습니다. 사진집 상세는 페이지당 사진 1장이고 파일 이름이 번호순(.../0001.webp …)이라, 첫 쪽과 마지막 쪽만 확인해 전체 사진 주소를 만들고(규칙이 다르면 남은 쪽을 모두 받음) 전 사진을 보여줍니다. 0.1.2: 街拍(/street/) 상세(.news-body, data-original)의 여러 장 사진을 읽고, 오래된 사진집에서 쪽 HTML을 5개씩 빠르게 받다가 사이트의 요청 제한(10초에 약 19~20번, HTTP 429)에 걸려 19장에서 멈추던 문제를 고쳤습니다(쪽 요청 0.65초 간격 + 429 시 Retry-After 뒤 재시도, 첫 두 쪽이 해시 파일명인 사진집 규칙 추가). 0.1.3: 쪽마다 파일명이 해시인 큰 사진집(예: 131쪽)을 0.65초 간격으로 한 번에 받으면 약 87초가 걸려 앱의 호출 제한 시간(40초)에 걸려 타임아웃 오류가 나던 문제를 고쳤습니다. 규칙을 추정할 수 없는 큰 사진집은 15쪽 이하 편(챕터)으로 나눠 각 편을 약 10초 안에 받고, 번호 규칙 사진집은 지금처럼 작품 하나에 한 편으로 전체 사진을 만듭니다. 사진은 s.wujituku.com·i.wujituku.com 에서 불러옵니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -531,6 +531,20 @@ const PAGE_RETRY_WAIT_MS = 10000;
 const PAGE_MAX_TRIES = 5;
 const PAGE_CONCURRENCY = 3;
 const MAX_ALBUM_PAGES = 1000;
+// 0.1.3: Mangayomi Glitch 는 확장 호출 하나(getDetail·getPageList)가 40초를 넘으면
+// isolate 를 끊고 TimeoutException("타임아웃 에러")을 낸다(isolate_pool_glitch.dart requestTimeout=40s).
+// 쪽마다 HTML 을 받아야 하는 사진집(해시 파일명 등 규칙을 추정할 수 없는 사진집)이 클 때
+// 0.65초 간격으로 한 번에 다 받으면 131쪽 ≈ 87초가 걸려 반드시 시간 초과가 난다.
+// 그래서 그런 사진집은 15쪽 이하짜리 편(챕터)으로 나눈다: 14×0.65초 + 요청 ≈ 10초 < 40초.
+// 15쪽은 0.65초 간격에서도 10초에 16번 이하라 Cloudflare 한도(약 19~20번/10초) 안에 든다.
+const CHAPTER_MAX_PAGES = 15;
+// 같은 실행(워커) 안에서 getDetail → getPageList 로 이어질 때 다시 받지 않도록 잠깐 담아 둔다.
+const HEAD_CACHE_TTL = 180000;
+const HEAD_CACHE_MAX = 16;
+const PAGE_HTML_CACHE_TTL = 120000;
+const PAGE_HTML_CACHE_MAX = 48;
+const PHOTO_CACHE_TTL = 180000;
+const PHOTO_CACHE_MAX = 16;
 
 class DefaultExtension extends BaseExtension {
     detailPath(url) {
@@ -603,7 +617,16 @@ class DefaultExtension extends BaseExtension {
     }
 
     // 사이트 HTML 요청은 0.65초 간격으로만 보낸다(429 방지). 모든 fetchHtml 호출이 이 간격을 지킨다.
-    sleep(ms) { return new Promise(r => setTimeout(r, Math.max(0, ms))); }
+    // 생명주기: 앱 런타임(flutter_qjs)은 QuickJS 전역에 setTimeout 을 심고(JavaScriptRuntime.init →
+    // _setupSetTimeout) Mangayomi Glitch 의 JavascriptRuntimeGlitch 가 'SetTimeout' 채널을 Dart Timer 로
+    // 처리한다. setTimeout 이 없는 런타임이라도 동작하도록, 그런 경우엔 짧게 자리에서 기다린다.
+    sleep(ms) {
+        const wait = Math.max(0, ms);
+        if (typeof setTimeout === "function") return new Promise(r => setTimeout(r, wait));
+        const end = Date.now() + wait;
+        while (Date.now() < end) { }
+        return Promise.resolve();
+    }
 
     async waitForSlot() {
         const now = Date.now();
@@ -632,17 +655,43 @@ class DefaultExtension extends BaseExtension {
         }
     }
 
+    // 쪽 HTML 캐시(같은 워커 안에서 verifyDerived·다음 편 요청이 같은 쪽을 다시 받지 않게).
+    pageHtmlGet(url) {
+        const m = this._pageHtml;
+        const e = m && m[url];
+        if (!e) return null;
+        if (Date.now() - e.t > PAGE_HTML_CACHE_TTL) { delete m[url]; return null; }
+        e.t = Date.now();
+        return e.h;
+    }
+
+    pageHtmlPut(url, html) {
+        const m = this._pageHtml || (this._pageHtml = {});
+        const keys = Object.keys(m);
+        if (!(url in m) && keys.length >= PAGE_HTML_CACHE_MAX) {
+            let old = keys[0], oldT = m[old].t;
+            for (const k of keys) if (m[k].t < oldT) { old = k; oldT = m[k].t; }
+            delete m[old];
+        }
+        m[url] = { h: html, t: Date.now() };
+    }
+
     // 쪽 HTML 한 장을 받는다. 429(Cloudflare 1015)면 Retry-After(보통 10초)만큼 기다렸다 다시 보낸다.
     // 끝내 못 받으면 빈 문자열.
     async fetchPage(pathOrUrl) {
         const url = /^https?:\/\//i.test(pathOrUrl) ? encodeUrl(pathOrUrl) : this.urlOf(pathOrUrl);
+        const hit = this.pageHtmlGet(url);
+        if (hit !== null) return hit;
         for (let attempt = 0; attempt < PAGE_MAX_TRIES; attempt++) {
             await this.waitForSlot();
             let res = null;
             try { res = await this.prefetchClient.get(url, this.pageHeaders()); } catch (e) { res = null; }
             const status = res && typeof res.statusCode === "number" ? res.statusCode : 0;
             const body = res && res.body !== undefined && res.body !== null ? String(res.body) : "";
-            if (status >= 200 && status < 300 && body && !CHALLENGE_RE.test(body)) return body;
+            if (status >= 200 && status < 300 && body && !CHALLENGE_RE.test(body)) {
+                this.pageHtmlPut(url, body);
+                return body;
+            }
             if (status === 404) return "";
             let wait = 800 * (attempt + 1);
             if (status === 429 || /error code:\s*1015/i.test(body)) {
@@ -761,7 +810,9 @@ class DefaultExtension extends BaseExtension {
             if (p >= 2 && p <= total - 1 && pages.indexOf(p) < 0) pages.push(p);
         }
         for (const p of pages) {
-            if (await this.pagePhoto(base, p) !== derived[p - 1]) return false;
+            const got = await this.pagePhoto(base, p);
+            if (!got) continue; // 일시적으로 못 받은 쪽은 판정하지 않는다(규칙 자체는 첫·끝 쪽으로 이미 맞춰 봤다).
+            if (got !== derived[p - 1]) return false;
         }
         return true;
     }
@@ -826,46 +877,195 @@ class DefaultExtension extends BaseExtension {
         return out;
     }
 
-    async parseGallery(doc, pageUrl, path) {
+    // 첫 쪽(제목·첫 사진·전체 쪽 수·태그)만 읽는다. 1요청 + 0.65초 간격.
+    async albumHead(path) {
+        const now = Date.now();
+        const m = this._headCache;
+        const hit = m && m[path];
+        if (hit && now - hit.t < HEAD_CACHE_TTL) return hit;
+        const pageUrl = this.urlOf(path);
+        const html = await this.fetchHtml(pageUrl);
+        if (!html) throw new Error("사진집 페이지를 받지 못했습니다.");
+        const doc = new Document(html);
         const name = nodeText(doc.selectFirst("h1")) || nodeText(doc.selectFirst("h2"));
         if (!name) throw new Error("사진집 제목을 찾을 수 없습니다.");
         const first = this.albumPhotos(doc, pageUrl);
-        const total = this.totalPages(doc, path);
-        let photos = first;
-        let pagesTotal = 1;
-        if (total > 1) {
-            const base = path.replace(/\.html$/i, "");
-            const max = Math.min(total, MAX_ALBUM_PAGES);
-            pagesTotal = max;
-            const lastUrl = base + "-" + max + ".html";
-            let lastPhotos = [];
-            try {
-                const html = await this.fetchPage(lastUrl);
-                if (html) lastPhotos = this.albumPhotos(new Document(html), this.urlOf(lastUrl));
-            } catch (e) { lastPhotos = []; }
-            let derived = null;
-            if (max === total) {
-                derived = this.derivePhotos(first, lastPhotos, max);
-                if (!derived) derived = await this.deriveLoosePrefix(base, first, lastPhotos, max);
-                if (derived && !(await this.verifyDerived(base, derived, max))) derived = null;
-            }
-            if (derived) {
-                photos = derived;
-            } else {
-                const rest = await this.fetchAllPages(base, 2, max, PAGE_CONCURRENCY);
-                photos = first.slice();
-                for (const u of rest) if (photos.indexOf(u) < 0) photos.push(u);
-            }
-        }
+        let total = this.totalPages(doc, path);
+        if (total > MAX_ALBUM_PAGES) total = MAX_ALBUM_PAGES;
+        if (!(total >= 1)) total = 1;
         const genre = [];
         for (const a of doc.select(".tags a, .relation_tags > a, a[href^='/tags/']")) {
             const t = nodeText(a);
             if (t && genre.indexOf(t) < 0 && t.length <= 30) genre.push(t);
         }
-        let extra = "";
-        if (total > 1) {
-            extra = photos.length >= pagesTotal ? "전체 " + photos.length + "장" : "전체 " + pagesTotal + "쪽 중 " + photos.length + "장";
+        const head = { name: name, first: first, total: total, genre: genre, path: path, t: now };
+        const cache = this._headCache || (this._headCache = {});
+        const keys = Object.keys(cache);
+        if (!(path in cache) && keys.length >= HEAD_CACHE_MAX) {
+            let old = keys[0], oldT = cache[old].t;
+            for (const k of keys) if (cache[k].t < oldT) { old = k; oldT = cache[k].t; }
+            delete cache[old];
         }
-        return { name: name, photos: photos, genre: genre, extra: extra };
+        cache[path] = head;
+        return head;
+    }
+
+    // 첫 쪽·마지막 쪽(+필요하면 2·3쪽)만으로 전체 사진 주소를 만들 수 있는지 시도한다.
+    // 만들 수 있으면 쪽 HTML 을 거의 받지 않아 빠르다(보통 4~7요청 ≈ 4초). 안 되면 null.
+    async derivedPlan(path, head) {
+        if (head.total <= 1) return null;
+        const base = path.replace(/\.html$/i, "");
+        const lastUrl = base + "-" + head.total + ".html";
+        let lastPhotos = [];
+        try {
+            const html = await this.fetchPage(lastUrl);
+            if (html) lastPhotos = this.albumPhotos(new Document(html), this.urlOf(lastUrl));
+        } catch (e) { lastPhotos = []; }
+        let derived = this.derivePhotos(head.first, lastPhotos, head.total);
+        if (!derived) derived = await this.deriveLoosePrefix(base, head.first, lastPhotos, head.total);
+        if (derived && !(await this.verifyDerived(base, derived, head.total))) derived = null;
+        return derived ? derived : null;
+    }
+
+    // 편(챕터) 주소에 붙인 쪽 범위를 읽는다: <사진집.html>?mj=1-15
+    partRange(url) {
+        const m = /[?&]mj=(\d+)-(\d+)(?:&|#|$)/.exec(String(url || ""));
+        if (!m) return null;
+        const from = Number(m[1]), to = Number(m[2]);
+        if (!(from >= 1) || !(to >= from) || to - from + 1 > CHAPTER_MAX_PAGES) return null;
+        return { from: from, to: to };
+    }
+
+    // 편 개수·범위: 131쪽 → 9편(15쪽씩 8편 + 11쪽 1편), 16쪽 → 2편(8+8)
+    chapterRanges(total) {
+        const n = Math.max(1, Math.ceil(total / CHAPTER_MAX_PAGES));
+        const size = Math.ceil(total / n);
+        const out = [];
+        for (let from = 1, i = 1; from <= total; from += size, i++) {
+            out.push({ index: i, count: n, from: from, to: Math.min(total, from + size - 1) });
+        }
+        return out;
+    }
+
+    chapterEntry(name, url) {
+        return { name: name, url: url, dateUpload: null, scanlator: null };
+    }
+
+    // from..to 쪽의 사진을 모은다. 첫 쪽(1)은 albumHead 의 첫 사진을 쓰고, 2쪽부터 받는다.
+    async rangePhotos(path, from, to) {
+        const base = path.replace(/\.html$/i, "");
+        const out = [];
+        let start = from;
+        if (from <= 1) {
+            const head = await this.albumHead(path);
+            for (const u of head.first) if (out.indexOf(u) < 0) out.push(u);
+            start = 2;
+        }
+        if (start <= to) {
+            const rest = await this.fetchAllPages(base, start, to, PAGE_CONCURRENCY);
+            for (const u of rest) if (out.indexOf(u) < 0) out.push(u);
+        }
+        return out;
+    }
+
+    toPageList(photos, path) {
+        const pageUrl = this.urlOf(path);
+        const headers = { "User-Agent": USER_AGENT, "Referer": pageUrl, "Accept": IMAGE_ACCEPT };
+        return photos.map(u => ({ url: u, headers: headers }));
+    }
+
+    // 편별 사진 목록 캐시(편이 여러 개인 사진집도 다시 열 때 바로 보여 준다). common 의 것보다 많이(16편) 담는다.
+    photoCacheGet(key) {
+        const m = this._photoCache;
+        const e = m && m[key];
+        if (!e) return null;
+        if (Date.now() - e.t > PHOTO_CACHE_TTL) { delete m[key]; return null; }
+        e.t = Date.now();
+        return e.photos;
+    }
+
+    photoCachePut(key, photos) {
+        const m = this._photoCache || (this._photoCache = {});
+        const keys = Object.keys(m);
+        if (!(key in m) && keys.length >= PHOTO_CACHE_MAX) {
+            let old = keys[0], oldT = m[old].t;
+            for (const k of keys) if (m[k].t < oldT) { old = k; oldT = m[k].t; }
+            delete m[old];
+        }
+        m[key] = { photos: photos, t: Date.now() };
+    }
+
+    async getDetail(url) {
+        const path = this.detailPath(url);
+        if (!path) throw new Error("잘못된 갤러리 주소입니다.");
+        const head = await this.albumHead(path);
+        const chapters = [];
+        const summary = [];
+        let cover = head.first[0] || "";
+
+        if (head.total <= 1) {
+            chapters.push(this.chapterEntry("사진 " + head.first.length + "장", path));
+            summary.push("사진: " + head.first.length + "장");
+            if (head.first.length) this.photoCachePut(path, head.first.slice());
+        } else {
+            const derived = await this.derivedPlan(path, head);
+            if (derived) {
+                cover = derived[0] || cover;
+                chapters.push(this.chapterEntry("사진 " + derived.length + "장", path));
+                summary.push("사진: " + derived.length + "장");
+                this.photoCachePut(path, derived);
+            } else if (head.total <= CHAPTER_MAX_PAGES) {
+                chapters.push(this.chapterEntry("전체 보기 (" + head.total + "쪽)", path));
+                summary.push("전체 " + head.total + "쪽");
+            } else {
+                const ranges = this.chapterRanges(head.total);
+                for (const r of ranges) {
+                    const name = r.from + "~" + r.to + "쪽 (" + r.index + "/" + r.count + ")";
+                    chapters.push(this.chapterEntry(name, path + "?mj=" + r.from + "-" + r.to));
+                }
+                summary.push("전체 " + head.total + "쪽 · " + chapters.length + "편");
+                summary.push("한 번에 너무 많은 쪽을 받으면 앱의 응답 시간 제한에 걸리므로 " + CHAPTER_MAX_PAGES + "쪽 이하씩 " + chapters.length + "편으로 나눴습니다. 편 번호 순서대로 열면 전체 사진을 볼 수 있습니다.");
+            }
+        }
+
+        return {
+            name: head.name || "제목 없음",
+            link: path,
+            imageUrl: cover,
+            description: summary.join("\n"),
+            author: "",
+            artist: "",
+            genre: head.genre || [],
+            status: 1,
+            chapters: chapters
+        };
+    }
+
+    async getPageList(url) {
+        const raw = String(url || "");
+        const range = this.partRange(raw);
+        const path = this.detailPath(raw);
+        if (!path) throw new Error("잘못된 갤러리 주소입니다.");
+        const key = range ? path + "?mj=" + range.from + "-" + range.to : path;
+        const cached = this.photoCacheGet(key);
+        if (cached && cached.length) return this.toPageList(cached, path);
+
+        let photos = [];
+        if (range) {
+            photos = await this.rangePhotos(path, range.from, range.to);
+        } else {
+            const head = await this.albumHead(path);
+            if (head.total <= 1) {
+                photos = head.first.slice();
+            } else {
+                const derived = await this.derivedPlan(path, head);
+                if (derived) photos = derived;
+                else if (head.total <= CHAPTER_MAX_PAGES) photos = await this.rangePhotos(path, 1, head.total);
+                else throw new Error("이 사진집은 전체 " + head.total + "쪽이라 " + CHAPTER_MAX_PAGES + "쪽씩 여러 편으로 나뉘어 있습니다. 작품 정보를 새로고침한 뒤 편을 선택해 주세요.");
+            }
+        }
+        if (!photos.length) throw new Error("이 갤러리에서 사진을 찾을 수 없습니다.");
+        this.photoCachePut(key, photos);
+        return this.toPageList(photos, path);
     }
 }
