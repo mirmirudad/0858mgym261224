@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "en",
     "baseUrl": "https://kiutaku.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/n.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "kiutaku.com(Kiutaku)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 20개 단위(?start=)와 태그(/tag/<번호>), 검색(/?search=)을 쓰고, 상세는 ?page=N 쪽으로 나뉜 사진을 3개씩 병렬로 미리 받아 합칩니다. 사진은 mitaku.net 에서 불러옵니다. 2026-12-24 기준 mitaku.net 이 Cloudflare 관리 챌린지를 걸어(HTTP 403) 서버 라이브 확인은 못 했고, 사이트 HTML 구조로 작성했습니다. 앱에서 사진이 안 보이면 VPN이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그 번호)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "kiutaku.com(Kiutaku)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 20개 단위(?start=)와 태그(/tag/<번호>), 검색(/?search=)을 쓰고, 상세는 ?page=N 쪽으로 나뉜 사진을 3개씩 병렬로 미리 받아 합칩니다. 사진은 mitaku.net 에서 불러옵니다. 2026-12-24 기준 mitaku.net 이 Cloudflare 관리 챌린지를 걸어(HTTP 403) 서버 라이브 확인은 못 했고, 사이트 HTML 구조로 작성했습니다. 앱에서 사진이 안 보이면 VPN이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그 번호)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다. 0.1.1에서는 사진이 보이지 않던 문제를 고쳤습니다. 사진 호스트 mitaku.net 이 다른 사이트(kiutaku.com) 레퍼러가 붙은 이미지 요청을 Cloudflare hotlink 로 막아(2026-12-25 일본 출구 브라우저에서 확인: kiutaku.com 안의 이미지는 모두 로드 실패, mitaku.net 자체 페이지에서는 Referer https://mitaku.net/ 로 정상 로드) 표지·본문 사진의 Referer 를 https://mitaku.net/ 로 보냅니다. 그래도 이미지가 안 보이면 VPN 이나 앱 설정의 출구 노드를 켜 주세요."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -511,6 +511,13 @@ class BaseExtension extends MProvider {
 const ACCEPT_LANGUAGE = "en-US,en;q=0.9,ja;q=0.8";
 const WEBVIEW_FALLBACK = false;
 const SITE_TIMEOUT = 15;
+// 0.1.1: 사진 호스트 mitaku.net 은 다른 사이트(kiutaku.com) 레퍼러가 붙은 이미지 요청을
+// Cloudflare hotlink 로 막는다(2026-12-25 일본 출구 브라우저 확인: kiutaku.com 페이지 안의
+// mitaku.net 이미지는 모두 로드 실패(naturalWidth 0, status 0), mitaku.net 자체 페이지에서는
+// Referer https://mitaku.net/ 로 정상 로드, 주소를 직접 열 때(레퍼러 없음)도 정상).
+// 앱은 표지·본문 이미지에 getHeaders(baseUrl) 결과를 쓰고 다운로드는 getPageList 의 페이지별
+// 헤더를 쓰므로, 두 곳 모두 사진 호스트 레퍼러로 맞춘다.
+const IMAGE_REFERER = "https://mitaku.net/";
 const SITE_BASE_SUMMARY = "비워 두면 기본 주소(https://kiutaku.com)를 씁니다. 사진은 mitaku.net 에서 불러옵니다";
 const SITE_BASE_HINT = "예: https://kiutaku.com";
 const SITE_CUSTOM_SUMMARY = "쉼표로 구분한 태그 번호 (예: 516, 12). /tag/<번호> 목록을 씁니다";
@@ -562,6 +569,20 @@ const SITE_CATEGORIES = [
 ];
 
 class DefaultExtension extends BaseExtension {
+    // 표지·본문 이미지 요청에 쓰는 헤더. Referer 를 사진 호스트(mitaku.net)로 둬서 hotlink 차단을 피한다.
+    getHeaders(url) {
+        const headers = super.getHeaders(url);
+        headers["Referer"] = IMAGE_REFERER;
+        return headers;
+    }
+
+    // 다운로드는 페이지별 headers 가 우선하므로 여기서도 사진 호스트 레퍼러를 준다.
+    async getPageList(url) {
+        const pages = await super.getPageList(url);
+        const headers = { "User-Agent": USER_AGENT, "Referer": IMAGE_REFERER, "Accept": IMAGE_ACCEPT };
+        return pages.map(p => ({ url: p.url, headers: headers }));
+    }
+
     detailPath(url) {
         const p = pathOf(url);
         const m = /^\/(\d+)(?:\?.*)?$/.exec(p);

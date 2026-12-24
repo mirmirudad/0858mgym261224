@@ -110,14 +110,14 @@
     "lang": "ja",
     "baseUrl": "https://jav.photos",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/h.png",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "jav.photos(Jav.Photos, 일본 AV 사진 사이트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 무료 갤러리 목록(/free/<쪽>, 태그는 /free/<태그>/<쪽>)과 /search.php?model=<검색어> 검색이 돌려주는 /free/<태그> 페이지를 쓰고, 갤러리 상세의 1200×800 원본 JPG를 파일 번호 순서대로 보여줍니다. 사이트에 인기 목록이 따로 없어 인기 탭도 최신 무료 갤러리 목록을 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 Cloudflare가 이 네트워크(ASN)를 막아(HTTP 403, error code 1005) 서버 라이브 확인을 못 했고, 일본 경유 브라우저와 아카이브 캡처로 실제 구조를 확인해 작성했습니다. 앱에서 403·연결 끊김이 나면 VPN이나 앱 설정의 '출구 노드'를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 태그)와 '사용자 정의 카테고리'(쉼표로 구분한 태그/슬러그)를 추가해, 고른 태그를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 태그를 고를 수 있습니다. 0.1.2에서는 설치 시점에 getSourcePreferences()가 설정을 다시 읽어 설치가 멈추던 문제를 고치려고, 이 함수를 정적 내장 목록만 돌려주도록 바꿨습니다(설정값은 탐색·검색 필터에서 그대로 읽습니다).",
-    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/h.js?v=0.1.2"
+    "notes": "jav.photos(Jav.Photos, 일본 AV 사진 사이트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 무료 갤러리 목록(/free/<쪽>, 태그는 /free/<태그>/<쪽>)과 /search.php?model=<검색어> 검색이 돌려주는 /free/<태그> 페이지를 쓰고, 갤러리 상세의 1200×800 원본 JPG를 파일 번호 순서대로 보여줍니다. 사이트에 인기 목록이 따로 없어 인기 탭도 최신 무료 갤러리 목록을 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 Cloudflare가 이 네트워크(ASN)를 막아(HTTP 403, error code 1005) 서버 라이브 확인을 못 했고, 일본 경유 브라우저와 아카이브 캡처로 실제 구조를 확인해 작성했습니다. 앱에서 403·연결 끊김이 나면 VPN이나 앱 설정의 '출구 노드'를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 태그)와 '사용자 정의 카테고리'(쉼표로 구분한 태그/슬러그)를 추가해, 고른 태그를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 태그를 고를 수 있습니다. 0.1.2에서는 설치 시점에 getSourcePreferences()가 설정을 다시 읽어 설치가 멈추던 문제를 고치려고, 이 함수를 정적 내장 목록만 돌려주도록 바꿨습니다(설정값은 탐색·검색 필터에서 그대로 읽습니다). 0.1.3에서는 제목·태그의 일본어가 깨져 나오던 문제를 고쳤습니다. 사이트는 HTTP 응답 헤더에 charset을 넣지 않고 HTML의 <meta charset=\"UTF-8\"> 로만 인코딩을 알려 주어, 앱이 본문을 한 바이트=한 문자(Latin-1)로 읽어 넘기기 때문에 확장이 <meta> charset을 보고 UTF-8·Shift_JIS(CP932)·EUC-JP로 직접 다시 디코딩합니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/h.js?v=0.1.3"
   },
   {
     "id": 202385044,
@@ -200,14 +200,14 @@
     "lang": "en",
     "baseUrl": "https://kiutaku.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/n.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "kiutaku.com(Kiutaku)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 20개 단위(?start=)와 태그(/tag/<번호>), 검색(/?search=)을 쓰고, 상세는 ?page=N 쪽으로 나뉜 사진을 3개씩 병렬로 미리 받아 합칩니다. 사진은 mitaku.net 에서 불러옵니다. 2026-12-24 기준 mitaku.net 이 Cloudflare 관리 챌린지를 걸어(HTTP 403) 서버 라이브 확인은 못 했고, 사이트 HTML 구조로 작성했습니다. 앱에서 사진이 안 보이면 VPN이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그 번호)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/n.js?v=0.1.0"
+    "notes": "kiutaku.com(Kiutaku)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 20개 단위(?start=)와 태그(/tag/<번호>), 검색(/?search=)을 쓰고, 상세는 ?page=N 쪽으로 나뉜 사진을 3개씩 병렬로 미리 받아 합칩니다. 사진은 mitaku.net 에서 불러옵니다. 2026-12-24 기준 mitaku.net 이 Cloudflare 관리 챌린지를 걸어(HTTP 403) 서버 라이브 확인은 못 했고, 사이트 HTML 구조로 작성했습니다. 앱에서 사진이 안 보이면 VPN이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그 번호)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다. 0.1.1에서는 사진이 보이지 않던 문제를 고쳤습니다. 사진 호스트 mitaku.net 이 다른 사이트(kiutaku.com) 레퍼러가 붙은 이미지 요청을 Cloudflare hotlink 로 막아(2026-12-25 일본 출구 브라우저에서 확인: kiutaku.com 안의 이미지는 모두 로드 실패, mitaku.net 자체 페이지에서는 Referer https://mitaku.net/ 로 정상 로드) 표지·본문 사진의 Referer 를 https://mitaku.net/ 로 보냅니다. 그래도 이미지가 안 보이면 VPN 이나 앱 설정의 출구 노드를 켜 주세요.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/n.js?v=0.1.1"
   },
   {
     "id": 719084157,
@@ -275,14 +275,14 @@
     "lang": "en",
     "baseUrl": "https://hentai-cosplay-xxx.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/s.png",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 0.1.1: 목록 선택자를 넓히고, Cloudflare 확인·차단 등으로 목록을 받지 못했을 때 빈 목록 대신 이유를 알려주는 오류를 띄웁니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 0.1.2: 최신 목록 HTML 의 추가 ul#image-list 블록(사이드바 위젯 빈 자리 템플릿 /image/side-recent-1/ 등)이 가짜 카드로 끼어들어, 그 카드를 누르면 Page not found 페이지에서 '사진을 찾을 수 없습니다' 오류가 나던 문제를 고쳤습니다(본 목록 첫 ul#image-list 만 읽고 side- 주소는 건너뜀). 사이트 머리글 h1(Hentai Cosplay)을 게시물 제목으로 오인하지 않고, 사진이 없는 페이지는 이유를 분명히 알려줍니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/s.js?v=0.1.2"
+    "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 0.1.1: 목록 선택자를 넓히고, Cloudflare 확인·차단 등으로 목록을 받지 못했을 때 빈 목록 대신 이유를 알려주는 오류를 띄웁니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 0.1.2: 최신 목록 HTML 의 추가 ul#image-list 블록(사이드바 위젯 빈 자리 템플릿 /image/side-recent-1/ 등)이 가짜 카드로 끼어들어, 그 카드를 누르면 Page not found 페이지에서 '사진을 찾을 수 없습니다' 오류가 나던 문제를 고쳤습니다(본 목록 첫 ul#image-list 만 읽고 side- 주소는 건너뜀). 사이트 머리글 h1(Hentai Cosplay)을 게시물 제목으로 오인하지 않고, 사진이 없는 페이지는 이유를 분명히 알려줍니다. 0.1.3에서는 목록에서 /image/ 게시물 링크가 가장 많은 ul#image-list 를 본 목록으로 고르고, 게시물 제목이 h2·h1 에 없으면 <title> 에서 사이트 이름을 떼어 읽으며, 본문 사진 선택자를 넓혔습니다. 빈 자리 표시 카드(/image/side-recent-N/)나 삭제된 게시물 주소를 열면 목록을 새로고침하라는 안내를 띄웁니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/s.js?v=0.1.3"
   },
   {
     "id": 172230004,
@@ -335,14 +335,14 @@
     "lang": "en",
     "baseUrl": "https://yespornpics.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/w.png",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "yespornpics.com(YesPornPics)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/)·다음 쪽(/sex/N), 태그·모델(/sex/<슬러그>/N)을 쓰고 검색어는 /sex/<슬러그> 로 찾습니다. 상세의 원본 사진(x.uuu.cam 호스팅 JPG)을 순서대로 보여줍니다. 2026-12-24 기준 서버 curl 은 Cloudflare error 1005(HTTP 403, 해외 호스팅 ASN 차단)로 막혔고 브라우저(일본 경유)로는 정상 열렸습니다. 403/챌린지면 앱 WebView 로 한 번 더 받으며, 계속 403이면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 0.1.1: Cloudflare 차단 페이지(error 1005 Access denied 등)를 게시물 페이지로 오인해 '갤러리 사진을 찾을 수 없습니다'로 실패하던 문제를 고쳤습니다. 차단 페이지를 알아보고 WebView 로 한 번 더 시도하며, 계속 막혀 있으면 VPN·출구 노드를 바꾸라는 안내 오류를 띄웁니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그·모델 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/w.js?v=0.1.1"
+    "notes": "yespornpics.com(YesPornPics)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/)·다음 쪽(/sex/N), 태그·모델(/sex/<슬러그>/N)을 쓰고 검색어는 /sex/<슬러그> 로 찾습니다. 상세의 원본 사진(x.uuu.cam 호스팅 JPG)을 순서대로 보여줍니다. 2026-12-24 기준 서버 curl 은 Cloudflare error 1005(HTTP 403, 해외 호스팅 ASN 차단)로 막혔고 브라우저(일본 경유)로는 정상 열렸습니다. 403/챌린지면 앱 WebView 로 한 번 더 받으며, 계속 403이면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 0.1.1: Cloudflare 차단 페이지(error 1005 Access denied 등)를 게시물 페이지로 오인해 '갤러리 사진을 찾을 수 없습니다'로 실패하던 문제를 고쳤습니다. 차단 페이지를 알아보고 WebView 로 한 번 더 시도하며, 계속 막혀 있으면 VPN·출구 노드를 바꾸라는 안내 오류를 띄웁니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그·모델 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다. 0.1.2에서는 차단·확인 페이지 지문을 넓히고(Cloudflare 오류 코드 10xx, Just a moment 등 200 응답으로 오는 차단 페이지도 챌린지와 같이 WebView 로 재시도), 사진이 0장이면 WebView 로 한 번 더 받아 보며 사진 영역 선택자를 넓혔습니다. 그래도 사진이 없으면 오류 메시지에 HTTP 상태·주소·페이지 제목을 함께 표시해 원인을 알 수 있게 했습니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/w.js?v=0.1.2"
   },
   {
     "id": 739215486,

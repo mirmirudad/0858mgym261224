@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "en",
     "baseUrl": "https://yespornpics.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/w.png",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "yespornpics.com(YesPornPics)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/)·다음 쪽(/sex/N), 태그·모델(/sex/<슬러그>/N)을 쓰고 검색어는 /sex/<슬러그> 로 찾습니다. 상세의 원본 사진(x.uuu.cam 호스팅 JPG)을 순서대로 보여줍니다. 2026-12-24 기준 서버 curl 은 Cloudflare error 1005(HTTP 403, 해외 호스팅 ASN 차단)로 막혔고 브라우저(일본 경유)로는 정상 열렸습니다. 403/챌린지면 앱 WebView 로 한 번 더 받으며, 계속 403이면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 0.1.1: Cloudflare 차단 페이지(error 1005 Access denied 등)를 게시물 페이지로 오인해 '갤러리 사진을 찾을 수 없습니다'로 실패하던 문제를 고쳤습니다. 차단 페이지를 알아보고 WebView 로 한 번 더 시도하며, 계속 막혀 있으면 VPN·출구 노드를 바꾸라는 안내 오류를 띄웁니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그·모델 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "yespornpics.com(YesPornPics)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/)·다음 쪽(/sex/N), 태그·모델(/sex/<슬러그>/N)을 쓰고 검색어는 /sex/<슬러그> 로 찾습니다. 상세의 원본 사진(x.uuu.cam 호스팅 JPG)을 순서대로 보여줍니다. 2026-12-24 기준 서버 curl 은 Cloudflare error 1005(HTTP 403, 해외 호스팅 ASN 차단)로 막혔고 브라우저(일본 경유)로는 정상 열렸습니다. 403/챌린지면 앱 WebView 로 한 번 더 받으며, 계속 403이면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 0.1.1: Cloudflare 차단 페이지(error 1005 Access denied 등)를 게시물 페이지로 오인해 '갤러리 사진을 찾을 수 없습니다'로 실패하던 문제를 고쳤습니다. 차단 페이지를 알아보고 WebView 로 한 번 더 시도하며, 계속 막혀 있으면 VPN·출구 노드를 바꾸라는 안내 오류를 띄웁니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그·모델 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다. 0.1.2에서는 차단·확인 페이지 지문을 넓히고(Cloudflare 오류 코드 10xx, Just a moment 등 200 응답으로 오는 차단 페이지도 챌린지와 같이 WebView 로 재시도), 사진이 0장이면 WebView 로 한 번 더 받아 보며 사진 영역 선택자를 넓혔습니다. 그래도 사진이 없으면 오류 메시지에 HTTP 상태·주소·페이지 제목을 함께 표시해 원인을 알 수 있게 했습니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -520,7 +520,8 @@ const SITE_CUSTOM_HINT = "태그나 모델 슬러그(예: asian, latina, satomi-
 const SITE_DEFAULT_CATEGORY = "";
 // 0.1.1: Cloudflare 가 챌린지 대신 돌려주는 차단 페이지(error 1005 Access denied 등).
 // common.js 의 챌린지 지문에는 걸리지 않아, 이걸 게시물 페이지로 착각해 "갤러리 사진을 찾을 수 없습니다"로 실패했다.
-const CF_BLOCK_RE = /used Cloudflare to restrict access|Access denied\s*\|\s*[^<]*Cloudflare|Sorry, you have been blocked|Attention Required!\s*\|\s*Cloudflare|error code:\s*10(?:05|10|12|14|15|20|27)|cf-error-details/i;
+// 0.1.2: 차단·챌린지·안내 페이지 지문을 넓혔다(Cloudflare 오류 코드 10xx, Just a moment, JS 쿠키 요구 등).
+const CF_BLOCK_RE = /used Cloudflare to restrict access|Access denied\s*\|\s*[^<]*Cloudflare|Sorry, you have been blocked|Attention Required!\s*\|\s*Cloudflare|error code:\s*10(?:05|10|12|14|15|20|21|22|23|24|25|27)|cf-error-details|Cloudflare Ray ID|Cloudflare to restrict access|Enable JavaScript and cookies to continue|Verify you are human|Checking your browser before accessing|Just a moment\.\.\.|id="challenge-(?:running|form|error-text)"|<title>\s*Please Wait\.{0,3}\s*\|\s*Cloudflare/i;
 // [필터 값, 표시 이름] — 2026-12-24 yespornpics.com 태그(/sex/<슬러그>) 기준.
 const SITE_CATEGORIES = [
     ["", "최신 사진"],
@@ -592,14 +593,51 @@ class DefaultExtension extends BaseExtension {
         return html;
     }
 
+    // 0.1.2: HTML 문서 요청. 응답 상태를 남겨 두고(_lastFetch), 200 으로 온 차단 페이지도
+    // 챌린지와 같은 처리(WebView 재시도 → 계속 막히면 안내 오류)를 한다.
     async fetchHtml(pathOrUrl, opts) {
-        const html = await super.fetchHtml(pathOrUrl, opts);
-        if (!this.isBlockedPage(html)) return html;
-        // 200 응답으로 차단 페이지가 온 경우: WebView 로 한 번 더 시도하고, 그래도 막혔으면 이유를 분명히 알려준다.
+        opts = opts || {};
         const url = /^https?:\/\//i.test(pathOrUrl) ? encodeUrl(pathOrUrl) : this.urlOf(pathOrUrl);
-        const via = await this.viaWebview(url);
-        if (via) { this.htmlCachePut(url, via); return via; }
-        throw new Error(this.blockedPageError());
+        if (!opts.fresh) {
+            const hit = this.htmlCacheGet(url);
+            if (hit !== null) return hit;
+        }
+        const headers = this.pageHeaders(opts.referer || (this.baseUrl + "/"));
+        const preferWebview = WEBVIEW_FALLBACK && this.prefString("webview") === "1";
+        if (preferWebview) {
+            const html = await this.viaWebview(url);
+            if (html) { this.htmlCachePut(url, html); this._lastFetch = { status: 200, url: url, via: "webview" }; return html; }
+        }
+        for (let attempt = 0; attempt < 2; attempt++) {
+            let res;
+            try {
+                res = await this.client.get(url, headers);
+            } catch (e) {
+                if (WEBVIEW_FALLBACK) {
+                    const html = await this.viaWebview(url);
+                    if (html) { this.setPrefString("webview", "1"); this.htmlCachePut(url, html); this._lastFetch = { status: 200, url: url, via: "webview" }; return html; }
+                }
+                throw new Error(this.connectionError());
+            }
+            const status = res && typeof res.statusCode === "number" ? res.statusCode : 0;
+            const body = res && res.body !== undefined && res.body !== null ? String(res.body) : "";
+            const challenged = CHALLENGE_RE.test(body) || this.isBlockedPage(body);
+            if (status >= 200 && status < 300 && !challenged) {
+                if (preferWebview) this.setPrefString("webview", "");
+                this.htmlCachePut(url, body);
+                this._lastFetch = { status: status, url: url };
+                return body;
+            }
+            if ((status === 403 || challenged) && WEBVIEW_FALLBACK) {
+                const html = await this.viaWebview(url);
+                if (html) { this.setPrefString("webview", "1"); this.htmlCachePut(url, html); this._lastFetch = { status: 200, url: url, via: "webview" }; return html; }
+            }
+            if (status === 403 || challenged) throw new Error(this.blockedError(status));
+            if (status === 404) throw new Error("갤러리를 찾을 수 없습니다 (HTTP 404).");
+            if (![408, 429, 500, 502, 503, 504].includes(status) || attempt === 1)
+                throw new Error("사이트 요청에 실패했습니다 (HTTP " + status + ").");
+            await new Promise(r => setTimeout(r, 700));
+        }
     }
 
     parseListing(doc, pageUrl) {
@@ -622,7 +660,13 @@ class DefaultExtension extends BaseExtension {
         return { list: list, hasNext: list.length > 0 && this.nextExists(doc, pageUrl) };
     }
 
-    async parseGallery(doc, pageUrl, path) {
+    pageTitle(doc) {
+        return clean(nodeText(doc.selectFirst("title"))).slice(0, 120);
+    }
+
+    // 게시물 사진 주소 모으기. 기본은 div.jpeg a[href], 구조가 바뀌었으면 같은 페이지 안의
+    // 사진 파일 링크·이미지(x.uuu.cam / /pics/ 경로)까지 넓혀 본다.
+    photoUrls(doc, pageUrl) {
         const photos = [];
         const pushPhoto = function (raw) {
             if (!raw || !/\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(raw)) return;
@@ -632,9 +676,50 @@ class DefaultExtension extends BaseExtension {
         };
         for (const a of doc.select("div.jpeg a[href]")) pushPhoto(attr(a, "href"));
         if (!photos.length) {
-            for (const img of doc.select("div.jpeg img")) pushPhoto(attr(img, "src") || attr(img, "data-src"));
+            for (const img of doc.select("div.jpeg img")) pushPhoto(attr(img, "data-src") || attr(img, "data-original") || attr(img, "src"));
         }
-        if (!photos.length) throw new Error("갤러리 사진을 찾을 수 없습니다. 사이트가 차단·안내 페이지를 돌려주었거나 사이트 화면 구조가 바뀐 경우입니다. VPN이나 앱의 출구 노드를 바꿔 다시 시도해 보세요.");
+        if (!photos.length) {
+            for (const a of doc.select("a[href]")) {
+                const raw = attr(a, "href");
+                if (/(?:x\.uuu\.cam|\/pics\/)/i.test(raw)) pushPhoto(raw);
+            }
+        }
+        if (!photos.length) {
+            for (const img of doc.select("img")) {
+                const raw = attr(img, "data-src") || attr(img, "data-original") || attr(img, "src");
+                if (/(?:x\.uuu\.cam|\/pics\/)/i.test(raw)) pushPhoto(raw);
+            }
+        }
+        return photos;
+    }
+
+    async parseGallery(doc, pageUrl, path) {
+        let photos = this.photoUrls(doc, pageUrl);
+        let title = this.pageTitle(doc);
+        if (!photos.length && WEBVIEW_FALLBACK) {
+            // 0.1.2: 사진이 0장이면 WebView 로 한 번 더 실제 페이지를 받아 본다
+            // (200 으로 온 안내·차단 페이지이거나 Client 응답이 다른 HTML 인 경우의 복구).
+            try {
+                const html = await this.viaWebview(pageUrl);
+                if (html && !this.isBlockedPage(html)) {
+                    const doc2 = new Document(html);
+                    const photos2 = this.photoUrls(doc2, pageUrl);
+                    if (photos2.length) { doc = doc2; photos = photos2; }
+                    const t2 = this.pageTitle(doc2);
+                    if (t2) title = t2;
+                }
+            } catch (e) { }
+        }
+        if (!photos.length) {
+            const last = this._lastFetch || {};
+            const info = [];
+            if (last.status) info.push("HTTP " + last.status);
+            info.push(pageUrl);
+            if (title) info.push("제목 \"" + title + "\"");
+            const sample = clean((doc && doc.selectFirst("h1") && nodeText(doc.selectFirst("h1"))) || "").slice(0, 60);
+            if (sample) info.push("h1 \"" + sample + "\"");
+            throw new Error("갤러리 사진을 찾을 수 없습니다 (" + info.join(" · ") + "). 게시물 화면(div.jpeg 사진 목록)이 없는 응답입니다 — Cloudflare 차단·안내 페이지이거나 사이트 화면 구조가 바뀐 경우입니다. VPN이나 앱의 출구 노드를 바꿔 다시 시도해 보세요.");
+        }
         let name = "";
         const firstImg = doc.selectFirst("div.jpeg img");
         if (firstImg) name = clean(attr(firstImg, "alt")).replace(/\s*jpg\s*\d+\s*$/i, "");

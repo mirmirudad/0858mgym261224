@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "en",
     "baseUrl": "https://hentai-cosplay-xxx.com",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/s.png",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 0.1.1: 목록 선택자를 넓히고, Cloudflare 확인·차단 등으로 목록을 받지 못했을 때 빈 목록 대신 이유를 알려주는 오류를 띄웁니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 0.1.2: 최신 목록 HTML 의 추가 ul#image-list 블록(사이드바 위젯 빈 자리 템플릿 /image/side-recent-1/ 등)이 가짜 카드로 끼어들어, 그 카드를 누르면 Page not found 페이지에서 '사진을 찾을 수 없습니다' 오류가 나던 문제를 고쳤습니다(본 목록 첫 ul#image-list 만 읽고 side- 주소는 건너뜀). 사이트 머리글 h1(Hentai Cosplay)을 게시물 제목으로 오인하지 않고, 사진이 없는 페이지는 이유를 분명히 알려줍니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 0.1.1: 목록 선택자를 넓히고, Cloudflare 확인·차단 등으로 목록을 받지 못했을 때 빈 목록 대신 이유를 알려주는 오류를 띄웁니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 0.1.2: 최신 목록 HTML 의 추가 ul#image-list 블록(사이드바 위젯 빈 자리 템플릿 /image/side-recent-1/ 등)이 가짜 카드로 끼어들어, 그 카드를 누르면 Page not found 페이지에서 '사진을 찾을 수 없습니다' 오류가 나던 문제를 고쳤습니다(본 목록 첫 ul#image-list 만 읽고 side- 주소는 건너뜀). 사이트 머리글 h1(Hentai Cosplay)을 게시물 제목으로 오인하지 않고, 사진이 없는 페이지는 이유를 분명히 알려줍니다. 0.1.3에서는 목록에서 /image/ 게시물 링크가 가장 많은 ul#image-list 를 본 목록으로 고르고, 게시물 제목이 h2·h1 에 없으면 <title> 에서 사이트 이름을 떼어 읽으며, 본문 사진 선택자를 넓혔습니다. 빈 자리 표시 카드(/image/side-recent-N/)나 삭제된 게시물 주소를 열면 목록을 새로고침하라는 안내를 띄웁니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -583,9 +583,22 @@ class DefaultExtension extends BaseExtension {
             list.push({ name: name || link, link: link, imageUrl: imageUrl || "" });
         };
         // 0.1.2: 이 사이트는 ul#image-list 블록을 여러 개 둔다(본 목록 + 사이드바 목록).
-        // 가장 처음의 ul#image-list 가 본 목록이므로 거기서만 카드를 읽는다.
-        const main = doc.selectFirst("ul#image-list");
-        const rows = main ? main.select("li") : doc.select("ul#image-list li");
+        // 0.1.3: 첫 번째 블록을 그대로 믿지 않고, /image/ 게시물 링크(빈 자리 카드 /image/side-* 제외)가
+        // 가장 많은 ul#image-list 를 본 목록으로 고른다.
+        const lists = doc.select("ul#image-list");
+        let rows = [];
+        if (lists.length) {
+            let best = null, bestN = 0;
+            for (const ul of lists) {
+                let n = 0;
+                for (const a of ul.select("a[href]")) {
+                    const l = pathOf(attr(a, "href")).replace(/[?#].*$/, "");
+                    if (l.indexOf("/image/") === 0 && l.indexOf("/image/side-") !== 0) n++;
+                }
+                if (n > bestN) { bestN = n; best = ul; }
+            }
+            rows = best ? best.select("li") : [];
+        }
         const items = rows.length ? rows : doc.select(".image-list-item");
         for (const it of items) {
             const a = it.selectFirst(".image-list-item-image a[href]") || it.selectFirst(".image-list-item-title a[href]") || it.selectFirst("a[href]");
@@ -632,7 +645,7 @@ class DefaultExtension extends BaseExtension {
     galleryTitle(doc) {
         const h2 = nodeText(doc.selectFirst("h2"));
         if (h2) return h2;
-        const h1s = doc.selectFirst("h1") ? doc.select("h1") : [];
+        const h1s = doc.select("h1");
         for (const h of h1s) {
             const t = nodeText(h);
             if (!t) continue;
@@ -640,12 +653,24 @@ class DefaultExtension extends BaseExtension {
             if (t.toLowerCase().indexOf("not found") >= 0) return "";
             return t;
         }
-        return "";
+        // 0.1.3: h2·h1 이 없는 레이아웃이면 <title> 에서 사이트 이름을 떼어 쓴다.
+        // (Page not found 페이지의 <title> 은 "(1) New Message!" 처럼 게시물 제목이 아니다.)
+        const title = clean(nodeText(doc.selectFirst("title"))).replace(/\s*-\s*Hentai Cosplay\s*$/i, "");
+        if (!title) return "";
+        if (/not found/i.test(title)) return "";
+        if (/^(?:\d+\s*)?(?:new message|just a moment|attention required|access denied|please wait)/i.test(title)) return "";
+        if (/^hentai\s*cosplay$/i.test(title)) return "";
+        return title;
     }
 
     async parseGallery(doc, pageUrl, path) {
         const name = this.galleryTitle(doc);
-        if (!name) throw new Error("게시물을 찾지 못했습니다. 삭제되었거나 잘못된 주소(Page not found)입니다.");
+        if (!name) {
+            if (/^\/image\/side-/i.test(path)) {
+                throw new Error("게시물을 찾지 못했습니다. 이 주소(" + path + ")는 사이트의 빈 자리 표시 카드(Page not found 페이지)입니다. 이전 목록에 남아 있던 카드일 수 있으니 목록을 새로고침한 뒤 실제 게시물을 다시 열어 주세요.");
+            }
+            throw new Error("게시물을 찾지 못했습니다. 삭제되었거나 잘못된 주소(Page not found)입니다. (주소 " + path + ")");
+        }
         const photos = [];
         const pushPhoto = function (raw) {
             if (!raw) return;
@@ -666,9 +691,36 @@ class DefaultExtension extends BaseExtension {
         }
         if (!photos.length) {
             for (const img of doc.select("#display_image_detail img, [data-modal-gallery-image-container] img")) {
-                const raw = attr(img, "data-src") || attr(img, "src");
+                const raw = attr(img, "data-src") || attr(img, "data-original") || attr(img, "src");
                 if (!/\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(raw)) continue;
                 pushPhoto(raw);
+            }
+        }
+        // 0.1.3: 화면 구조가 다른 게시물을 위한 넓은 폴백 — 본문 영역의 사진 링크·이미지.
+        if (!photos.length) {
+            for (const a of doc.select("a[data-modal-gallery-image-item][href]")) pushPhoto(attr(a, "href"));
+        }
+        if (!photos.length) {
+            for (const a of doc.select(".article-fulltext a[href], main a[href]")) {
+                const raw = attr(a, "href");
+                if (/\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(raw)) pushPhoto(raw);
+            }
+        }
+        if (!photos.length) {
+            for (const img of doc.select(".article-fulltext img, main img")) {
+                const raw = attr(img, "data-src") || attr(img, "data-original") || attr(img, "src");
+                if (!/\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(raw)) continue;
+                pushPhoto(raw);
+            }
+        }
+        // 넓은 폴백에서 사이드바 추천 사진 등이 섞이면 첫 사진과 같은 업로드 폴더만 남긴다.
+        if (photos.length > 1) {
+            const first = photos[0];
+            const dir = first.slice(0, first.lastIndexOf("/") + 1);
+            const same = photos.filter(u => u.indexOf(dir) === 0);
+            if (same.length && same.length < photos.length) {
+                photos.length = 0;
+                for (const u of same) photos.push(u);
             }
         }
         if (!photos.length) throw new Error("이 게시물에서 사진을 찾지 못했습니다. 사진이 없는 페이지이거나 사이트 화면 구조가 바뀐 경우입니다.");
