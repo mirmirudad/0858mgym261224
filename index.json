@@ -65,14 +65,14 @@
     "lang": "en",
     "baseUrl": "https://hotnakedwomen.com",
     "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/e.png",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "hotnakedwomen.com(NakedPics)의 성인(NSFW) 누드 사진 갤러리 확장입니다. 목록은 사이트가 쓰는 JSON 엔드포인트(/recent/, /popular/, /search/<q>/, /<태그>/ + ?cat=…&limit=&offset=)로 불러오고, 갤러리 상세의 1280px 원본 사진을 순서대로 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 사이트가 HTTP 403(Angie)로 접속을 거부해 서버 라이브 확인을 못 했고, 일본 경유 브라우저로 실제 페이지·JSON 구조를 확인해 작성했습니다. 앱에서 403이 뜨거나 목록이 안 열리면 앱 설정의 '출구 노드'(또는 VPN)를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 분류)와 '사용자 정의 카테고리'(쉼표로 구분한 슬러그)를 추가해, 고른 분류를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 슬러그를 고를 수 있습니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/e.js?v=0.1.1"
+    "notes": "hotnakedwomen.com(NakedPics)의 성인(NSFW) 누드 사진 갤러리 확장입니다. 목록은 사이트가 쓰는 JSON 엔드포인트(/recent/, /popular/, /search/<q>/, /<태그>/ + ?cat=…&limit=&offset=)로 불러오고, 갤러리 상세의 1280px 원본 사진을 순서대로 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 사이트가 HTTP 403(Angie)로 접속을 거부해 서버 라이브 확인을 못 했고, 일본 경유 브라우저로 실제 페이지·JSON 구조를 확인해 작성했습니다. 앱에서 403이 뜨거나 목록이 안 열리면 앱 설정의 '출구 노드'(또는 VPN)를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 분류)와 '사용자 정의 카테고리'(쉼표로 구분한 슬러그)를 추가해, 고른 분류를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 슬러그를 고를 수 있습니다. 0.1.2에서는 설치 시점에 getSourcePreferences()가 설정을 다시 읽어 설치가 멈추던 문제를 고치려고, 이 함수를 정적 내장 목록만 돌려주도록 바꿨습니다(설정값은 탐색·검색 필터에서 그대로 읽습니다).",
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/e.js?v=0.1.2"
   },
   {
     "id": 324463019,
@@ -80,14 +80,14 @@
     "lang": "en",
     "baseUrl": "https://www.pornpics.com",
     "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/f.png",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "pornpics.com(PornPics)의 성인(NSFW) 누드 사진 갤러리 확장입니다. 목록은 사이트가 쓰는 JSON API(/popular/api/galleries/list/, /search/srch.php, /<카테고리>/?offset=&limit=)로 불러오고, 갤러리 상세의 1280px 사진을 순서대로 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 www.pornpics.com 의 TLS 연결이 곧바로 끊겨(connection reset) 서버 라이브 확인을 못 했고, 일본 경유 브라우저로 실제 페이지·API 구조를 확인해 작성했습니다. 앱에서 목록이 안 열리거나 연결이 끊기면 앱 설정의 'SNI 파편화'를 켜거나 '출구 노드'(또는 VPN)를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 분류)와 '사용자 정의 카테고리'(쉼표로 구분한 슬러그)를 추가해, 고른 분류를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 슬러그를 고를 수 있습니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/f.js?v=0.1.1"
+    "notes": "pornpics.com(PornPics)의 성인(NSFW) 누드 사진 갤러리 확장입니다. 목록은 사이트가 쓰는 JSON API(/popular/api/galleries/list/, /search/srch.php, /<카테고리>/?offset=&limit=)로 불러오고, 갤러리 상세의 1280px 사진을 순서대로 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 www.pornpics.com 의 TLS 연결이 곧바로 끊겨(connection reset) 서버 라이브 확인을 못 했고, 일본 경유 브라우저로 실제 페이지·API 구조를 확인해 작성했습니다. 앱에서 목록이 안 열리거나 연결이 끊기면 앱 설정의 'SNI 파편화'를 켜거나 '출구 노드'(또는 VPN)를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 분류)와 '사용자 정의 카테고리'(쉼표로 구분한 슬러그)를 추가해, 고른 분류를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 슬러그를 고를 수 있습니다. 0.1.2에서는 설치 시점에 getSourcePreferences()가 설정을 다시 읽어 설치가 멈추던 문제를 고치려고, 이 함수를 정적 내장 목록만 돌려주도록 바꿨습니다(설정값은 탐색·검색 필터에서 그대로 읽습니다).",
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/f.js?v=0.1.2"
   },
   {
     "id": 1051495263,
@@ -95,14 +95,14 @@
     "lang": "ja",
     "baseUrl": "https://jjgirls.com",
     "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/g.png",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "jjgirls.com(JJGirls, 일본 AV 사진 사이트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 /archive/<쪽> 아카이브와 /match.php?model=<검색어> 검색을 쓰고, 갤러리 상세의 원본 JPG(예: 851×1220, 갤러리에 따라 10~80장)를 파일 번호 순서대로 보여줍니다. 사이트에 인기 목록이 따로 없어 인기 탭도 최신 아카이브를 보여줍니다(0.1.1). 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 Cloudflare가 이 네트워크(ASN)를 막아(HTTP 403, error code 1005) 서버 라이브 확인을 못 했고, 일본 경유 브라우저와 아카이브 캡처로 실제 구조를 확인해 작성했습니다. 앱에서 403·연결 끊김이 나면 VPN이나 앱 설정의 '출구 노드'를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 제목 h2가 없는 TGP·제휴 갤러리(/cosplay/·/kogal/·/asian4you/·/xjapanese/·/idols69/·/jsexnetwork/·/photo/ 등)도 <title>과 페이지 안 사진 링크로 열도록 고쳤습니다. 0.1.2에서는 일본어가 깨져 나오던 문제를 고쳤습니다. 사이트는 HTTP 응답 헤더에 charset을 넣지 않고 HTML의 <meta>로만 인코딩을 알려 주며(대부분 UTF-8, /xjapanese/ 등 일부 TGP 페이지는 Shift_JIS), 앱이 본문을 한 바이트=한 문자(Latin-1)로 읽어 넘기기 때문에 확장이 <meta> charset을 보고 UTF-8·Shift_JIS·EUC-JP로 직접 다시 디코딩합니다. 0.1.3에서는 실제 사이트에서 동작하는 분류 목록(최신 아카이브·섹션 /avgirls/·/amateur/·/wife/·/hardcore/·/porntube/·/asian/, /category/<슬러그> 36종, /wiki/<태그> 태그)을 검색 필터(getFilterList)에 추가하고, 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 분류)와 '사용자 정의 카테고리'(쉼표로 구분한 태그/경로)를 추가했습니다. 사용자 정의는 '熟女'(→ /wiki/熟女), 'category:korean'(→ /category/korean), '/avgirls' 같은 경로를 그대로 받습니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/g.js?v=0.1.3"
+    "notes": "jjgirls.com(JJGirls, 일본 AV 사진 사이트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 /archive/<쪽> 아카이브와 /match.php?model=<검색어> 검색을 쓰고, 갤러리 상세의 원본 JPG(예: 851×1220, 갤러리에 따라 10~80장)를 파일 번호 순서대로 보여줍니다. 사이트에 인기 목록이 따로 없어 인기 탭도 최신 아카이브를 보여줍니다(0.1.1). 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 Cloudflare가 이 네트워크(ASN)를 막아(HTTP 403, error code 1005) 서버 라이브 확인을 못 했고, 일본 경유 브라우저와 아카이브 캡처로 실제 구조를 확인해 작성했습니다. 앱에서 403·연결 끊김이 나면 VPN이나 앱 설정의 '출구 노드'를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 제목 h2가 없는 TGP·제휴 갤러리(/cosplay/·/kogal/·/asian4you/·/xjapanese/·/idols69/·/jsexnetwork/·/photo/ 등)도 <title>과 페이지 안 사진 링크로 열도록 고쳤습니다. 0.1.2에서는 일본어가 깨져 나오던 문제를 고쳤습니다. 사이트는 HTTP 응답 헤더에 charset을 넣지 않고 HTML의 <meta>로만 인코딩을 알려 주며(대부분 UTF-8, /xjapanese/ 등 일부 TGP 페이지는 Shift_JIS), 앱이 본문을 한 바이트=한 문자(Latin-1)로 읽어 넘기기 때문에 확장이 <meta> charset을 보고 UTF-8·Shift_JIS·EUC-JP로 직접 다시 디코딩합니다. 0.1.3에서는 실제 사이트에서 동작하는 분류 목록(최신 아카이브·섹션 /avgirls/·/amateur/·/wife/·/hardcore/·/porntube/·/asian/, /category/<슬러그> 36종, /wiki/<태그> 태그)을 검색 필터(getFilterList)에 추가하고, 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 분류)와 '사용자 정의 카테고리'(쉼표로 구분한 태그/경로)를 추가했습니다. 사용자 정의는 '熟女'(→ /wiki/熟女), 'category:korean'(→ /category/korean), '/avgirls' 같은 경로를 그대로 받습니다. 0.1.4에서는 설치 시점에 getSourcePreferences()가 설정을 다시 읽어 설치가 멈추던 문제를 고치려고, 이 함수를 정적 내장 목록만 돌려주도록 바꿨습니다(설정값은 탐색·검색 필터에서 그대로 읽습니다).",
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/g.js?v=0.1.4"
   },
   {
     "id": 277164076,
@@ -110,13 +110,13 @@
     "lang": "ja",
     "baseUrl": "https://jav.photos",
     "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/h.png",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "jav.photos(Jav.Photos, 일본 AV 사진 사이트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 무료 갤러리 목록(/free/<쪽>, 태그는 /free/<태그>/<쪽>)과 /search.php?model=<검색어> 검색이 돌려주는 /free/<태그> 페이지를 쓰고, 갤러리 상세의 1200×800 원본 JPG를 파일 번호 순서대로 보여줍니다. 사이트에 인기 목록이 따로 없어 인기 탭도 최신 무료 갤러리 목록을 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 Cloudflare가 이 네트워크(ASN)를 막아(HTTP 403, error code 1005) 서버 라이브 확인을 못 했고, 일본 경유 브라우저와 아카이브 캡처로 실제 구조를 확인해 작성했습니다. 앱에서 403·연결 끊김이 나면 VPN이나 앱 설정의 '출구 노드'를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 태그)와 '사용자 정의 카테고리'(쉼표로 구분한 태그/슬러그)를 추가해, 고른 태그를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 태그를 고를 수 있습니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/h.js?v=0.1.1"
+    "notes": "jav.photos(Jav.Photos, 일본 AV 사진 사이트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 무료 갤러리 목록(/free/<쪽>, 태그는 /free/<태그>/<쪽>)과 /search.php?model=<검색어> 검색이 돌려주는 /free/<태그> 페이지를 쓰고, 갤러리 상세의 1200×800 원본 JPG를 파일 번호 순서대로 보여줍니다. 사이트에 인기 목록이 따로 없어 인기 탭도 최신 무료 갤러리 목록을 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 Cloudflare가 이 네트워크(ASN)를 막아(HTTP 403, error code 1005) 서버 라이브 확인을 못 했고, 일본 경유 브라우저와 아카이브 캡처로 실제 구조를 확인해 작성했습니다. 앱에서 403·연결 끊김이 나면 VPN이나 앱 설정의 '출구 노드'를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 태그)와 '사용자 정의 카테고리'(쉼표로 구분한 태그/슬러그)를 추가해, 고른 태그를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 태그를 고를 수 있습니다. 0.1.2에서는 설치 시점에 getSourcePreferences()가 설정을 다시 읽어 설치가 멈추던 문제를 고치려고, 이 함수를 정적 내장 목록만 돌려주도록 바꿨습니다(설정값은 탐색·검색 필터에서 그대로 읽습니다).",
+    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/h.js?v=0.1.2"
   }
 ]
