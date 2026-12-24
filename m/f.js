@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "en",
     "baseUrl": "https://www.pornpics.com",
     "iconUrl": "https://example.invalid/pornpics/icon/pornpics.png",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "pornpics.com(PornPics)\uc758 \uc131\uc778(NSFW) \ub204\ub4dc \uc0ac\uc9c4 \uac24\ub7ec\ub9ac \ud655\uc7a5\uc785\ub2c8\ub2e4. \ubaa9\ub85d\uc740 \uc0ac\uc774\ud2b8\uac00 \uc4f0\ub294 JSON API(/popular/api/galleries/list/, /search/srch.php, /<\uce74\ud14c\uace0\ub9ac>/?offset=&limit=)\ub85c \ubd88\ub7ec\uc624\uace0, \uac24\ub7ec\ub9ac \uc0c1\uc138\uc758 1280px \uc0ac\uc9c4\uc744 \uc21c\uc11c\ub300\ub85c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4. 2026-12-24 \uae30\uc900 \ud655\uc7a5 \uc791\uc5c5 \uc11c\ubc84(\ubbf8\uad6d AWS)\uc5d0\uc11c\ub294 www.pornpics.com \uc758 TLS \uc5f0\uacb0\uc774 \uace7\ubc14\ub85c \ub04a\uaca8(connection reset) \uc11c\ubc84 \ub77c\uc774\ube0c \ud655\uc778\uc744 \ubabb \ud588\uace0, \uc77c\ubcf8 \uacbd\uc720 \ube0c\ub77c\uc6b0\uc800\ub85c \uc2e4\uc81c \ud398\uc774\uc9c0\u00b7API \uad6c\uc870\ub97c \ud655\uc778\ud574 \uc791\uc131\ud588\uc2b5\ub2c8\ub2e4. \uc571\uc5d0\uc11c \ubaa9\ub85d\uc774 \uc548 \uc5f4\ub9ac\uac70\ub098 \uc5f0\uacb0\uc774 \ub04a\uae30\uba74 \uc571 \uc124\uc815\uc758 'SNI \ud30c\ud3b8\ud654'\ub97c \ucf1c\uac70\ub098 '\ucd9c\uad6c \ub178\ub4dc'(\ub610\ub294 VPN)\ub97c \uc0ac\uc6a9\ud558\uc138\uc694. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uba74 \uc18c\uc2a4 \uc124\uc815\uc758 '\uc0ac\uc774\ud2b8 \uc8fc\uc18c'\ub97c \ubc14\uafd4 \uc8fc\uc138\uc694. 0.1.1\uc5d0\uc11c\ub294 \uc18c\uc2a4 \uc124\uc815\uc5d0 '\uae30\ubcf8 \uce74\ud14c\uace0\ub9ac'(\ucd5c\uc2e0\u00b7\uc778\uae30 \ud0ed\uc5d0 \ubcf4\uc5ec\uc904 \ubd84\ub958)\uc640 '\uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac'(\uc27c\ud45c\ub85c \uad6c\ubd84\ud55c \uc2ac\ub7ec\uadf8)\ub97c \ucd94\uac00\ud574, \uace0\ub978 \ubd84\ub958\ub97c \ucd5c\uc2e0\u00b7\uc778\uae30 \ud0ed\uc5d0\uc11c \ubc14\ub85c \ubcf4\uc5ec\uc8fc\uace0 \uac80\uc0c9 \ud544\ud130\uc5d0\uc11c\ub3c4 \uc0ac\uc6a9\uc790 \uc815\uc758 \uc2ac\ub7ec\uadf8\ub97c \uace0\ub97c \uc218 \uc788\uc2b5\ub2c8\ub2e4. 0.1.2\uc5d0\uc11c\ub294 \uc124\uce58 \uc2dc\uc810\uc5d0 getSourcePreferences()\uac00 \uc124\uc815\uc744 \ub2e4\uc2dc \uc77d\uc5b4 \uc124\uce58\uac00 \uba48\ucd94\ub358 \ubb38\uc81c\ub97c \uace0\uce58\ub824\uace0, \uc774 \ud568\uc218\ub97c \uc815\uc801 \ub0b4\uc7a5 \ubaa9\ub85d\ub9cc \ub3cc\ub824\uc8fc\ub3c4\ub85d \ubc14\uafe8\uc2b5\ub2c8\ub2e4(\uc124\uc815\uac12\uc740 \ud0d0\uc0c9\u00b7\uac80\uc0c9 \ud544\ud130\uc5d0\uc11c \uadf8\ub300\ub85c \uc77d\uc2b5\ub2c8\ub2e4)."
+    "notes": "pornpics.com(PornPics)\uc758 \uc131\uc778(NSFW) \ub204\ub4dc \uc0ac\uc9c4 \uac24\ub7ec\ub9ac \ud655\uc7a5\uc785\ub2c8\ub2e4. \ubaa9\ub85d\uc740 \uc0ac\uc774\ud2b8\uac00 \uc4f0\ub294 JSON API(/popular/api/galleries/list/, /search/srch.php, /<\uce74\ud14c\uace0\ub9ac>/?offset=&limit=)\ub85c \ubd88\ub7ec\uc624\uace0, \uac24\ub7ec\ub9ac \uc0c1\uc138\uc758 1280px \uc0ac\uc9c4\uc744 \uc21c\uc11c\ub300\ub85c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4. 2026-12-24 \uae30\uc900 \ud655\uc7a5 \uc791\uc5c5 \uc11c\ubc84(\ubbf8\uad6d AWS)\uc5d0\uc11c\ub294 www.pornpics.com \uc758 TLS \uc5f0\uacb0\uc774 \uace7\ubc14\ub85c \ub04a\uaca8(connection reset) \uc11c\ubc84 \ub77c\uc774\ube0c \ud655\uc778\uc744 \ubabb \ud588\uace0, \uc77c\ubcf8 \uacbd\uc720 \ube0c\ub77c\uc6b0\uc800\ub85c \uc2e4\uc81c \ud398\uc774\uc9c0\u00b7API \uad6c\uc870\ub97c \ud655\uc778\ud574 \uc791\uc131\ud588\uc2b5\ub2c8\ub2e4. \uc571\uc5d0\uc11c \ubaa9\ub85d\uc774 \uc548 \uc5f4\ub9ac\uac70\ub098 \uc5f0\uacb0\uc774 \ub04a\uae30\uba74 \uc571 \uc124\uc815\uc758 'SNI \ud30c\ud3b8\ud654'\ub97c \ucf1c\uac70\ub098 '\ucd9c\uad6c \ub178\ub4dc'(\ub610\ub294 VPN)\ub97c \uc0ac\uc6a9\ud558\uc138\uc694. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uba74 \uc18c\uc2a4 \uc124\uc815\uc758 '\uc0ac\uc774\ud2b8 \uc8fc\uc18c'\ub97c \ubc14\uafd4 \uc8fc\uc138\uc694. 0.1.1\uc5d0\uc11c\ub294 \uc18c\uc2a4 \uc124\uc815\uc5d0 '\uae30\ubcf8 \uce74\ud14c\uace0\ub9ac'(\ucd5c\uc2e0\u00b7\uc778\uae30 \ud0ed\uc5d0 \ubcf4\uc5ec\uc904 \ubd84\ub958)\uc640 '\uc0ac\uc6a9\uc790 \uc815\uc758 \uce74\ud14c\uace0\ub9ac'(\uc27c\ud45c\ub85c \uad6c\ubd84\ud55c \uc2ac\ub7ec\uadf8)\ub97c \ucd94\uac00\ud574, \uace0\ub978 \ubd84\ub958\ub97c \ucd5c\uc2e0\u00b7\uc778\uae30 \ud0ed\uc5d0\uc11c \ubc14\ub85c \ubcf4\uc5ec\uc8fc\uace0 \uac80\uc0c9 \ud544\ud130\uc5d0\uc11c\ub3c4 \uc0ac\uc6a9\uc790 \uc815\uc758 \uc2ac\ub7ec\uadf8\ub97c \uace0\ub97c \uc218 \uc788\uc2b5\ub2c8\ub2e4. 0.1.2\uc5d0\uc11c\ub294 \uc124\uce58 \uc2dc\uc810\uc5d0 getSourcePreferences()\uac00 \uc124\uc815\uc744 \ub2e4\uc2dc \uc77d\uc5b4 \uc124\uce58\uac00 \uba48\ucd94\ub358 \ubb38\uc81c\ub97c \uace0\uce58\ub824\uace0, \uc774 \ud568\uc218\ub97c \uc815\uc801 \ub0b4\uc7a5 \ubaa9\ub85d\ub9cc \ub3cc\ub824\uc8fc\ub3c4\ub85d \ubc14\uafe8\uc2b5\ub2c8\ub2e4(\uc124\uc815\uac12\uc740 \ud0d0\uc0c9\u00b7\uac80\uc0c9 \ud544\ud130\uc5d0\uc11c \uadf8\ub300\ub85c \uc77d\uc2b5\ub2c8\ub2e4). 0.1.3\uc5d0\uc11c\ub294 \ubaa9\ub85d \uc694\uccad \ud5e4\ub354\ub97c \ube0c\ub77c\uc6b0\uc800 \uc11c\ube0c\ub9ac\uc18c\uc2a4(XHR\u00b7fetch)\uc640 \uac19\uac8c \ubcf4\uac15\ud558\uace0(\uce74\ud14c\uace0\ub9ac \uc9c8\uc758\ub294 \uadf8 \uce74\ud14c\uace0\ub9ac \ud398\uc774\uc9c0\ub97c Referer\ub85c \ubcf4\ub0c4), \uac19\uc740 \uc8fc\uc18c\uac00 JSON \ub300\uc2e0 HTML \ubaa9\ub85d \ud398\uc774\uc9c0\ub97c \ub3cc\ub824\uc8fc\uba74 \u2460 \uc0ac\uc774\ud2b8 \uc790\uccb4 fetch \ud5e4\ub354\ub85c \ud55c \ubc88 \ub354 \uc2dc\ub3c4\ud558\uace0 \u2461 \uadf8\ub798\ub3c4 HTML\uc774\uba74 \ud398\uc774\uc9c0\uc758 li.thumbwook \uce74\ub4dc\ub97c \uc9c1\uc811 \uc77d\uc5b4 \ubcf4\uc5ec\uc90d\ub2c8\ub2e4. \uadf8\ub798\ub3c4 \ubabb \uc77d\uc73c\uba74 \uc624\ub958 \ubb38\uad6c\uc5d0 HTTP \uc0c1\ud0dc\u00b7Content-Type\u00b7\uc751\ub2f5 \uc55e\ubd80\ubd84\uc744 \ud568\uaed8 \ubcf4\uc5ec \uc8fc\uace0, \ud1b5\uc2e0\uc0ac \ucc28\ub2e8 \ud398\uc774\uc9c0\ub098 \ubd07 \ud655\uc778 \ud398\uc774\uc9c0\ub85c \ubcf4\uc774\uba74 \uadf8\uc5d0 \ub9de\ub294 \uc548\ub0b4\ub97c \ubd99\uc785\ub2c8\ub2e4."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -208,14 +208,48 @@ class DefaultExtension extends MProvider {
         };
     }
 
-    jsonHeaders() {
+    // \ubaa9\ub85d JSON \uc694\uccad \ud5e4\ub354(0.1.3 \ubcf4\uac15). \uc0ac\uc774\ud2b8\ub294 \uac19\uc740 \uce74\ud14c\uace0\ub9ac \uc8fc\uc18c(\uc608 /japanese/?offset=0&limit=60)\ub77c\ub3c4
+    // \ubb38\uc11c \uc774\ub3d9(Accept: text/html)\uc5d0\ub294 HTML \ubaa9\ub85d \ud398\uc774\uc9c0\ub97c \ub3cc\ub824\uc8fc\uace0, XHR\u00b7fetch \uc5d0\ub294 JSON \ubc30\uc5f4\uc744 \ub3cc\ub824\uc900\ub2e4
+    // (2026-12-24 \uc77c\ubcf8 \ucd9c\uad6c \ube0c\ub77c\uc6b0\uc800\ub85c \uc2e4\uc81c \ud655\uc778: \uc778\uae30\u00b7\ucd5c\uc2e0 API \uc640 \uac80\uc0c9\uc740 \ubb38\uc11c \uc774\ub3d9\uc5d0\ub3c4 JSON).
+    // \uadf8\ub798\uc11c XHR\u00b7fetch \uc640 \uac19\uc740 \ube0c\ub77c\uc6b0\uc800 \uc11c\ube0c\ub9ac\uc18c\uc2a4 \ud5e4\ub354\ub97c \ud568\uaed8 \ubcf4\ub0b8\ub2e4.
+    jsonHeaders(referer) {
         return {
             "User-Agent": USER_AGENT,
-            "Referer": this.baseUrl + "/",
+            "Referer": referer || (this.baseUrl + "/"),
             "Accept": JSON_ACCEPT,
             "Accept-Language": ACCEPT_LANGUAGE,
-            "X-Requested-With": "XMLHttpRequest"
+            "X-Requested-With": "XMLHttpRequest",
+            "Sec-CH-UA": SEC_CH_UA,
+            "Sec-CH-UA-Mobile": "?1",
+            "Sec-CH-UA-Platform": "\"Android\"",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "same-origin"
         };
+    }
+
+    // \uc0ac\uc774\ud2b8\uac00 \uc2a4\uc2a4\ub85c '\ub354\ubcf4\uae30'\ub97c \ubd80\ub97c \ub54c \uc4f0\ub294 same-origin fetch \uc640 \uac19\uc740 \ud5e4\ub354(X-Requested-With \uc5c6\uc74c).
+    fetchHeaders(referer) {
+        return {
+            "User-Agent": USER_AGENT,
+            "Referer": referer || (this.baseUrl + "/"),
+            "Accept": "*/*",
+            "Accept-Language": ACCEPT_LANGUAGE,
+            "Sec-CH-UA": SEC_CH_UA,
+            "Sec-CH-UA-Mobile": "?1",
+            "Sec-CH-UA-Platform": "\"Android\"",
+            "Sec-Fetch-Dest": "empty",
+            "Sec-Fetch-Mode": "cors",
+            "Sec-Fetch-Site": "same-origin"
+        };
+    }
+
+    // \ubaa9\ub85d \uc694\uccad\uc758 Referer. \uce74\ud14c\uace0\ub9ac \uc9c8\uc758\ub294 \uadf8 \uce74\ud14c\uace0\ub9ac \ud398\uc774\uc9c0(\uc608 https://www.pornpics.com/japanese/),
+    // API\u00b7\uac80\uc0c9\uc740 \uc0ac\uc774\ud2b8 \uccab \ud654\uba74(\uc2e4\uc81c \uc0ac\uc774\ud2b8\uc758 XHR\u00b7fetch \uc640 \uac19\uc740 \ud615\ud0dc).
+    listingReferer(query) {
+        const q = String(query || "");
+        if (q.indexOf("/popular/api/") === 0 || q.indexOf("/search/") === 0) return this.baseUrl + "/";
+        try { return this.urlOf(q.split("?")[0]); } catch (e) { return this.baseUrl + "/"; }
     }
 
     connectionError() {
@@ -331,22 +365,116 @@ class DefaultExtension extends MProvider {
         }
     }
 
-    async fetchJson(query) {
-        const url = this.urlOf(query);
+    headerValue(res, name) {
+        try {
+            const headers = res && res.headers;
+            if (!headers) return "";
+            const want = String(name).toLowerCase();
+            if (typeof headers.get === "function") return clean(headers.get(name) || headers.get(want) || "");
+            for (const k of Object.keys(headers)) {
+                if (String(k).toLowerCase() === want) return clean(headers[k] || "");
+            }
+        } catch (e) { }
+        return "";
+    }
+
+    bodySnippet(body) {
+        const s = clean(String(body === undefined || body === null ? "" : body));
+        return s.length > 160 ? s.slice(0, 160) + "\u2026" : s;
+    }
+
+    // \ud1b5\uc2e0\uc0ac\u00b7\ub124\ud2b8\uc6cc\ud06c \ucc28\ub2e8 \ud398\uc774\uc9c0(HTTP 200 HTML)\ub85c \ubcf4\uc774\ub294\uc9c0.
+    looksBlockedPage(body) {
+        const s = String(body || "");
+        return /warning\.or\.kr|\uc811\uc18d\uc774?\s*\ucc28\ub2e8|\ucc28\ub2e8\s*(\ub418\uc5c8|\ub428|\ud398\uc774\uc9c0|\uc0ac\uc774\ud2b8)|\uc720\ud574\s*(\ubb3c|\uc0ac\uc774\ud2b8|\uc815\ubcf4)|\ubd88\ubc95\s*(\u00b7|,)?\s*\uc74c\ub780|internet\s+access\s+(is\s+)?(blocked|restricted)/i.test(s);
+    }
+
+    // \ubd07 \ud655\uc778\u00b7\ucc4c\ub9b0\uc9c0 \ud398\uc774\uc9c0\ub85c \ubcf4\uc774\ub294\uc9c0.
+    looksChallengePage(body) {
+        const s = String(body || "");
+        return /captcha|just a moment|cf-chl|checking your browser|attention required|antirobot|verify you are human/i.test(s);
+    }
+
+    // \ubaa9\ub85d \uc751\ub2f5\uc744 JSON \uc73c\ub85c \ubabb \uc77d\uc5c8\uc744 \ub54c\uc758 \uc548\ub0b4. HTTP \uc0c1\ud0dc\u00b7Content-Type\u00b7\ubcf8\ubb38 \uc55e\ubd80\ubd84\uc744 \uc9e7\uac8c \ub2f4\ub294\ub2e4.
+    listReadError(status, contentType, body) {
+        const ct = clean(String(contentType || "").split(";")[0]).slice(0, 40);
+        let hint = " \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uc5c8\ub294\uc9c0 \ud655\uc778\ud558\uc138\uc694.";
+        if (this.looksBlockedPage(body)) hint = " \uc751\ub2f5\uc774 \ud1b5\uc2e0\uc0ac\u00b7\ub124\ud2b8\uc6cc\ud06c \ucc28\ub2e8 \ud398\uc774\uc9c0\ub85c \ubcf4\uc785\ub2c8\ub2e4. \uc571 \uc124\uc815\uc758 SNI \ud30c\ud3b8\ud654\ub098 \ucd9c\uad6c \ub178\ub4dc\u00b7VPN\uc744 \ucf1c \uc8fc\uc138\uc694.";
+        else if (this.looksChallengePage(body)) hint = " \uc0ac\uc774\ud2b8\uac00 \uc7a0\uc2dc \ubd07 \ud655\uc778(\ucc4c\ub9b0\uc9c0) \ud398\uc774\uc9c0\ub97c \ubcf4\ub0c8\uc2b5\ub2c8\ub2e4. \uc7a0\uc2dc \ud6c4 \ub2e4\uc2dc \uc2dc\ub3c4\ud574 \uc8fc\uc138\uc694.";
+        const snip = this.bodySnippet(body);
+        return "\ubaa9\ub85d \uc751\ub2f5\uc744 \uc77d\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4 (HTTP " + status + (ct ? ", " + ct : "") + ")." + hint + (snip ? " \uc751\ub2f5 \uc55e\ubd80\ubd84: " + snip : "");
+    }
+
+    // \ubaa9\ub85d \uc9c8\uc758 1\ud68c \uc694\uccad. \uc5f0\uacb0 \uc2e4\ud328\u00b7\ucc28\ub2e8\u00b7\ube44\uc815\uc0c1 \uc0c1\ud0dc\ub294 \uc5ec\uae30\uc11c \uacf5\ud1b5 \uc548\ub0b4\ub85c \ubc14\uafbc\ub2e4.
+    async listResponse(url, headers) {
         let res;
         try {
-            res = await this.client.get(url, this.jsonHeaders());
+            res = await this.client.get(url, headers);
         } catch (e) {
             throw new Error(this.connectionError());
         }
         const status = res && typeof res.statusCode === "number" ? res.statusCode : 0;
         const body = res && res.body !== undefined && res.body !== null ? String(res.body) : "";
+        const contentType = this.headerValue(res, "content-type");
         if (status === 403) throw new Error(this.blockedError(403));
         if (status < 200 || status >= 300) throw new Error("\ubaa9\ub85d \uc694\uccad\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4 (HTTP " + status + ").");
-        let data;
-        try { data = JSON.parse(body); } catch (e) { throw new Error("\ubaa9\ub85d \uc751\ub2f5\uc744 \uc77d\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uc5c8\ub294\uc9c0 \ud655\uc778\ud558\uc138\uc694."); }
-        if (!Array.isArray(data)) throw new Error("\ubaa9\ub85d \uc751\ub2f5 \ud615\uc2dd\uc774 \uc608\uc0c1\uacfc \ub2e4\ub985\ub2c8\ub2e4.");
-        return data;
+        return { status: status, body: body, contentType: contentType };
+    }
+
+    // \ubaa9\ub85d JSON \uc744 \ubc1b\ub294\ub2e4. \uac19\uc740 \uc8fc\uc18c\uac00 JSON \uc774 \uc544\ub2cc HTML \ubaa9\ub85d \ud398\uc774\uc9c0\ub85c \ub0b4\ub824\uc624\uba74
+    // \u2460 XHR \ud5e4\ub354 \u2192 \u2461 \uc0ac\uc774\ud2b8 \uc790\uccb4 fetch \ud5e4\ub354 \uc21c\uc73c\ub85c \ud55c \ubc88 \ub354 \uc2dc\ub3c4\ud558\uace0,
+    // \u2462 \uadf8\ub798\ub3c4 JSON \uc774 \uc544\ub2c8\uba74(allowHtml) HTML \ubaa9\ub85d \ud398\uc774\uc9c0\ub97c \uadf8\ub300\ub85c \uc77d\uc744 \uc218 \uc788\uac8c \ub3cc\ub824\uc900\ub2e4.
+    // \ub3cc\ub824\uc8fc\ub294 \uac12: { items: [...] } (JSON \ubc30\uc5f4) \ub610\ub294 { html: "...", url: "...", error: "..." } (HTML \ubaa9\ub85d \ud398\uc774\uc9c0)
+    async requestListing(query, allowHtml) {
+        const url = this.urlOf(query);
+        const referer = this.listingReferer(query);
+        const profiles = [this.jsonHeaders(referer), this.fetchHeaders(referer)];
+        let html = null;
+        let diag = "";
+        for (const headers of profiles) {
+            const res = await this.listResponse(url, headers);
+            const err = this.listReadError(res.status, res.contentType, res.body);
+            let parsed = null, jsonOk = false;
+            try { parsed = JSON.parse(res.body); jsonOk = true; } catch (e) { jsonOk = false; }
+            if (jsonOk) {
+                if (Array.isArray(parsed)) return { items: parsed };
+                const msg = parsed && typeof parsed === "object" && parsed.message ? clean(parsed.message) : "";
+                if (!diag) diag = "\ubaa9\ub85d \uc751\ub2f5 \ud615\uc2dd\uc774 \uc608\uc0c1\uacfc \ub2e4\ub985\ub2c8\ub2e4" + (msg ? " (" + (msg.length > 80 ? msg.slice(0, 80) + "\u2026" : msg) + ")" : "") + ".";
+                continue;
+            }
+            if (allowHtml && !html && /thumbwook|<html|<body|<li\b/i.test(res.body)) html = { body: res.body, url: url, error: err };
+            if (!diag) diag = err;
+        }
+        if (html) return { html: html.body, url: html.url, error: html.error };
+        throw new Error(diag || "\ubaa9\ub85d \uc751\ub2f5\uc744 \uc77d\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.");
+    }
+
+    // HTML \ubaa9\ub85d \ud398\uc774\uc9c0(\uce74\ud14c\uace0\ub9ac \ud398\uc774\uc9c0 \ub4f1)\uc758 \uce74\ub4dc. \uad6c\uc870: li.thumbwook > a.rel-link[href=/galleries/\u2026] > img[data-src|src, alt=\uc81c\ubaa9]
+    htmlCards(html, pageUrl) {
+        const list = [], seen = new Set();
+        let doc;
+        try { doc = new Document(String(html)); } catch (e) { return list; }
+        let nodes = doc.select("li.thumbwook");
+        if (!nodes.length) nodes = doc.select("li[data-gid]");
+        for (const li of nodes) {
+            if (!li) continue;
+            let a = li.selectFirst("a.rel-link");
+            if (!a || !attr(a, "href")) a = li.selectFirst("a[href*='/galleries/']");
+            if (!a || !attr(a, "href")) a = li.selectFirst("a");
+            const link = galleryPath(a ? attr(a, "href") : "");
+            if (!link || seen.has(link)) continue;
+            const img = li.selectFirst("img");
+            let name = clean(img ? attr(img, "alt") : "");
+            if (!name) name = titleFromSlug(link);
+            if (!name) continue;
+            const raw = img ? (attr(img, "data-src") || attr(img, "src")) : "";
+            let imageUrl = "";
+            try { imageUrl = raw ? absoluteUrl(raw, pageUrl || (this.baseUrl + "/")) : ""; } catch (e) { imageUrl = ""; }
+            if (/^data:/i.test(imageUrl)) imageUrl = "";
+            seen.add(link);
+            list.push({ name: name, link: link, imageUrl: imageUrl });
+        }
+        return list;
     }
 
     // JSON \ud56d\ubaa9 \u2192 \uce74\ub4dc. g_url \uc740 \uc808\ub300 URL, desc \ub294 \ube48 \ubb38\uc790\uc5f4\uc778 \ubaa9\ub85d\ub3c4 \uc788\uc5b4 \uc2ac\ub7ec\uadf8\ub85c \uc81c\ubaa9\uc744 \ub9cc\ub4e0\ub2e4.
@@ -369,12 +497,17 @@ class DefaultExtension extends MProvider {
         return list;
     }
 
-    listing(query, page) {
-        if (!Number.isInteger(page) || page < 1) return Promise.reject(new Error("\uc798\ubabb\ub41c \ucabd \ubc88\ud638\uc785\ub2c8\ub2e4."));
-        return this.fetchJson(query).then(items => {
-            const list = this.cards(items);
-            return { list: list, hasNextPage: list.length > 0 && items.length >= PAGE_SIZE };
-        });
+    async listing(query, page) {
+        if (!Number.isInteger(page) || page < 1) throw new Error("\uc798\ubabb\ub41c \ucabd \ubc88\ud638\uc785\ub2c8\ub2e4.");
+        const r = await this.requestListing(query, page === 1);
+        if (r.items) {
+            const list = this.cards(r.items);
+            return { list: list, hasNextPage: list.length > 0 && r.items.length >= PAGE_SIZE };
+        }
+        // HTML \ubaa9\ub85d \ud398\uc774\uc9c0 fallback: offset \ucabd \ub9e4\uae40\uc774 \uc5c6\uc5b4 \uccab \ucabd(20\uc7a5)\ub9cc \ubcf4\uc5ec \uc900\ub2e4(\ub2e4\uc74c \ucabd \uc911\ubcf5 \ubc29\uc9c0).
+        const list = this.htmlCards(r.html, r.url);
+        if (list.length) return { list: list, hasNextPage: false };
+        throw new Error(r.error || "\ubaa9\ub85d \uc751\ub2f5\uc744 \uc77d\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.");
     }
 
     offsetOf(page) { return (page - 1) * PAGE_SIZE; }
