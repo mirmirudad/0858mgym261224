@@ -3,7 +3,7 @@ const mangayomiSources = [{
     "name": "Simply Cosplay",
     "lang": "en",
     "baseUrl": "https://www.simply-cosplay.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/i.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/i.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,

@@ -4,7 +4,7 @@
     "name": "4KHD",
     "lang": "ko",
     "baseUrl": "https://www.4khd.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/a.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/a.png",
     "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -12,14 +12,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "국내 통신사 회선에서 차단된 이력이 있는 사이트입니다. 목록이나 사진이 안 열리면 앱 설정의 'SNI 파편화'를 켜거나 이 확장의 출구 노드를 골라 보세요. 0.1.1에서는 열린 HTML을 잠깐 메모리에 캐시해 상세→1쪽을 다시 받지 않고, 여러 쪽 게시물의 나머지 쪽을 3개씩 병렬로 미리 받아 쪽 넘김이 빨라졌습니다. 사진 화질 설정(빠르게 800px / 원본 1300px)을 추가해 기본은 빠르게입니다. 사진은 pic.4khd.com(→googleusercontent.com)에서 불러옵니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/a.js?v=0.1.1"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/a.js?v=0.1.1"
   },
   {
     "id": 966794602,
     "name": "xChina",
     "lang": "ko",
     "baseUrl": "https://kr.xchina.co",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/b.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/b.png",
     "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 1,
@@ -27,14 +27,14 @@
     "isNsfw": true,
     "hasCloudflare": true,
     "notes": "한국어판 kr.xchina.co의 성인(NSFW) 동영상 확장입니다. 영상은 HLS(m3u8, AES-128) 스트림이고 재생할 때 페이지 Referer와 모바일 Chrome UA가 필요합니다. 0.1.2에서 영상 재생 목록·키·세그먼트 요청(Video.headers)에 브라우저 서브리소스 헤더(Sec-CH-UA*·Sec-Fetch-Dest: empty·Sec-Fetch-Mode: cors·Sec-Fetch-Site: same-origin·Origin)를 추가했습니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 cf_clearance 쿠키를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하고, 0.1.2에서도 Cloudflare가 HLS 프록시 요청을 막으면 출구 노드/VPN이 필요합니다. 목록·영상이 열리지 않으면 앱의 HLS 프록시와 네트워크 설정을 확인하세요.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/a/b.js?v=0.1.2"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/a/b.js?v=0.1.2"
   },
   {
     "id": 816914149,
     "name": "xChina 화보",
     "lang": "ko",
     "baseUrl": "https://kr.xchina.co",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/c.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/c.png",
     "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -42,14 +42,14 @@
     "isNsfw": true,
     "hasCloudflare": true,
     "notes": "한국어판 kr.xchina.co의 성인(NSFW) 화보(사진 갤러리) 확장입니다. 표지·사진은 img.xchina.io 에서 불러오며 이미지 Accept 헤더가 필요해 getHeaders에 넣어 두었습니다. 0.1.2에서 열린 HTML을 잠깐 메모리에 캐시해 상세→1쪽을 다시 받지 않고, 화보의 여러 쪽(2쪽~)을 일반 연결에서는 3개씩 병렬로, WebView 모드에서는 한 번의 WebView 안에서 병렬로 미리 받아 쪽 넘김이 빨라졌습니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 cf_clearance 쿠키를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하세요. 화보 2쪽 이후는 방문자 쿠키(_xcs·xc_gate·xc_vp)가 필요하며, 사진이 안 보이면 앱의 네트워크 설정을 확인하세요. 사진은 사이트가 주는 600px 미리보기 WebP 하나뿐이라 더 작은 화질은 없습니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/c.js?v=0.1.2"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/c.js?v=0.1.2"
   },
   {
     "id": 146891072,
     "name": "RouVideo",
     "lang": "zh-tw",
     "baseUrl": "https://rou.video",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/d.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/d.png",
     "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 1,
@@ -57,14 +57,14 @@
     "isNsfw": true,
     "hasCloudflare": true,
     "notes": "肉視頻(rou.video, 중국어 번체) 성인(NSFW) 동영상 확장입니다. 둘러보기·검색·상세·에피소드 목록은 동작합니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱의 WebView로 한 번 더 불러옵니다. WebView는 cf_clearance 쿠키를 저장하지 않으므로 403이 계속되면 앱 설정의 출구 노드나 VPN을 사용하고, 영상·재생 목록 요청도 같은 이유로 막히면 출구 노드/VPN이 필요합니다. 영상은 서버가 재생 목록과 세그먼트를 PNG 파일(roUd 청크)로 감싸 제공하고 사이트 자체 플레이어(Shaka)가 풀어서 재생하는 방식이라, 표준 m3u8/MP4 주소가 없고 Mangayomi 앱의 HLS 프록시/플레이어에서는 재생되지 않습니다. 스트림 주소는 서명 토큰(약 21시간)이 붙은 임시 주소입니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/a/d.js?v=0.1.1"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/a/d.js?v=0.1.1"
   },
   {
     "id": 277497549,
     "name": "NakedPics",
     "lang": "en",
     "baseUrl": "https://hotnakedwomen.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/e.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/e.png",
     "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -72,14 +72,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "hotnakedwomen.com(NakedPics)의 성인(NSFW) 누드 사진 갤러리 확장입니다. 목록은 사이트가 쓰는 JSON 엔드포인트(/recent/, /popular/, /search/<q>/, /<태그>/ + ?cat=…&limit=&offset=)로 불러오고, 갤러리 상세의 1280px 원본 사진을 순서대로 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 사이트가 HTTP 403(Angie)로 접속을 거부해 서버 라이브 확인을 못 했고, 일본 경유 브라우저로 실제 페이지·JSON 구조를 확인해 작성했습니다. 앱에서 403이 뜨거나 목록이 안 열리면 앱 설정의 '출구 노드'(또는 VPN)를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 분류)와 '사용자 정의 카테고리'(쉼표로 구분한 슬러그)를 추가해, 고른 분류를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 슬러그를 고를 수 있습니다. 0.1.2에서는 설치 시점에 getSourcePreferences()가 설정을 다시 읽어 설치가 멈추던 문제를 고치려고, 이 함수를 정적 내장 목록만 돌려주도록 바꿨습니다(설정값은 탐색·검색 필터에서 그대로 읽습니다).",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/e.js?v=0.1.2"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/e.js?v=0.1.2"
   },
   {
     "id": 324463019,
     "name": "PornPics",
     "lang": "en",
     "baseUrl": "https://www.pornpics.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/f.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/f.png",
     "version": "0.1.3",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -87,14 +87,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "pornpics.com(PornPics)의 성인(NSFW) 누드 사진 갤러리 확장입니다. 목록은 사이트가 쓰는 JSON API(/popular/api/galleries/list/, /search/srch.php, /<카테고리>/?offset=&limit=)로 불러오고, 갤러리 상세의 1280px 사진을 순서대로 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 www.pornpics.com 의 TLS 연결이 곧바로 끊겨(connection reset) 서버 라이브 확인을 못 했고, 일본 경유 브라우저로 실제 페이지·API 구조를 확인해 작성했습니다. 앱에서 목록이 안 열리거나 연결이 끊기면 앱 설정의 'SNI 파편화'를 켜거나 '출구 노드'(또는 VPN)를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 분류)와 '사용자 정의 카테고리'(쉼표로 구분한 슬러그)를 추가해, 고른 분류를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 슬러그를 고를 수 있습니다. 0.1.2에서는 설치 시점에 getSourcePreferences()가 설정을 다시 읽어 설치가 멈추던 문제를 고치려고, 이 함수를 정적 내장 목록만 돌려주도록 바꿨습니다(설정값은 탐색·검색 필터에서 그대로 읽습니다). 0.1.3에서는 목록 요청 헤더를 브라우저 서브리소스(XHR·fetch)와 같게 보강하고(카테고리 질의는 그 카테고리 페이지를 Referer로 보냄), 같은 주소가 JSON 대신 HTML 목록 페이지를 돌려주면 ① 사이트 자체 fetch 헤더로 한 번 더 시도하고 ② 그래도 HTML이면 페이지의 li.thumbwook 카드를 직접 읽어 보여줍니다. 그래도 못 읽으면 오류 문구에 HTTP 상태·Content-Type·응답 앞부분을 함께 보여 주고, 통신사 차단 페이지나 봇 확인 페이지로 보이면 그에 맞는 안내를 붙입니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/f.js?v=0.1.3"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/f.js?v=0.1.3"
   },
   {
     "id": 1051495263,
     "name": "JJGirls",
     "lang": "ja",
     "baseUrl": "https://jjgirls.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/g.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/g.png",
     "version": "0.1.4",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -102,14 +102,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "jjgirls.com(JJGirls, 일본 AV 사진 사이트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 /archive/<쪽> 아카이브와 /match.php?model=<검색어> 검색을 쓰고, 갤러리 상세의 원본 JPG(예: 851×1220, 갤러리에 따라 10~80장)를 파일 번호 순서대로 보여줍니다. 사이트에 인기 목록이 따로 없어 인기 탭도 최신 아카이브를 보여줍니다(0.1.1). 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 Cloudflare가 이 네트워크(ASN)를 막아(HTTP 403, error code 1005) 서버 라이브 확인을 못 했고, 일본 경유 브라우저와 아카이브 캡처로 실제 구조를 확인해 작성했습니다. 앱에서 403·연결 끊김이 나면 VPN이나 앱 설정의 '출구 노드'를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 제목 h2가 없는 TGP·제휴 갤러리(/cosplay/·/kogal/·/asian4you/·/xjapanese/·/idols69/·/jsexnetwork/·/photo/ 등)도 <title>과 페이지 안 사진 링크로 열도록 고쳤습니다. 0.1.2에서는 일본어가 깨져 나오던 문제를 고쳤습니다. 사이트는 HTTP 응답 헤더에 charset을 넣지 않고 HTML의 <meta>로만 인코딩을 알려 주며(대부분 UTF-8, /xjapanese/ 등 일부 TGP 페이지는 Shift_JIS), 앱이 본문을 한 바이트=한 문자(Latin-1)로 읽어 넘기기 때문에 확장이 <meta> charset을 보고 UTF-8·Shift_JIS·EUC-JP로 직접 다시 디코딩합니다. 0.1.3에서는 실제 사이트에서 동작하는 분류 목록(최신 아카이브·섹션 /avgirls/·/amateur/·/wife/·/hardcore/·/porntube/·/asian/, /category/<슬러그> 36종, /wiki/<태그> 태그)을 검색 필터(getFilterList)에 추가하고, 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 분류)와 '사용자 정의 카테고리'(쉼표로 구분한 태그/경로)를 추가했습니다. 사용자 정의는 '熟女'(→ /wiki/熟女), 'category:korean'(→ /category/korean), '/avgirls' 같은 경로를 그대로 받습니다. 0.1.4에서는 설치 시점에 getSourcePreferences()가 설정을 다시 읽어 설치가 멈추던 문제를 고치려고, 이 함수를 정적 내장 목록만 돌려주도록 바꿨습니다(설정값은 탐색·검색 필터에서 그대로 읽습니다).",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/g.js?v=0.1.4"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/g.js?v=0.1.4"
   },
   {
     "id": 277164076,
     "name": "Jav.Photos",
     "lang": "ja",
     "baseUrl": "https://jav.photos",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/h.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/h.png",
     "version": "0.1.2",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -117,14 +117,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "jav.photos(Jav.Photos, 일본 AV 사진 사이트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 무료 갤러리 목록(/free/<쪽>, 태그는 /free/<태그>/<쪽>)과 /search.php?model=<검색어> 검색이 돌려주는 /free/<태그> 페이지를 쓰고, 갤러리 상세의 1200×800 원본 JPG를 파일 번호 순서대로 보여줍니다. 사이트에 인기 목록이 따로 없어 인기 탭도 최신 무료 갤러리 목록을 보여줍니다. 2026-12-24 기준 확장 작업 서버(미국 AWS)에서는 Cloudflare가 이 네트워크(ASN)를 막아(HTTP 403, error code 1005) 서버 라이브 확인을 못 했고, 일본 경유 브라우저와 아카이브 캡처로 실제 구조를 확인해 작성했습니다. 앱에서 403·연결 끊김이 나면 VPN이나 앱 설정의 '출구 노드'를 사용하세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 0.1.1에서는 소스 설정에 '기본 카테고리'(최신·인기 탭에 보여줄 태그)와 '사용자 정의 카테고리'(쉼표로 구분한 태그/슬러그)를 추가해, 고른 태그를 최신·인기 탭에서 바로 보여주고 검색 필터에서도 사용자 정의 태그를 고를 수 있습니다. 0.1.2에서는 설치 시점에 getSourcePreferences()가 설정을 다시 읽어 설치가 멈추던 문제를 고치려고, 이 함수를 정적 내장 목록만 돌려주도록 바꿨습니다(설정값은 탐색·검색 필터에서 그대로 읽습니다).",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/h.js?v=0.1.2"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/h.js?v=0.1.2"
   },
   {
     "id": 202385044,
     "name": "Simply Cosplay",
     "lang": "en",
     "baseUrl": "https://www.simply-cosplay.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/i.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/i.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -132,14 +132,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "Simply Cosplay(www.simply-cosplay.com)의 성인(NSFW) 코스프레 사진 세트 확장입니다. 목록은 최신(/web), 전체 세트(/sets), 태그(/tags/<슬러그>)와 검색(/search?q=)을 쓰고, 세트 상세의 1440px WebP 원본 사진을 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(쉼표로 구분한 태그 슬러그)를 두었고, 설치 시점에 불리는 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/i.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/i.js?v=0.1.0"
   },
   {
     "id": 274423064,
     "name": "Photos18",
     "lang": "zh-tw",
     "baseUrl": "https://www.photos18.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/j.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/j.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -147,14 +147,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "色圖網(www.photos18.com)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/?page=), 인기(/sort/hits), 분류(/cat/<번호>)와 검색(/q/<검색어>)을 쓰고, 갤러리 상세의 AVIF 원본 사진(img.photos18.com)을 페이지 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(분류)와 '사용자 정의 카테고리'(쉼표로 구분한 분류 번호)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/j.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/j.js?v=0.1.0"
   },
   {
     "id": 395839649,
     "name": "Ososedki",
     "lang": "en",
     "baseUrl": "https://ososedki.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/k.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/k.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -162,14 +162,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "ososedki.com(OSOSEDKI)의 성인(NSFW) 유출 사진 갤러리 확장입니다. 목록은 최신(/?page=), 인기(/top), 분류(/category/<슬러그>)와 검색(/search?q=)을 씁니다. 갤러리 상세 사진은 figure.photo-item 의 원본(1280 또는 604 WebP)을 파일 번호 순서(1,2,3…)로 정렬해 보여줍니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'와 '사용자 정의 카테고리'(쉼표로 구분한 분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/k.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/k.js?v=0.1.0"
   },
   {
     "id": 203468464,
     "name": "MissKon",
     "lang": "en",
     "baseUrl": "https://misskon.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/l.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/l.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -177,14 +177,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "misskon.com(MissKon)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/page/N/), 인기(/top30/), 태그(/tag/<슬러그>/page/N/)와 검색(/?s=)을 씁니다. 게시물 상세는 /2/ /3/ 처럼 여러 쪽으로 나뉘어 있어 남은 쪽을 3개씩 병렬로 미리 받아 사진을 합칩니다(최대 30쪽). 사이트 안내대로 사진이 많은 앨범은 온라인 목록에 일부만 올라옵니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/l.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/l.js?v=0.1.0"
   },
   {
     "id": 216123798,
     "name": "MetArt Hunter",
     "lang": "en",
     "baseUrl": "https://www.metarthunter.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/m.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/m.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -192,14 +192,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "www.metarthunter.com(MetArt Hunter)의 성인(NSFW) 누드 사진 세트 확장입니다. 목록은 최신(/sort/newest/), 인기(/sort/popular/), 트렌딩(/sort/trending/)을 씁니다. 사용자 정의 카테고리에는 model:<모델>, tag:<태그>, collection:<컬렉션> 형식으로 적으면 해당 목록을 보여줍니다. 세트 상세의 1200px JPG 원본(cdn.metarthunter.com)을 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/m.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/m.js?v=0.1.0"
   },
   {
     "id": 281403816,
     "name": "Kiutaku",
     "lang": "en",
     "baseUrl": "https://kiutaku.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/n.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/n.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -207,14 +207,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "kiutaku.com(Kiutaku)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 20개 단위(?start=)와 태그(/tag/<번호>), 검색(/?search=)을 쓰고, 상세는 ?page=N 쪽으로 나뉜 사진을 3개씩 병렬로 미리 받아 합칩니다. 사진은 mitaku.net 에서 불러옵니다. 2026-12-24 기준 mitaku.net 이 Cloudflare 관리 챌린지를 걸어(HTTP 403) 서버 라이브 확인은 못 했고, 사이트 HTML 구조로 작성했습니다. 앱에서 사진이 안 보이면 VPN이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그 번호)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/n.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/n.js?v=0.1.0"
   },
   {
     "id": 719084157,
     "name": "FoamGirl",
     "lang": "zh-tw",
     "baseUrl": "https://foamgirl.net",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/o.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/o.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -222,14 +222,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "foamgirl.net(FoamGirl)의 성인(NSFW) 아시아 사진 세트 확장입니다. 목록은 최신(/page/N/), 분류(/korea·/japan·/chinese·/thailand·/cosplay), 태그(/tag/<슬러그>)와 검색(/?s=)을 씁니다. 게시물 상세는 사이트가 공개로 보여 주는 미리보기 사진(보통 12장)만 보여주며, 나머지 사진은 사이트가 다운로드 링크로만 제공합니다. 사진은 cdn.foamgirl.net 에서 불러옵니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'와 '사용자 정의 카테고리'(태그 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/o.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/o.js?v=0.1.0"
   },
   {
     "id": 23599979,
     "name": "JJCOS",
     "lang": "ja",
     "baseUrl": "https://jjcos.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/p.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/p.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -237,14 +237,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "jjcos.com(JJCOS, 일본 그라비아·코스프레 사진 세트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/page/N)과 태그(/tag/<ID>/page/N)를 쓰고, 상세 사진(i1.wp.com 호스팅 WebP)을 순서대로 보여줍니다. JJCOS 는 Gridea 정적 블로그라 서버 검색이 없어, 검색어를 입력하면 사이트의 검색 색인(/api/, 약 12MB JSON)을 받아 제목에서 찾아 보여줍니다(색인이 커서 검색이 느릴 수 있습니다). 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(태그)와 '사용자 정의 카테고리'(태그 ID)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/p.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/p.js?v=0.1.0"
   },
   {
     "id": 193521506,
     "name": "Meijuntu",
     "lang": "zh-tw",
     "baseUrl": "https://meijuntu.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/q.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/q.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -252,14 +252,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "meijuntu.com(俊美圖)의 성인(NSFW) 사진집 갤러리 확장입니다. 목록은 최신(/beauty/index-N.html), 熱門排行(/beauty/hot-N.html), 街拍(/street/), 帥哥(/handsome/), 사용자 정의 카테고리의 모델 슬러그(/model/<슬러그>.html)를 쓰고, 검색은 /search/?q= 가 넘어가는 모델 페이지를 읽습니다. 사진집 상세는 페이지당 사진 1장이라 남은 쪽을 3개씩 병렬로 미리 받아 합칩니다(최대 120쪽, 최대 14초). 사진은 s.wujituku.com 에서 불러옵니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/q.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/q.js?v=0.1.0"
   },
   {
     "id": 130301753,
     "name": "Everia Club",
     "lang": "ja",
     "baseUrl": "https://www.everiaclub.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/r.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/r.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -267,14 +267,14 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "www.everiaclub.com(Everia Club, 일본 写真集 사진 세트)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/?page=)과 검색(/search.php?keyword=)을 쓰고, 상세 사진(files.pursue.cc 호스팅 JPG)을 순서대로 보여줍니다. 사이트에 분류 목록이 없어 소스 설정의 '사용자 정의 카테고리' 값은 검색 키워드로 씁니다. 2026-12-24 기준 서버·브라우저에서 정상 동작을 확인했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/r.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/r.js?v=0.1.0"
   },
   {
     "id": 369527889,
     "name": "Hentai Cosplay",
     "lang": "en",
     "baseUrl": "https://hentai-cosplay-xxx.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/s.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/s.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -282,14 +282,14 @@
     "isNsfw": true,
     "hasCloudflare": true,
     "notes": "hentai-cosplay-xxx.com(Hentai Cosplay)의 성인(NSFW) 코스프레 사진 갤러리 확장입니다. 목록은 최신(/search/), 인기(/ranking/, /ranking-download/, /ranking-like), 사용자 정의 tag:<태그> 목록과 검색(/search/keyword/<검색어>/)을 쓰고, 상세의 원본 사진(static*.hentai-cosplay-xxx.com)을 순서대로 보여줍니다. 2026-12-24 기준 서버 curl 에서 Cloudflare 관리 챌린지(HTTP 403)가 떴고 실제 브라우저(일본 경유)로는 정상 열렸습니다. 목록·상세 요청이 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 사진 CDN 도 Cloudflare 챌린지를 걸면 앱에서 사진이 보이지 않으니 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/s.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/s.js?v=0.1.0"
   },
   {
     "id": 172230004,
     "name": "CosplayRule34",
     "lang": "en",
     "baseUrl": "https://cosplayrule34.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/t.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/t.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -297,14 +297,14 @@
     "isNsfw": true,
     "hasCloudflare": true,
     "notes": "cosplayrule34.com(CosplayRule34)의 성인(NSFW) 코스프레·rule34 사진 갤러리 확장입니다. 목록은 최신(/?page=), 인기(/top), 분류(/category/<슬러그>)와 검색(/search/<검색어>)을 씁니다. 게시물당 공개 사진은 미리보기 2장뿐이고(제목의 전체 장수는 다운로드용), 1280 또는 604 WebP 원본 두 장을 보여줍니다. 2026-12-24 기준 Cloudflare 관리 챌린지가 간헐적으로 떠서(레퍼러 없는 하위 요청에서 HTTP 403) HTML 요청에 Referer 를 붙이고 403/챌린지면 앱 WebView 로 한 번 더 받습니다. 403이 계속되면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/t.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/t.js?v=0.1.0"
   },
   {
     "id": 581168071,
     "name": "3600000 Beauty",
     "lang": "ja",
     "baseUrl": "https://3600000.xyz",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/u.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/u.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
@@ -312,6 +312,6 @@
     "isNsfw": true,
     "hasCloudflare": false,
     "notes": "3600000.xyz(3600000 Beauty, WordPress 사진집 갤러리)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/page/N/)과 분류(/category/<슬러그>/page/N/)를 쓰고, 상세 사진(reiobox.top 호스팅 WebP)을 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 목록·상세는 정상이지만, 사이트 내 검색(?s=)과 태그 페이지는 서버 메모리 초과(PHP Fatal error)로 열리지 않아 검색어를 입력하면 안내 오류를 띄우고 검색 필터의 '분류'나 소스 설정의 '기본 카테고리'로 찾도록 했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(분류)와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/8300b5xsgi5r/m/u.js?v=0.1.0"
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/u.js?v=0.1.0"
   }
 ]

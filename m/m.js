@@ -3,7 +3,7 @@ const mangayomiSources = [{
     "name": "MetArt Hunter",
     "lang": "en",
     "baseUrl": "https://www.metarthunter.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/m.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/m.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,

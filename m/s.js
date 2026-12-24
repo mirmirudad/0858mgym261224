@@ -3,7 +3,7 @@ const mangayomiSources = [{
     "name": "Hentai Cosplay",
     "lang": "en",
     "baseUrl": "https://hentai-cosplay-xxx.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/s.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/s.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,

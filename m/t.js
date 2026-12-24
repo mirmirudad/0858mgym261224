@@ -3,7 +3,7 @@ const mangayomiSources = [{
     "name": "CosplayRule34",
     "lang": "en",
     "baseUrl": "https://cosplayrule34.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/t.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/t.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,

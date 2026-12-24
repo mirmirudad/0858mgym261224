@@ -3,7 +3,7 @@ const mangayomiSources = [{
     "name": "Meijuntu",
     "lang": "zh-tw",
     "baseUrl": "https://meijuntu.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/q.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/q.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,

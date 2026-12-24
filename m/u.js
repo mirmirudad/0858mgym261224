@@ -3,7 +3,7 @@ const mangayomiSources = [{
     "name": "3600000 Beauty",
     "lang": "ja",
     "baseUrl": "https://3600000.xyz",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/u.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/u.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,

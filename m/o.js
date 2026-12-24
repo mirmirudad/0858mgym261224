@@ -3,7 +3,7 @@ const mangayomiSources = [{
     "name": "FoamGirl",
     "lang": "zh-tw",
     "baseUrl": "https://foamgirl.net",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/o.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/o.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,

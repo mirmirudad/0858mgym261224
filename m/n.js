@@ -3,7 +3,7 @@ const mangayomiSources = [{
     "name": "Kiutaku",
     "lang": "en",
     "baseUrl": "https://kiutaku.com",
-    "iconUrl": "https://mirmirudad.github.io/8300b5xsgi5r/i/n.png",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/n.png",
     "version": "0.1.0",
     "sourceCodeLanguage": 1,
     "itemType": 0,
