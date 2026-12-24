@@ -1,0 +1,439 @@
+const mangayomiSources = [{
+    "id": 324463019,
+    "name": "PornPics",
+    "lang": "en",
+    "baseUrl": "https://www.pornpics.com",
+    "iconUrl": "https://example.invalid/pornpics/icon/pornpics.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 0,
+    "isManga": true,
+    "isNsfw": true,
+    "hasCloudflare": false,
+    "notes": "pornpics.com(PornPics)\uc758 \uc131\uc778(NSFW) \ub204\ub4dc \uc0ac\uc9c4 \uac24\ub7ec\ub9ac \ud655\uc7a5\uc785\ub2c8\ub2e4. \ubaa9\ub85d\uc740 \uc0ac\uc774\ud2b8\uac00 \uc4f0\ub294 JSON API(/popular/api/galleries/list/, /search/srch.php, /<\uce74\ud14c\uace0\ub9ac>/?offset=&limit=)\ub85c \ubd88\ub7ec\uc624\uace0, \uac24\ub7ec\ub9ac \uc0c1\uc138\uc758 1280px \uc0ac\uc9c4\uc744 \uc21c\uc11c\ub300\ub85c \ubcf4\uc5ec\uc90d\ub2c8\ub2e4. 2026-12-24 \uae30\uc900 \ud655\uc7a5 \uc791\uc5c5 \uc11c\ubc84(\ubbf8\uad6d AWS)\uc5d0\uc11c\ub294 www.pornpics.com \uc758 TLS \uc5f0\uacb0\uc774 \uace7\ubc14\ub85c \ub04a\uaca8(connection reset) \uc11c\ubc84 \ub77c\uc774\ube0c \ud655\uc778\uc744 \ubabb \ud588\uace0, \uc77c\ubcf8 \uacbd\uc720 \ube0c\ub77c\uc6b0\uc800\ub85c \uc2e4\uc81c \ud398\uc774\uc9c0\u00b7API \uad6c\uc870\ub97c \ud655\uc778\ud574 \uc791\uc131\ud588\uc2b5\ub2c8\ub2e4. \uc571\uc5d0\uc11c \ubaa9\ub85d\uc774 \uc548 \uc5f4\ub9ac\uac70\ub098 \uc5f0\uacb0\uc774 \ub04a\uae30\uba74 \uc571 \uc124\uc815\uc758 'SNI \ud30c\ud3b8\ud654'\ub97c \ucf1c\uac70\ub098 '\ucd9c\uad6c \ub178\ub4dc'(\ub610\ub294 VPN)\ub97c \uc0ac\uc6a9\ud558\uc138\uc694. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uba74 \uc18c\uc2a4 \uc124\uc815\uc758 '\uc0ac\uc774\ud2b8 \uc8fc\uc18c'\ub97c \ubc14\uafd4 \uc8fc\uc138\uc694."
+}];
+
+const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
+
+// 2026-12 \uae30\uc900 \ubaa8\ubc14\uc77c Chrome UA.
+const USER_AGENT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36";
+const IMAGE_ACCEPT = "image/avif,image/webp,image/apng,image/*,*/*;q=0.8";
+const DOCUMENT_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7";
+const JSON_ACCEPT = "application/json, text/javascript, */*; q=0.01";
+const ACCEPT_LANGUAGE = "en-US,en;q=0.9";
+const SEC_CH_UA = "\"Not_A Brand\";v=\"24\", \"Chromium\";v=\"158\", \"Google Chrome\";v=\"158\"";
+
+// \ubaa9\ub85d JSON \ud55c \ubc88\uc5d0 \ubc1b\ub294 \uac1c\uc218(offset = (page-1)*PAGE_SIZE).
+const PAGE_SIZE = 60;
+
+// \ucd5c\uc2e0/\uc778\uae30 \ubaa9\ub85d\uc758 \uc0ac\uc774\ud2b8 \ub0b4\ubd80 \ud30c\ub77c\ubbf8\ud130(2026-12-24 \uc2e4\uc81c XHR \ud655\uc778).
+//   \ucd5c\uc2e0(/recent/):  category_id=2587&period=0
+//   \uc778\uae30(/popular/): category_id=2586&period=3
+const RECENT = { id: "2587", period: "0" };
+const POPULAR = { id: "2586", period: "3" };
+
+// \uc9e7\uc740 HTML \uba54\ubaa8\ub9ac \uce90\uc2dc: \uc0c1\uc138(getDetail) \u2192 \uc77d\uae30(getPageList)\uc5d0\uc11c \uac19\uc740 \ud398\uc774\uc9c0\ub97c \ub2e4\uc2dc \ubc1b\uc9c0 \uc54a\ub294\ub2e4.
+const HTML_CACHE_TTL = 120; // \ucd08
+const HTML_CACHE_MAX = 8;   // \uc8fc\uc18c \uc218
+
+// \ubd84\ub958: 2026-12-24 \uccab \ud654\uba74\uacfc \uac24\ub7ec\ub9ac \uc0c1\uc138\uc758 Categories/Tags \ub9c1\ud06c\uc5d0\uc11c \ud655\uc778\ud55c \uc2e4\uc81c \uc2ac\ub7ec\uadf8.
+const CATEGORIES = [
+    ["recent", "\ucd5c\uc2e0"],
+    ["popular", "\uc778\uae30"],
+    ["japanese", "Japanese"],
+    ["asian", "Asian"],
+    ["teens", "Teen"],
+    ["milf", "MILF"],
+    ["pussy", "Pussy"],
+    ["beautiful", "Beautiful"],
+    ["hentai", "Hentai"],
+    ["close-up", "Close Up"],
+    ["gangbang", "Gangbang"],
+    ["spreading", "Spreading"],
+    ["reality", "Reality"],
+    ["cum-in-pussy", "Cum In Pussy"],
+    ["petite", "Petite"],
+    ["model", "Model"],
+    ["cosplay", "Cosplay"],
+    ["bdsm", "BDSM"],
+    ["pantyhose", "Pantyhose"],
+    ["stockings", "Stockings"],
+    ["lingerie", "Lingerie"],
+    ["babe", "Babe"],
+    ["solo", "Solo"],
+    ["asshole", "Asshole"],
+    ["natural-tits", "Natural Tits"],
+    ["legs", "Legs"],
+    ["big-tits", "Big Tits"],
+    ["nude", "Nude"],
+    ["hot-naked-women", "Hot Naked Women"],
+    ["hot-naked-girls", "Hot Naked Girls"]
+];
+
+const clean = s => String(s === undefined || s === null ? "" : s).replace(/\s+/g, " ").trim();
+const nodeText = n => clean(n && n.text);
+const attr = (n, k) => String((n && n.attr(k)) || "").trim();
+
+function addUnique(arr, value) {
+    const v = clean(value);
+    if (v && arr.indexOf(v) < 0) arr.push(v);
+}
+
+// QuickJS \uc5d0\ub294 URL \uc804\uc5ed \uac1d\uccb4\uac00 \uc5c6\ub2e4. \uc608\uc81c \uc18c\uc2a4\uc758 \uc808\ub300 URL \ud574\uc11d\uae30\ub97c \uadf8\ub300\ub85c \uc4f4\ub2e4.
+function absoluteUrl(value, base) {
+    value = String(value || "").trim();
+    if (!value) return "";
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value)) {
+        if (!/^https?:\/\/[^/?#\s]+/i.test(value)) throw new Error("\uc9c0\uc6d0\ud558\uc9c0 \uc54a\ub294 \uc8fc\uc18c\uc785\ub2c8\ub2e4.");
+        return value;
+    }
+    const match = /^(https?):\/\/([^/?#]+)([^?#]*)(\?[^#]*)?/i.exec(base);
+    if (!match) throw new Error("\uc798\ubabb\ub41c \uae30\ubcf8 \uc8fc\uc18c\uc785\ub2c8\ub2e4.");
+    if (value.startsWith("//")) return absoluteUrl(match[1] + ":" + value, base);
+    const origin = match[1] + "://" + match[2];
+    const path = match[3] || "/";
+    if (value.startsWith("#")) return origin + path + (match[4] || "") + value;
+    if (value.startsWith("?")) return origin + path + value;
+    const parts = /^([^?#]*)([\s\S]*)$/.exec(value);
+    const segments = (parts[1].startsWith("/") ? parts[1] : path.slice(0, path.lastIndexOf("/") + 1) + parts[1]).split("/");
+    const resolved = [];
+    for (const part of segments) {
+        if (part === "..") { if (resolved.length > 1) resolved.pop(); }
+        else if (part !== ".") resolved.push(part);
+    }
+    const directory = /(?:^|\/)(?:\.|\.\.)$/.test(parts[1]);
+    return origin + (resolved.join("/") || "/") + (directory && resolved.length > 1 ? "/" : "") + parts[2];
+}
+
+// \uac24\ub7ec\ub9ac \uc8fc\uc18c(/galleries/<\uc2ac\ub7ec\uadf8>/ \ub610\ub294 \uc804\uccb4 URL)\uc5d0\uc11c \uacbd\ub85c\ub9cc \ubf51\ub294\ub2e4.
+function galleryPath(href) {
+    const v = String(href || "").trim();
+    const m = /\/galleries\/[^?#\s]+/i.exec(v);
+    if (!m) return "";
+    let p = m[0];
+    if (!p.endsWith("/")) p += "/";
+    return p;
+}
+
+// JSON \uc758 desc \uac00 \ube44\uc5b4 \uc788\uc744 \ub54c \uc2ac\ub7ec\uadf8\uc5d0\uc11c \uc81c\ubaa9\uc744 \ub9cc\ub4e0\ub2e4(\uc608: "Sheer And Lace Performed By Kayleigh Davis Hot Porn Pics").
+function titleFromSlug(path) {
+    const seg = path.replace(/\/+$/, "").split("/").pop() || "";
+    let s = seg.replace(/-\d+$/, "").replace(/-/g, " ");
+    try { s = decodeURIComponent(s); } catch (e) { }
+    return s.replace(/\b[a-z]/g, c => c.toUpperCase());
+}
+
+class DefaultExtension extends MProvider {
+    get supportsLatest() { return true; }
+
+    get client() { return this._client || (this._client = new Client({ timeout: 15 })); }
+
+    urlOf(path) { return absoluteUrl(path, this.baseUrl + "/"); }
+
+    pref(key) { try { return String(new SharedPreferences().get(key) || "").trim(); } catch (e) { return ""; } }
+
+    get baseUrl() {
+        const url = (this.pref("base_url") || this.source.baseUrl || DEFAULT_BASE).replace(/\/+$/, "");
+        if (!/^https?:\/\/[^\/\s?#@]+$/i.test(url))
+            throw new Error("\uc0ac\uc774\ud2b8 \uc8fc\uc18c\ub294 https://www.pornpics.com \ucc98\ub7fc \uacbd\ub85c\u00b7\ucffc\ub9ac\u00b7\uc778\uc99d \uc815\ubcf4 \uc5c6\ub294 http(s) \uc8fc\uc18c\uc5ec\uc57c \ud569\ub2c8\ub2e4.");
+        return url;
+    }
+
+    htmlCacheGet(url) {
+        const m = this._htmlCache;
+        if (!m) return null;
+        const e = m[url];
+        if (!e) return null;
+        if (Date.now() - e.t > HTML_CACHE_TTL * 1000) { delete m[url]; return null; }
+        return e.h;
+    }
+
+    htmlCachePut(url, html) {
+        const m = this._htmlCache || (this._htmlCache = {});
+        const keys = Object.keys(m);
+        if (!(url in m) && keys.length >= HTML_CACHE_MAX) {
+            let old = keys[0], oldT = m[old].t;
+            for (const k of keys) if (m[k].t < oldT) { old = k; oldT = m[k].t; }
+            delete m[old];
+        }
+        m[url] = { h: html, t: Date.now() };
+    }
+
+    // \uc571\uc740 \uc124\uce58\ud560 \ub54c\uc640 \ud45c\uc9c0\u00b7\uc0ac\uc9c4 \uc694\uccad\uc5d0 getHeaders(baseUrl) \uacb0\uacfc\ub97c \uc4f4\ub2e4 \u2192 \uc774\ubbf8\uc9c0 Accept \ub97c \uc5ec\uae30 \ub454\ub2e4.
+    getHeaders(url) {
+        const m = /^https?:\/\/[^\/?#]+/i.exec(url || "");
+        const origin = m ? m[0] : "";
+        return {
+            "User-Agent": USER_AGENT,
+            "Referer": (!origin || origin === this.source.baseUrl ? this.baseUrl : origin) + "/",
+            "Accept": IMAGE_ACCEPT
+        };
+    }
+
+    pageHeaders() {
+        return {
+            "User-Agent": USER_AGENT,
+            "Referer": this.baseUrl + "/",
+            "Accept": DOCUMENT_ACCEPT,
+            "Accept-Language": ACCEPT_LANGUAGE,
+            "Upgrade-Insecure-Requests": "1",
+            "Sec-CH-UA": SEC_CH_UA,
+            "Sec-CH-UA-Mobile": "?1",
+            "Sec-CH-UA-Platform": "\"Android\"",
+            "Sec-Fetch-Dest": "document",
+            "Sec-Fetch-Mode": "navigate",
+            "Sec-Fetch-Site": "same-origin",
+            "Sec-Fetch-User": "?1"
+        };
+    }
+
+    jsonHeaders() {
+        return {
+            "User-Agent": USER_AGENT,
+            "Referer": this.baseUrl + "/",
+            "Accept": JSON_ACCEPT,
+            "Accept-Language": ACCEPT_LANGUAGE,
+            "X-Requested-With": "XMLHttpRequest"
+        };
+    }
+
+    connectionError() {
+        return "\uc0ac\uc774\ud2b8\uc5d0 \uc5f0\uacb0\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4. \uc571 \uc124\uc815\uc758 SNI \ud30c\ud3b8\ud654\ub97c \ucf1c\uac70\ub098 \ucd9c\uad6c \ub178\ub4dc\u00b7VPN\uc744 \ud655\uc778\ud574 \uc8fc\uc138\uc694.";
+    }
+
+    blockedError(status) {
+        return "\uc0ac\uc774\ud2b8\uac00 \uc694\uccad\uc744 \uac70\ubd80\ud588\uc2b5\ub2c8\ub2e4 (HTTP " + status + "). \uc571 \uc124\uc815\uc758 \ucd9c\uad6c \ub178\ub4dc\ub098 VPN\uc744 \ud655\uc778\ud574 \uc8fc\uc138\uc694.";
+    }
+
+    getSourcePreferences() {
+        return [{
+            key: "base_url",
+            editTextPreference: {
+                title: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
+                summary: "\ube44\uc6cc \ub450\uba74 \uae30\ubcf8 \uc8fc\uc18c(https://www.pornpics.com)\ub97c \uc501\ub2c8\ub2e4",
+                value: "", dialogTitle: "\uc0ac\uc774\ud2b8 \uc8fc\uc18c",
+                dialogMessage: "\uc608: https://www.pornpics.com"
+            }
+        }];
+    }
+
+    async fetchHtml(path, fresh) {
+        const url = this.urlOf(path);
+        if (!fresh) {
+            const hit = this.htmlCacheGet(url);
+            if (hit !== null) return hit;
+        }
+        for (let attempt = 0; attempt < 2; attempt++) {
+            let res;
+            try {
+                res = await this.client.get(url, this.pageHeaders());
+            } catch (e) {
+                throw new Error(this.connectionError());
+            }
+            const status = res && typeof res.statusCode === "number" ? res.statusCode : 0;
+            const body = res && res.body !== undefined && res.body !== null ? String(res.body) : "";
+            if (status >= 200 && status < 300) { this.htmlCachePut(url, body); return body; }
+            if (status === 403) throw new Error(this.blockedError(403));
+            if (status === 404) throw new Error("\uac24\ub7ec\ub9ac\ub97c \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4 (HTTP 404).");
+            if (![408, 500, 502, 503, 504].includes(status) || attempt === 1)
+                throw new Error("\uc0ac\uc774\ud2b8 \uc694\uccad\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4 (HTTP " + status + ").");
+            await new Promise(r => setTimeout(r, 800));
+        }
+    }
+
+    async fetchJson(query) {
+        const url = this.urlOf(query);
+        let res;
+        try {
+            res = await this.client.get(url, this.jsonHeaders());
+        } catch (e) {
+            throw new Error(this.connectionError());
+        }
+        const status = res && typeof res.statusCode === "number" ? res.statusCode : 0;
+        const body = res && res.body !== undefined && res.body !== null ? String(res.body) : "";
+        if (status === 403) throw new Error(this.blockedError(403));
+        if (status < 200 || status >= 300) throw new Error("\ubaa9\ub85d \uc694\uccad\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4 (HTTP " + status + ").");
+        let data;
+        try { data = JSON.parse(body); } catch (e) { throw new Error("\ubaa9\ub85d \uc751\ub2f5\uc744 \uc77d\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \uc0ac\uc774\ud2b8 \uc8fc\uc18c\uac00 \ubc14\ub00c\uc5c8\ub294\uc9c0 \ud655\uc778\ud558\uc138\uc694."); }
+        if (!Array.isArray(data)) throw new Error("\ubaa9\ub85d \uc751\ub2f5 \ud615\uc2dd\uc774 \uc608\uc0c1\uacfc \ub2e4\ub985\ub2c8\ub2e4.");
+        return data;
+    }
+
+    // JSON \ud56d\ubaa9 \u2192 \uce74\ub4dc. g_url \uc740 \uc808\ub300 URL, desc \ub294 \ube48 \ubb38\uc790\uc5f4\uc778 \ubaa9\ub85d\ub3c4 \uc788\uc5b4 \uc2ac\ub7ec\uadf8\ub85c \uc81c\ubaa9\uc744 \ub9cc\ub4e0\ub2e4.
+    cards(items) {
+        const list = [], seen = new Set();
+        for (const it of (items || [])) {
+            if (!it) continue;
+            const link = galleryPath(it.g_url || "");
+            if (!link) continue;
+            if (seen.has(link)) continue;
+            let name = clean(it.desc);
+            if (!name) name = titleFromSlug(link);
+            if (!name) continue;
+            seen.add(link);
+            const raw = String(it.t_url_460 || it.t_url || "").trim();
+            let imageUrl = "";
+            try { imageUrl = raw ? absoluteUrl(raw, this.baseUrl + "/") : ""; } catch (e) { imageUrl = ""; }
+            list.push({ name: name, link: link, imageUrl: imageUrl });
+        }
+        return list;
+    }
+
+    listing(query, page) {
+        if (!Number.isInteger(page) || page < 1) return Promise.reject(new Error("\uc798\ubabb\ub41c \ucabd \ubc88\ud638\uc785\ub2c8\ub2e4."));
+        return this.fetchJson(query).then(items => {
+            const list = this.cards(items);
+            return { list: list, hasNextPage: list.length > 0 && items.length >= PAGE_SIZE };
+        });
+    }
+
+    offsetOf(page) { return (page - 1) * PAGE_SIZE; }
+
+    apiListQuery(cfg, page) {
+        return "/popular/api/galleries/list/?offset=" + this.offsetOf(page) + "&limit=" + PAGE_SIZE +
+            "&lang=en&category_id=" + cfg.id + "&period=" + cfg.period + "&orientation=3";
+    }
+
+    categoryQuery(slug, page) {
+        return "/" + slug + "/?offset=" + this.offsetOf(page) + "&limit=" + PAGE_SIZE;
+    }
+
+    searchQuery(q, page) {
+        return "/search/srch.php?offset=" + this.offsetOf(page) + "&limit=" + PAGE_SIZE +
+            "&lang=en&q=" + encodeURIComponent(q);
+    }
+
+    getPopular(page) { return this.listing(this.apiListQuery(POPULAR, page), page); }
+
+    getLatestUpdates(page) { return this.listing(this.apiListQuery(RECENT, page), page); }
+
+    search(query, page, filters) {
+        if (!Number.isInteger(page) || page < 1) return Promise.reject(new Error("\uc798\ubabb\ub41c \ucabd \ubc88\ud638\uc785\ub2c8\ub2e4."));
+        const q = clean(query).slice(0, 80);
+        if (q) return this.listing(this.searchQuery(q, page), page);
+        let category = "recent";
+        for (const f of (filters || [])) {
+            if (!f || f.type !== "category") continue;
+            const opt = f.values && f.values[f.state];
+            category = (opt && opt.value) || "recent";
+        }
+        let ok = false;
+        for (const c of CATEGORIES) if (c[0] === category) ok = true;
+        if (!ok) category = "recent";
+        if (category === "popular") return this.listing(this.apiListQuery(POPULAR, page), page);
+        if (category === "recent") return this.listing(this.apiListQuery(RECENT, page), page);
+        return this.listing(this.categoryQuery(category, page), page);
+    }
+
+    getFilterList() {
+        return [
+            { type_name: "HeaderFilter", name: "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uba74 \uc544\ub798 \ubd84\ub958\ub294 \ubb34\uc2dc\ub429\ub2c8\ub2e4." },
+            {
+                type_name: "SelectFilter", type: "category", name: "\ubd84\ub958", state: 0,
+                values: CATEGORIES.map(c => ({ type_name: "SelectOption", name: c[1], value: c[0] }))
+            }
+        ];
+    }
+
+    // \uac24\ub7ec\ub9ac \uc0ac\uc9c4 \uc8fc\uc18c(1280px). \uc0c1\uc138 \ud398\uc774\uc9c0: li.thumbwook > a.rel-link[href="https://cdni.pornpics.com/1280/\u2026jpg"] > img
+    photoUrls(doc, pageUrl) {
+        const out = [], seen = new Set();
+        const add = raw => {
+            const v = String(raw || "").trim();
+            if (!v || /^(data|blob):/i.test(v)) return;
+            let abs;
+            try { abs = absoluteUrl(v, pageUrl); } catch (e) { return; }
+            if (!/^https?:\/\//i.test(abs)) return;
+            if (!/cdni\.pornpics\.com\//i.test(abs) && !/\.(jpe?g|png|webp)(\?|$)/i.test(abs)) return;
+            if (seen.has(abs)) return;
+            seen.add(abs);
+            out.push(abs);
+        };
+        let anchors = doc.select("li.thumbwook a.rel-link");
+        if (!anchors.length) anchors = doc.select("li.thumbwook a");
+        if (!anchors.length) anchors = doc.select("a[data-pswp-width]");
+        for (const a of anchors) add(attr(a, "href"));
+        if (!out.length) {
+            for (const img of doc.select("li.thumbwook img")) add(attr(img, "src") || attr(img, "data-src"));
+        }
+        return out;
+    }
+
+    async getDetail(url) {
+        const path = galleryPath(url);
+        if (!path) throw new Error("\uc798\ubabb\ub41c \uac24\ub7ec\ub9ac \uc8fc\uc18c\uc785\ub2c8\ub2e4.");
+        const pageUrl = this.urlOf(path);
+        const html = await this.fetchHtml(path);
+        const doc = new Document(html);
+        const name = nodeText(doc.selectFirst("h1"));
+        if (!name) {
+            if (/404|page not found/i.test(html)) throw new Error("\uac24\ub7ec\ub9ac\ub97c \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.");
+            throw new Error("\uac24\ub7ec\ub9ac \uc81c\ubaa9\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.");
+        }
+
+        let channel = "", views = "";
+        const models = [], categories = [], tags = [];
+        for (const item of doc.select(".gallery-info__item")) {
+            const kind = nodeText(item.selectFirst(".gallery-info__title")).toLowerCase();
+            if (kind.indexOf("channel") === 0) {
+                const a = item.selectFirst("a");
+                const t = nodeText(a);
+                if (t) channel = t;
+            } else if (kind.indexOf("model") === 0) {
+                for (const a of item.select("a[href^='/pornstars/']")) addUnique(models, nodeText(a));
+                if (!models.length) for (const a of item.select("a")) addUnique(models, nodeText(a));
+            } else if (kind.indexOf("categor") === 0) {
+                for (const a of item.select("a")) addUnique(categories, nodeText(a));
+            } else if (kind.indexOf("tag") === 0) {
+                for (const a of item.select("a")) addUnique(tags, nodeText(a));
+            } else if (kind.indexOf("stats") === 0) {
+                const m = /Views:\s*([0-9,]+)/i.exec(clean(item.text));
+                if (m) views = m[1];
+            }
+        }
+
+        const photos = this.photoUrls(doc, pageUrl);
+        const imageUrl = photos.length ? photos[0] : "";
+
+        const chapters = [{
+            name: photos.length ? "\uc0ac\uc9c4 " + photos.length + "\uc7a5" : "\uc804\uccb4 \uc0ac\uc9c4",
+            url: path, dateUpload: null, scanlator: null
+        }];
+
+        const summary = [];
+        if (channel) summary.push("\ucc44\ub110: " + channel);
+        if (models.length) summary.push("\ubaa8\ub378: " + models.join(", "));
+        if (categories.length) summary.push("\uce74\ud14c\uace0\ub9ac: " + categories.join(", "));
+        if (tags.length) summary.push("\ud0dc\uadf8: " + tags.join(", "));
+        if (views) summary.push("\uc870\ud68c: " + views);
+        if (photos.length) summary.push("\uc0ac\uc9c4: " + photos.length + "\uc7a5");
+
+        const genre = [];
+        for (const c of categories) addUnique(genre, c);
+        for (const t of tags) addUnique(genre, t);
+
+        return {
+            name: name,
+            link: path,
+            imageUrl: imageUrl,
+            description: summary.join("\n"),
+            author: models.join(", "),
+            artist: "",
+            genre: genre,
+            status: 1,
+            chapters: chapters
+        };
+    }
+
+    async getPageList(url) {
+        const path = galleryPath(url);
+        if (!path) throw new Error("\uc798\ubabb\ub41c \uac24\ub7ec\ub9ac \uc8fc\uc18c\uc785\ub2c8\ub2e4.");
+        const pageUrl = this.urlOf(path);
+        const html = await this.fetchHtml(path);
+        const doc = new Document(html);
+        const photos = this.photoUrls(doc, pageUrl);
+        if (!photos.length) throw new Error("\uc774 \uac24\ub7ec\ub9ac\uc5d0\uc11c \uc0ac\uc9c4\uc744 \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.");
+        const headers = { "User-Agent": USER_AGENT, "Referer": pageUrl, "Accept": IMAGE_ACCEPT };
+        return photos.map(u => ({ url: u, headers: headers }));
+    }
+}
