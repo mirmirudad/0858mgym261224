@@ -2,15 +2,15 @@ const mangayomiSources = [{
     "id": 2122956931,
     "name": "Xasiat",
     "lang": "en",
-    "baseUrl": "https://www.xasiat.com",
+    "baseUrl": "https://www.xasiat.ws",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/y.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": true,
-    "notes": "www.xasiat.com(Xasiat — 아시아 사진 앨범 갤러리)의 성인(NSFW) 사진 앨범 확장입니다. 목록은 최신 앨범(/albums/, /albums/N/), 분류(/albums/categories/<슬러그>/), 모델(/albums/models/<슬러그>/), 태그(/albums/tags/<슬러그>/)와 검색(/search/?q= 의 앨범 카드)을 씁니다. 앨범 상세 화면(div.images a.item)에 전체 사진이 들어 있고, 사진 주소는 www.xasiat.com/get_image/2/<해시>/sources/...jpg/?i-acctoken=... 게이트웨이(원본, 브라우저 확인 4644×6963)입니다. 썸네일(pic.xascdn.li/contents/albums/main/200x150/...)만 공개라 원본은 이 게이트웨이 주소로만 받을 수 있습니다. 2026-12-24 기준 서버 curl 은 Cloudflare 관리 챌린지(HTTP 403 Just a moment...)를 주지만 실제 브라우저(일본 경유)로는 정상 열렸고, 403/챌린지·차단 페이지(error 1005 등)면 앱 WebView 로 한 번 더 받습니다. 사진도 같은 도메인의 Cloudflare 를 거치므로 앱에서 사진이 안 보이면 VPN 이나 앱 설정의 출구 노드를 켜 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "Xasiat(아시아 사진 앨범 갤러리)의 성인(NSFW) 사진 앨범 확장입니다. 목록은 최신 앨범(/albums/, /albums/N/), 분류(/albums/categories/<슬러그>/), 모델(/albums/models/<슬러그>/), 태그(/albums/tags/<슬러그>/)와 검색(/search/?q= 의 앨범 카드)을 씁니다. 앨범 상세 화면(div.images a.item)에 전체 사진이 들어 있고, 사진 주소는 <사이트 주소>/get_image/2/<해시>/sources/...jpg/?i-acctoken=... 게이트웨이(원본, 확인 4644×6963)입니다. 썸네일(pic.xascdn.li/contents/albums/main/200x150/...)만 공개라 원본은 이 게이트웨이 주소로만 받을 수 있습니다. 0.1.1: 2026-12-26 확인 결과 한국 통신망(Cloudflare 서울 엣지)에서는 www.xasiat.com 이 한국 정부의 법적 요청에 따른 차단(HTTP 451 Unavailable For Legal Reasons)을 돌려주지만, 공식 도메인 목록(www.xasiat.net)에 안내된 공식 미러 www.xasiat.ws 는 같은 내용을 Cloudflare 챌린지 없이 HTTP 200 으로 주고 사진 게이트웨이도 정상입니다. 그래서 기본 주소를 공식 미러(www.xasiat.ws)로 바꾸고, 문서 요청이 451·403(챌린지)·차단·연결 실패면 공식 호스트(www.xasiat.ws ↔ www.xasiat.com → www.xasiat.net 의 공식 도메인 목록)를 차례로 바꿔 시도해 성공한 호스트를 기억합니다. 403/챌린지면 앱 WebView 로 최대 30초까지 기다려 한 번 더 받고, 451 법적 차단이면 같은 IP 의 WebView 도 막히므로 안내 오류를 바로 띄웁니다. 한국에서도 계속 451 이면 VPN 이나 앱 설정의 출구 노드를 해외로 바꿔 주세요. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -507,18 +507,29 @@ class BaseExtension extends MProvider {
 }
 
 
-// 사이트별 설정: Xasiat (www.xasiat.com — 아시아 사진 앨범 갤러리, 사진은 /get_image/ 경유)
-// 2026-12-24 기준 서버 curl 은 Cloudflare 관리 챌린지(HTTP 403 "Just a moment...")를 주지만
-// 실제 브라우저(일본 출구)로는 정상 열린다. 정적 PNG(favicon 등)는 챌린지 없이 열린다.
+// 사이트별 설정: Xasiat (아시아 사진 앨범 갤러리 — 공식 주소 www.xasiat.com, 공식 미러 www.xasiat.ws)
+// 2026-12-24 기준 서버 curl 은 Cloudflare 관리 챌린지(HTTP 403 "Just a moment...")를 주지만 JP 브라우저로는 열렸다.
+// 2026-12-26 확인: 한국 통신망(Cloudflare 서울 엣지)에서는 www.xasiat.com 이 한국 정부의 법적 요청에 따른
+//   차단(HTTP 451 "Unavailable For Legal Reasons")을 돌려준다(국내 접속 점검 사이트에서도 CF 451 로 기록).
+//   공식 도메인 목록(www.xasiat.net)에 안내된 공식 미러 www.xasiat.ws 는 같은 내용을 Cloudflare 챌린지 없이
+//   HTTP 200 으로 주고, 사진 게이트웨이(/get_image/...)도 200 으로 준다(2026-12-26 서버 curl 확인).
+// 그래서 기본 주소를 공식 미러로 두고, 문서 요청이 451·403(챌린지)·차단·연결 실패면 공식 호스트를 차례로
+// 바꿔 시도해 성공한 호스트를 기억한다. (소스 설정의 '사이트 주소'를 넣으면 그 주소를 가장 먼저 쓴다.)
 // HTML 요청이 403/챌린지면 앱 WebView 로 한 번 더 받는다(WEBVIEW_FALLBACK).
-// 사진 원본은 www.xasiat.com/get_image/2/<hash>/sources/...jpg/?i-acctoken=... 게이트웨이 주소로 받는다.
+// 사진 원본은 <성공한 호스트>/get_image/2/<hash>/sources/...jpg/?i-acctoken=... 게이트웨이 주소로 받는다.
 // (썸네일 pic.xascdn.li/contents/albums/main/200x150/... 은 공개지만 200x150 뿐이고,
 //  pic.xascdn.li/contents/albums/sources/... 원본 경로는 403 핫링크 차단이라 쓸 수 없다.)
 const ACCEPT_LANGUAGE = "en-US,en;q=0.9";
 const WEBVIEW_FALLBACK = true;
 const SITE_TIMEOUT = 15;
-const SITE_BASE_SUMMARY = "비워 두면 기본 주소(https://www.xasiat.com)를 씁니다";
-const SITE_BASE_HINT = "예: https://www.xasiat.com";
+const SITE_MAIN = "https://www.xasiat.com";
+const SITE_MIRROR = "https://www.xasiat.ws";
+const SITE_DOMAINS = "https://www.xasiat.net/";
+// 앱의 확장 호출 제한은 40초. 한 번의 문서 요청(호스트 재시도 + WebView)에 쓸 수 있는 예산.
+const XA_WEBVIEW_TIMEOUT = 36;
+const XA_TOTAL_BUDGET = 36;
+const SITE_BASE_SUMMARY = "비워 두면 공식 미러(www.xasiat.ws)를 쓰고, 막히면 공식 주소를 차례로 시도합니다";
+const SITE_BASE_HINT = "예: https://www.xasiat.ws";
 const SITE_CUSTOM_SUMMARY = "쉼표로 구분한 카테고리·모델·태그 (예: cosplay, model:pyo-eunji, tag:photobook). /albums/<종류>/<슬러그>/ 목록";
 const SITE_CUSTOM_HINT = "카테고리 슬러그(예: cosplay, korea), model:<모델 슬러그>, tag:<태그 슬러그> 형식으로 쉼표(,)로 구분해 적으세요.";
 const SITE_DEFAULT_CATEGORY = "";
@@ -538,8 +549,240 @@ const SITE_CATEGORIES = [
 ];
 // Cloudflare 가 챌린지 대신 돌려주는 차단 페이지(error 1005 Access denied 등).
 const CF_BLOCK_RE = /used Cloudflare to restrict access|Access denied\s*\|\s*[^<]*Cloudflare|Sorry, you have been blocked|Attention Required!\s*\|\s*Cloudflare|error code:\s*10(?:05|10|12|14|15|20|27)|cf-error-details/i;
+// Cloudflare 가 한국 정부의 법적 요청으로 돌려주는 451 차단 페이지.
+// (한국어 화면: "한국 정부의 법적 법령에 따라 ... 접근 제한 조치를 취하였습니다", 영어 화면: "Unavailable For Legal Reasons")
+const CF_LEGAL_RE = /Unavailable For Legal Reasons|한국 정부의 법적 법령|한국 내에 위치한 Cloudflare 서버|접근 제한 조치를 취하였습니다|CF-Block-Reason/i;
+// 앱 WebView 로 페이지를 받는 스크립트. 챌린지 화면(영어·한국어·일본어 제목, #challenge-* 요소)이면
+// 통과할 때까지 최대 30초(120×250ms) 기다린 뒤, 같은 origin 으로 fetch 해서 결과 HTML 을 돌려준다.
+const WEBVIEW_SCRIPT_LONG = "(function(){" +
+    "function waiting(){var t=document.title||\"\";" +
+    "if(/sorry, you have been blocked|attention required|unavailable for legal reasons/i.test(t))return false;" +
+    "if(/just a moment|checking your browser|verifying you are human|잠시만 기다려|하나만 더 확인|しばらくお待ちください|セキュリティ検証|セキュリティ確認/i.test(t))return true;" +
+    "if(document.querySelector(\"#challenge-running, #cf-chl-widget, .cf-turnstile, #challenge-form, #challenge-error-text\"))return true;" +
+    "return false;}" +
+    "function send(){fetch(location.href,{credentials:\"include\",cache:\"no-store\"}).then(function(r){return r.text()})" +
+    ".then(function(t){window.flutter_inappwebview.callHandler(\"setResponse\",t)})" +
+    ".catch(function(){window.flutter_inappwebview.callHandler(\"setResponse\",document.documentElement.outerHTML)});}" +
+    "var n=0;var max=120;(function poll(){if(!document.body||!waiting()||n>=max){send();return;}n++;setTimeout(poll,250);})();" +
+    "})()";
 
 class DefaultExtension extends BaseExtension {
+    // 성공한 사이트 주소(호스트). 비어 있으면 설정→소스 주소 기본값 순서.
+    get baseUrl() {
+        if (this._activeBase) return this._activeBase;
+        const url = (this.pref("base_url") || this.source.baseUrl || DEFAULT_BASE).replace(/\/+$/, "");
+        if (!/^https?:\/\/[^\/\s?#@]+$/i.test(url))
+            throw new Error("사이트 주소는 https://example.com 처럼 경로·쿼리·인증 정보 없는 http(s) 주소여야 합니다.");
+        return url;
+    }
+
+    validBase(raw) {
+        const b = String(raw === undefined || raw === null ? "" : raw).trim().replace(/\/+$/, "");
+        return /^https?:\/\/[^\/\s?#@]+$/i.test(b) ? b : "";
+    }
+
+    // 문서 요청을 시도할 사이트 주소 목록. ① 이번에 성공한 주소 ② 설정의 사이트 주소 ③ 소스 기본 주소
+    // ④ 공식 미러 ⑤ 메인 주소 ⑥ 공식 도메인 목록에서 찾은 주소.
+    candidateBases() {
+        const out = [];
+        const add = (b) => { b = this.validBase(b); if (b && out.indexOf(b) < 0) out.push(b); };
+        add(this._activeBase);
+        add(this.pref("base_url"));
+        add(this.source.baseUrl);
+        add(SITE_MIRROR);
+        add(SITE_MAIN);
+        for (const b of (this._extraBases || [])) add(b);
+        return out;
+    }
+
+    // 받은 주소에서 경로+쿼리만 뽑는다. (호스트를 바꿔 같은 경로를 다시 요청하기 위해)
+    relOf(pathOrUrl) {
+        const s = String(pathOrUrl === undefined || pathOrUrl === null ? "" : pathOrUrl).trim();
+        if (!/^https?:\/\//i.test(s)) return s;
+        return pathOf(s) || "/";
+    }
+
+    urlOn(base, rel) {
+        return encodeUrl(absoluteUrl(rel, base + "/"));
+    }
+
+    headerOf(res, name) {
+        const h = res && res.headers;
+        if (!h) return "";
+        const want = String(name).toLowerCase();
+        for (const k of Object.keys(h)) {
+            if (String(k).toLowerCase() === want) return String(h[k] === undefined || h[k] === null ? "" : h[k]);
+        }
+        return "";
+    }
+
+    isLegalPage(html) { return !!html && CF_LEGAL_RE.test(String(html)); }
+    isChallengePage(html) { return !!html && CHALLENGE_RE.test(String(html)); }
+    isBlockedPage(html) { return !!html && CF_BLOCK_RE.test(String(html)); }
+
+    // 차단·챌린지·법적 차단 페이지가 아닌 실제 문서인지.
+    isUsablePage(html) {
+        return !!html && !this.isLegalPage(html) && !this.isBlockedPage(html) && !this.isChallengePage(html);
+    }
+
+    xaErr(code, message) {
+        const e = new Error(message);
+        e.xaCode = code;
+        return e;
+    }
+
+    legalError() {
+        return "한국 통신망에서는 이 사이트가 Cloudflare 서울 서버의 법적 차단(HTTP 451, 한국 정부 요청)에 막혀 있습니다. 공식 미러까지 모두 막혀 있으니 VPN이나 앱 설정의 출구 노드를 해외(일본 등)로 바꿔 다시 시도해 주세요. 공식 주소 목록은 https://www.xasiat.net/ 에서 볼 수 있고, 소스 설정의 '사이트 주소'에 새 공식 주소를 넣어도 됩니다.";
+    }
+
+    blockedError(status) {
+        return "사이트가 Cloudflare 확인·차단 페이지를 돌려주었습니다(HTTP " + (status >= 400 ? status : 403) + "). VPN이나 앱 설정의 출구 노드를 바꿔 다시 시도해 주세요. 앱에 Cloudflare 확인(WebView) 버튼이 뜨면 그것으로 통과할 수 있습니다.";
+    }
+
+    // WebView 에 남은 시간(초). TOTAL_BUDGET 을 넘기지 않게 한다.
+    wvSeconds(started) {
+        const left = XA_TOTAL_BUDGET * 1000 - (Date.now() - started);
+        const s = Math.floor(left / 1000) - 1;
+        return Math.max(0, Math.min(XA_WEBVIEW_TIMEOUT, s));
+    }
+
+    async viaWebview(url, seconds) {
+        if (typeof evaluateJavascriptViaWebview !== "function") return "";
+        const time = seconds === undefined ? XA_WEBVIEW_TIMEOUT : Number(seconds);
+        if (!time || time < 5) return "";
+        let html = "";
+        try {
+            html = await evaluateJavascriptViaWebview(url, {}, [WEBVIEW_SCRIPT_LONG], time);
+        } catch (e) {
+            return "";
+        }
+        html = String(html === undefined || html === null ? "" : html);
+        if (!this.isUsablePage(html)) return "";
+        return html;
+    }
+
+    // 한 호스트에 문서 하나를 요청한다. 403·챌린지면 앱 WebView 로 한 번 더 받는다.
+    async requestOn(base, rel, opts, state, started) {
+        const url = this.urlOn(base, rel);
+        if (!(opts && opts.fresh)) {
+            const hit = this.htmlCacheGet(url);
+            if (hit !== null) return hit;
+        }
+        const headers = this.pageHeaders(base + "/");
+        const preferWebview = WEBVIEW_FALLBACK && this.prefString("webview") === "1";
+        if (preferWebview) {
+            const wv = await this.viaWebview(url, this.wvSeconds(started));
+            if (wv) { this.htmlCachePut(url, wv); return wv; }
+        }
+        let res;
+        try {
+            res = await this.client.get(url, headers);
+        } catch (e) {
+            if (WEBVIEW_FALLBACK) {
+                const wv = await this.viaWebview(url, this.wvSeconds(started));
+                if (wv) { this.setPrefString("webview", "1"); this.htmlCachePut(url, wv); return wv; }
+            }
+            throw this.xaErr("connection", this.connectionError());
+        }
+        const status = res && typeof res.statusCode === "number" ? res.statusCode : 0;
+        const body = res && res.body !== undefined && res.body !== null ? String(res.body) : "";
+        const headerChallenge = this.headerOf(res, "cf-mitigated").toLowerCase().indexOf("challenge") === 0;
+        if (status >= 200 && status < 300 && !headerChallenge && this.isUsablePage(body)) {
+            if (preferWebview) this.setPrefString("webview", "");
+            this.htmlCachePut(url, body);
+            return body;
+        }
+        // 한국 정부 요청에 따른 Cloudflare 451 차단 — 같은 IP 의 WebView 도 막히므로 WebView 는 쓰지 않는다.
+        if (status === 451 || this.isLegalPage(body)) {
+            state.legal = true;
+            throw this.xaErr("legal", this.legalError());
+        }
+        const challenged = status === 403 || headerChallenge || this.isChallengePage(body);
+        if (challenged && WEBVIEW_FALLBACK) {
+            const wv = await this.viaWebview(url, this.wvSeconds(started));
+            if (wv) { this.setPrefString("webview", "1"); this.htmlCachePut(url, wv); return wv; }
+        }
+        if (challenged) {
+            state.blocked = true;
+            state.status = status >= 400 ? status : 403;
+            throw this.xaErr("blocked", this.blockedError(state.status));
+        }
+        if (status === 404) throw this.xaErr("404", "페이지를 찾을 수 없습니다 (HTTP 404).");
+        throw this.xaErr("http", "사이트 요청에 실패했습니다 (HTTP " + status + ").");
+    }
+
+    // 공식 도메인 목록(www.xasiat.net)에서 아직 안 해 본 공식 호스트를 찾는다.
+    async discoverBases(tried) {
+        const out = [];
+        try {
+            const res = await this.client.get(SITE_DOMAINS, {
+                "User-Agent": USER_AGENT,
+                "Accept": DOCUMENT_ACCEPT,
+                "Accept-Language": ACCEPT_LANGUAGE
+            });
+            const status = res && typeof res.statusCode === "number" ? res.statusCode : 0;
+            const body = res && res.body !== undefined && res.body !== null ? String(res.body) : "";
+            if (status < 200 || status >= 300 || !this.isUsablePage(body)) return out;
+            const re = /https?:\/\/(?:www\.)?xasiat\.[a-z]{2,10}/gi;
+            let m;
+            while ((m = re.exec(body))) {
+                const b = this.validBase(m[0].replace(/^http:\/\//i, "https://"));
+                if (!b || /xasiat\.net$/i.test(b) || tried[b] || out.indexOf(b) >= 0) continue;
+                out.push(b);
+                if (out.length >= 3) break;
+            }
+        } catch (e) { }
+        return out;
+    }
+
+    // 문서 HTML 요청. 성공한 호스트를 기억하고, 막히면 공식 호스트를 차례로 바꿔 시도한다.
+    async fetchHtml(pathOrUrl, opts) {
+        opts = opts || {};
+        const rel = this.relOf(pathOrUrl);
+        const started = Date.now();
+        const state = { legal: false, blocked: false, status: 0 };
+        let lastError = null;
+        const tried = {};
+        const attemptOn = async (base) => {
+            const before = this._activeBase;
+            this._activeBase = base;
+            try {
+                const html = await this.requestOn(base, rel, opts, state, started);
+                this._activeBase = base;
+                return html;
+            } catch (e) {
+                this._activeBase = before;
+                lastError = e;
+                throw e;
+            }
+        };
+        for (const base of this.candidateBases()) {
+            tried[base] = true;
+            try {
+                return await attemptOn(base);
+            } catch (e) {
+                if (e && e.xaCode === "404") throw e;
+            }
+        }
+        // 가진 주소가 모두 막혔으면 공식 도메인 목록에서 새 공식 주소를 찾아 한 번 더 시도한다.
+        const more = await this.discoverBases(tried);
+        if (more.length) {
+            this._extraBases = (this._extraBases || []).concat(more);
+            for (const base of more) {
+                tried[base] = true;
+                try {
+                    return await attemptOn(base);
+                } catch (e) {
+                    if (e && e.xaCode === "404") throw e;
+                }
+            }
+        }
+        if (state.legal) throw this.xaErr("legal", this.legalError());
+        if (state.blocked) throw this.xaErr("blocked", this.blockedError(state.status));
+        if (lastError) throw lastError;
+        throw this.xaErr("connection", this.connectionError());
+    }
+
     // 앨범 주소: /albums/<번호>/<슬러그>/ 또는 /albums/<번호>/ — 쿼리·해시·언어 접두(/ja/...)는 떼고 경로를 쓴다.
     detailPath(url) {
         let p = pathOf(url).replace(/[?#].*$/, "");
@@ -615,30 +858,6 @@ class DefaultExtension extends BaseExtension {
             list.push({ name: name, link: norm, imageUrl: imageUrl });
         }
         return { list: list, hasNext: list.length > 0 && this.nextExists(doc, pageUrl) };
-    }
-
-    // Cloudflare 차단 페이지(error 1005 등)인지 본다.
-    isBlockedPage(html) {
-        return !!html && CF_BLOCK_RE.test(String(html));
-    }
-
-    blockedError(status) {
-        return "사이트가 Cloudflare 차단 페이지를 돌려주었습니다(HTTP " + (status >= 400 ? status : 403) + "). 지금 쓰는 VPN이나 앱의 출구 노드를 바꿔 다시 시도해 주세요.";
-    }
-
-    async viaWebview(url) {
-        const html = await super.viaWebview(url);
-        if (!html || this.isBlockedPage(html)) return "";
-        return html;
-    }
-
-    async fetchHtml(pathOrUrl, opts) {
-        const html = await super.fetchHtml(pathOrUrl, opts);
-        if (!this.isBlockedPage(html)) return html;
-        const url = /^https?:\/\//i.test(pathOrUrl) ? encodeUrl(pathOrUrl) : this.urlOf(pathOrUrl);
-        const via = await this.viaWebview(url);
-        if (via) { this.htmlCachePut(url, via); return via; }
-        throw new Error(this.blockedError(403));
     }
 
     parseGallery(doc, pageUrl, path) {
