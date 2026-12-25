@@ -305,14 +305,14 @@
     "lang": "ja",
     "baseUrl": "https://3600000.xyz",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/u.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "3600000.xyz(3600000 Beauty, WordPress 사진집 갤러리)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/page/N/)과 분류(/category/<슬러그>/page/N/)를 쓰고, 상세 사진(reiobox.top 호스팅 WebP)을 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 목록·상세는 정상이지만, 사이트 내 검색(?s=)과 태그 페이지는 서버 메모리 초과(PHP Fatal error)로 열리지 않아 검색어를 입력하면 안내 오류를 띄우고 검색 필터의 '분류'나 소스 설정의 '기본 카테고리'로 찾도록 했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(분류)와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
-    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/u.js?v=0.1.0"
+    "notes": "3600000.xyz(3600000 Beauty, WordPress 사진집 갤러리)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/page/N/)과 분류(/category/<슬러그>/page/N/)를 쓰고, 상세 사진(reiobox.top 호스팅 WebP)을 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 목록·상세는 정상이지만, 사이트 내 검색(?s=)과 태그 페이지는 서버 메모리 초과(PHP Fatal error)로 열리지 않아 검색어를 입력하면 안내 오류를 띄우고 검색 필터의 '분류'나 소스 설정의 '기본 카테고리'로 찾도록 했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(분류)와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다. 0.1.1: 목록에 같은 사진집이 -2, -3… 접미사만 다른 게시물로 여러 번 재게시되어 같은 썸네일이 반복되던 문제를 고쳤습니다(한 쪽 안의 같은 표지·제목 중복 제거, 앞 쪽에서 이미 보여 준 표지는 다음 쪽에서 건너뜀, 중복만 있는 쪽은 자동으로 다음 쪽을 읽음). 또 원본 서버가 PHP 메모리 부족으로 빈 페이지·Fatal error를 내거나 Cloudflare 521(원본 서버 연결 거부)을 돌려줄 때 잠시 기다렸다가 캐시를 우회해 다시 받아 보고, 계속 실패하면 원인을 알려 주는 한국어 오류를 띄웁니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/u.js?v=0.1.1"
   },
   {
     "id": 512846732,

@@ -4,13 +4,13 @@ const mangayomiSources = [{
     "lang": "ja",
     "baseUrl": "https://3600000.xyz",
     "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/u.png",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "sourceCodeLanguage": 1,
     "itemType": 0,
     "isManga": true,
     "isNsfw": true,
     "hasCloudflare": false,
-    "notes": "3600000.xyz(3600000 Beauty, WordPress 사진집 갤러리)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/page/N/)과 분류(/category/<슬러그>/page/N/)를 쓰고, 상세 사진(reiobox.top 호스팅 WebP)을 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 목록·상세는 정상이지만, 사이트 내 검색(?s=)과 태그 페이지는 서버 메모리 초과(PHP Fatal error)로 열리지 않아 검색어를 입력하면 안내 오류를 띄우고 검색 필터의 '분류'나 소스 설정의 '기본 카테고리'로 찾도록 했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(분류)와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다."
+    "notes": "3600000.xyz(3600000 Beauty, WordPress 사진집 갤러리)의 성인(NSFW) 사진 갤러리 확장입니다. 목록은 최신(/page/N/)과 분류(/category/<슬러그>/page/N/)를 쓰고, 상세 사진(reiobox.top 호스팅 WebP)을 순서대로 보여줍니다. 2026-12-24 기준 서버·브라우저에서 목록·상세는 정상이지만, 사이트 내 검색(?s=)과 태그 페이지는 서버 메모리 초과(PHP Fatal error)로 열리지 않아 검색어를 입력하면 안내 오류를 띄우고 검색 필터의 '분류'나 소스 설정의 '기본 카테고리'로 찾도록 했습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(분류)와 '사용자 정의 카테고리'(분류 슬러그)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다. 0.1.1: 목록에 같은 사진집이 -2, -3… 접미사만 다른 게시물로 여러 번 재게시되어 같은 썸네일이 반복되던 문제를 고쳤습니다(한 쪽 안의 같은 표지·제목 중복 제거, 앞 쪽에서 이미 보여 준 표지는 다음 쪽에서 건너뜀, 중복만 있는 쪽은 자동으로 다음 쪽을 읽음). 또 원본 서버가 PHP 메모리 부족으로 빈 페이지·Fatal error를 내거나 Cloudflare 521(원본 서버 연결 거부)을 돌려줄 때 잠시 기다렸다가 캐시를 우회해 다시 받아 보고, 계속 실패하면 원인을 알려 주는 한국어 오류를 띄웁니다."
 }];
 
 const DEFAULT_BASE = (mangayomiSources[0] && mangayomiSources[0].baseUrl) || "";
@@ -507,9 +507,14 @@ class BaseExtension extends MProvider {
 }
 
 
-// 사이트별 설정: 3600000 Beauty (3600000.xyz — WordPress 사진집 갤러리, 사진은 reiobox.top)
+// 사이트별 설정: 3600000 Beauty (3600000.xyz — WordPress 사진집 갤러리, 사진은 reiobox.top·wakobox.top·karubox.top)
 // 2026-12-24 확인: 사이트 내 검색(?s=…)과 태그 페이지는 WordPress 서버 메모리 초과(PHP Fatal error)로 열리지 않는다.
-// 목록(홈 /page/N/, /category/<슬러그>/page/N/)과 상세는 정상이다.
+// 2026-12-26 0.1.1:
+//  - 목록에 같은 사진집이 -2, -3… 접미사만 붙은 별도 게시물로 여러 번 재게시되어 같은 썸네일이 반복되던 문제를 고쳤다.
+//    한 쪽 안의 같은 표지(또는 제목) 중복을 빼고, 앞 쪽에서 이미 보여 준 표지는 다음 쪽에서 건너뛴다. 중복만 있는 쪽은 자동으로 다음 쪽을 읽는다.
+//  - 원본 서버가 PHP 메모리 부족(128MB)으로 빈 200 응답·Fatal error 페이지를 내보내거나, Cloudflare가 521(원본 서버 연결 거부)을
+//    간헐적으로 돌려준다. 520~526·5xx·빈 본문·Fatal error는 잠시 기다렸다가(두 번째 시도부터 캐시 우회 쿼리) 다시 받아 보고,
+//    계속 실패하면 원인을 알려 주는 한국어 오류를 띄운다.
 const ACCEPT_LANGUAGE = "ja-JP,ja;q=0.9,en;q=0.7";
 const WEBVIEW_FALLBACK = false;
 const SITE_TIMEOUT = 15;
@@ -535,6 +540,14 @@ const SITE_CATEGORIES = [
     ["uncategorized", "미분류"]
 ];
 
+// 원본 서버가 잠깐 끊기거나 Cloudflare가 원본 오류를 돌려줄 때 다시 시도할 HTTP 상태.
+// 520~526은 Cloudflare가 원본 서버를 불러내지 못했다는 뜻이다(521 = Web Server Is Down).
+const RETRY_HTTP = [408, 425, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524, 525, 526];
+const FETCH_ATTEMPTS = 3;
+// 이미 본 목록 표지 기록(쪽 넘김 중복 방지)을 유지하는 시간.
+const SEEN_TTL = 45 * 60 * 1000;
+const SEEN_MAX = 300;
+
 class DefaultExtension extends BaseExtension {
     detailPath(url) {
         let p = pathOf(url);
@@ -559,6 +572,179 @@ class DefaultExtension extends BaseExtension {
         if (!q) return super.search(query, page, filters);
         throw new Error("이 사이트의 WordPress 검색(?s=)은 서버 메모리 오류로 열리지 않습니다. 검색어를 지우고 검색 필터의 '분류'나 소스 설정의 '기본 카테고리'에서 원하는 분류(예: gravure, cosplay, korea)를 골라 주세요.");
     }
+
+    // ---------------------------------------------------------------- 원본 서버 오류 대응
+
+    sleep(ms) {
+        return new Promise(function (resolve) { setTimeout(resolve, ms); });
+    }
+
+    // Cloudflare 캐시에 깨진(빈) 응답이 남아 있을 때, 쿼리를 붙여 캐시를 건너뛰고 원본에서 다시 받는다.
+    cacheBustUrl(url, attempt) {
+        const sep = url.indexOf("?") >= 0 ? "&" : "?";
+        return url + sep + "_z=" + Date.now().toString(36) + attempt;
+    }
+
+    // 페이지가 정상 HTML 이 아니라 빈 응답이거나 PHP Fatal error(메모리 초과 등)인지 본다.
+    isBrokenBody(body) {
+        const s = String(body === undefined || body === null ? "" : body);
+        if (s.replace(/\s+/g, "").length < 400) return true;
+        return /Allowed memory size|memory exhausted|Fatal error|<b>Fatal error<\/b>|wp-die-message/i.test(s);
+    }
+
+    async fetchHtml(pathOrUrl, opts) {
+        opts = opts || {};
+        const url = /^https?:\/\//i.test(pathOrUrl) ? encodeUrl(pathOrUrl) : this.urlOf(pathOrUrl);
+        if (!opts.fresh) {
+            const hit = this.htmlCacheGet(url);
+            if (hit !== null) return hit;
+        }
+        const headers = this.pageHeaders(opts.referer || (this.baseUrl + "/"));
+        let lastStatus = 0;
+        let lastBroken = 0; // 1 = 빈 응답, 2 = Fatal error/메모리 초과
+        let networkFailed = false;
+
+        for (let attempt = 0; attempt < FETCH_ATTEMPTS; attempt++) {
+            const target = attempt === 0 ? url : this.cacheBustUrl(url, attempt);
+            let res;
+            try {
+                res = await this.client.get(target, headers);
+            } catch (e) {
+                networkFailed = true;
+                if (attempt < FETCH_ATTEMPTS - 1) { await this.sleep(900 + attempt * 800); continue; }
+                break;
+            }
+            const status = res && typeof res.statusCode === "number" ? res.statusCode : 0;
+            const body = res && res.body !== undefined && res.body !== null ? String(res.body) : "";
+            lastStatus = status;
+            networkFailed = false;
+            if (status >= 200 && status < 300) {
+                if (CHALLENGE_RE.test(body)) throw new Error(this.blockedError(status));
+                if (!this.isBrokenBody(body)) {
+                    this.htmlCachePut(url, body);
+                    return body;
+                }
+                lastBroken = /Allowed memory size|memory exhausted|Fatal error/i.test(body) ? 2 : 1;
+                if (attempt < FETCH_ATTEMPTS - 1) { await this.sleep(900 + attempt * 800); continue; }
+                break;
+            }
+            if (status === 404) throw new Error("페이지를 찾을 수 없습니다 (HTTP 404).");
+            if (status === 403) throw new Error(this.blockedError(status));
+            if (RETRY_HTTP.indexOf(status) < 0 || attempt === FETCH_ATTEMPTS - 1) break;
+            await this.sleep(900 + attempt * 800);
+        }
+
+        if (lastBroken === 2) {
+            throw new Error("3600000.xyz 서버가 메모리 부족(PHP Fatal error)으로 페이지를 내보내지 못했습니다. 사이트 원본 서버 문제라 잠시 뒤 다시 시도해 주세요.");
+        }
+        if (lastBroken === 1) {
+            throw new Error("3600000.xyz 서버가 빈 페이지를 보냈습니다. 사이트 원본 서버가 일시적으로 불안정하니 잠시 뒤 다시 시도해 주세요.");
+        }
+        if (lastStatus === 521) {
+            throw new Error("3600000.xyz 원본 서버가 응답하지 않습니다 (HTTP 521 · Cloudflare Web Server Is Down). 사이트 서버가 잠시 내려간 상태라 잠시 뒤 다시 시도해 주세요.");
+        }
+        if (lastStatus >= 500) {
+            throw new Error("3600000.xyz 서버가 일시적으로 응답하지 않습니다 (HTTP " + lastStatus + "). 잠시 뒤 다시 시도해 주세요.");
+        }
+        if (networkFailed) throw new Error(this.connectionError());
+        throw new Error("사이트 요청에 실패했습니다 (HTTP " + lastStatus + ").");
+    }
+
+    // ---------------------------------------------------------------- 목록 중복 정리
+
+    // 같은 사진집이 -2, -3… 으로 재게시되어도 표지 파일 이름은 같다. 표지가 없으면 제목으로 비교한다.
+    cardKey(card) {
+        const img = String((card && card.imageUrl) || "").split("#")[0].split("?")[0];
+        if (img && img.indexOf("blank") < 0 && img.indexOf("data:") !== 0) {
+            const name = img.substring(img.lastIndexOf("/") + 1).toLowerCase();
+            if (name) return "i:" + name;
+            return "i:" + img.toLowerCase();
+        }
+        return "n:" + clean(card && card.name).toLowerCase();
+    }
+
+    // "/page/3/" → {base:"/", page:3}, "/category/cosplay/page/2/" → {base:"/category/cosplay", page:2}
+    listingParts(path) {
+        let p = String(path || "/").trim() || "/";
+        if (p.charAt(0) !== "/") p = "/" + p;
+        p = p.replace(/[?#].*$/, "");
+        let page = 1;
+        let base = p;
+        const m = /^(.*?)\/?page\/(\d+)\/?$/.exec(p);
+        if (m) {
+            base = m[1] || "/";
+            page = Number(m[2]) || 1;
+        }
+        base = base.replace(/\/+$/, "");
+        if (!base) base = "/";
+        return { base: base, page: page < 1 ? 1 : page };
+    }
+
+    listingPathFor(base, page) {
+        if (base === "/") return page > 1 ? "/page/" + page + "/" : "/";
+        return base + "/" + (page > 1 ? "page/" + page + "/" : "");
+    }
+
+    seenKey(base) {
+        return "seen_" + String(base).replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 80);
+    }
+
+    seenLoad(key) {
+        const raw = this.prefString(key);
+        if (!raw) return null;
+        try {
+            const data = JSON.parse(raw);
+            if (!data || !data.keys || !data.keys.length) return null;
+            if (data.t && Date.now() - data.t > SEEN_TTL) return null;
+            return data;
+        } catch (e) { return null; }
+    }
+
+    seenSave(key, page, keys) {
+        const value = { t: Date.now(), page: page, keys: keys.slice(-SEEN_MAX) };
+        this.setPrefString(key, JSON.stringify(value));
+    }
+
+    // 한 쪽 안의 같은 표지·제목 중복을 빼고, 앞 쪽들에서 이미 보여 준 표지는 건너뛴다.
+    // 건너뛴 결과 새 카드가 하나도 없으면 다음 쪽을 이어서 읽는다(최대 3쪽 시도).
+    async fetchListing(path) {
+        const parts = this.listingParts(path);
+        const skey = this.seenKey(parts.base);
+        let page = parts.page;
+        let seen = [];
+        if (page > 1) {
+            const prev = this.seenLoad(skey);
+            if (prev) seen = prev.keys.slice();
+        }
+        const seenMap = {};
+        for (const k of seen) seenMap[k] = true;
+
+        let result = { list: [], hasNextPage: false };
+        for (let tries = 0; tries < 3; tries++) {
+            const p = this.listingPathFor(parts.base, page);
+            const url = this.urlOf(p);
+            const html = await this.fetchHtml(url);
+            const doc = new Document(html);
+            const res = this.parseListing(doc, url) || { list: [], hasNext: false };
+            const cards = uniqueCards(res.list || []);
+            const fresh = [];
+            for (const c of cards) {
+                const ck = this.cardKey(c);
+                if (seenMap[ck]) continue;
+                seenMap[ck] = true;
+                seen.push(ck);
+                fresh.push(c);
+            }
+            const hasNext = !!res.hasNext && cards.length > 0;
+            this.seenSave(skey, page, seen);
+            result = { list: fresh, hasNextPage: hasNext && fresh.length > 0 };
+            if (fresh.length > 0 || !hasNext) break;
+            page++;
+        }
+        return result;
+    }
+
+    // ---------------------------------------------------------------- HTML 해석
 
     nextExists(doc, pageUrl) {
         const m = /\/page\/(\d+)\//.exec(pageUrl);
