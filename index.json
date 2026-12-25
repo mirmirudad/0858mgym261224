@@ -388,5 +388,20 @@
     "hasCloudflare": true,
     "notes": "肉視頻(rou.video / 대체 미러 rouvb2.xyz, 중국어 번체) 성인(NSFW) 동영상 확장입니다. Aniyomi RouVideo 확장 APK(16.16)의 기능을 옮겨 새로 만든 0.1.0입니다. 둘러보기: 정렬(최신·조회수·좋아요), 카테고리(전체 영상·추천 홈·지금 보고 있는 /api/v/watching·國產AV·日本·中文字幕·麻豆傳媒·自拍流出·探花·OnlyFans), 태그(/cat 128개), 인기 검색어, 검색(/search?q=), 작품 상세(TSR 페이로드 우선, 없으면 JSON-LD VideoObject), 시리즈(劇集)·회차 목록, 재생 목록 주소(서명 URL). 소스 설정에서 미러(rou.video/rouvb2.xyz)와 사이트 주소를 고를 수 있습니다. 목록·상세 요청이 HTTP 403(Cloudflare 봇 검사)으로 막히면 앱 WebView로 한 번 더 불러옵니다. 중요: 영상은 서버가 재생 목록과 세그먼트를 PNG 파일(roUd 청크)로 감싸 제공하고 사이트 플레이어(Shaka)가 풀어 재생합니다. Aniyomi APK는 앱 안 로컬 HTTP 프록시와 OkHttp 인터셉터로 이 PNG를 풀지만, Mangayomi Glitch의 JS 확장은 로컬 서버를 띄울 수 없고 앱의 HLS 프록시도 재생 목록 URI만 바꾸고 PNG 바이트를 풀지 못하므로 이 확장으로는 앱 안 재생이 되지 않습니다. 재생은 휴대폰 브라우저에서 rou.video를 열어 보세요(앱이 나중에 HLS 응답 변환 기능을 지원하면 getVideoList가 돌려주는 서명 URL로 그대로 동작할 수 있게 두었습니다). 스트림 주소는 서명 토큰(약 21시간)이 붙은 임시 주소입니다.",
     "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/z.js?v=0.1.0"
+  },
+  {
+    "id": 525814659,
+    "name": "HentaiClub",
+    "lang": "zh-cn",
+    "baseUrl": "https://www.hentaiclub.net",
+    "iconUrl": "https://mirmirudad.github.io/0858mgym261224/i/aa.png",
+    "version": "0.1.0",
+    "sourceCodeLanguage": 1,
+    "itemType": 0,
+    "isManga": true,
+    "isNsfw": true,
+    "hasCloudflare": false,
+    "notes": "www.hentaiclub.net(HentaiClub · 绅士会所, 중국어 간체)의 성인(NSFW) 코스프레·写真 사진 갤러리 확장입니다. 목록은 최신(/, /page/N/), 분류 R-18(/sort/r18.html, /sort/r18-N.html)·R-15(/sort/r15.html, /sort/r15-N.html), 인기 태그(/tag/<태그>/)와 검색(/search/?q=)을 쓰고, 갤러리 상세 화면의 사진(article a.gallery-item, cdn.sshs.rip WebP — 확인한 원본 1440×2160)을 번호 순서([1]→마지막)대로 모두 보여줍니다(205장짜리 갤러리까지 한 쪽 HTML에 다 들어 있어 한 번에 받습니다). 사진 CDN 은 다른 사이트 Referer 를 403 으로 막지만 이 확장은 Referer https://www.hentaiclub.net/ 를 보냅니다. 2026-12-25 기준 서버 curl 에서 목록·태그·검색·상세 모두 HTTP 200 이었고 Cloudflare 챌린지는 없었습니다(그래도 403·챌린지·차단 페이지가 오면 앱 WebView 로 한 번 더 받습니다). 사이트에는 인기 순위 목록이 없어 인기 탭은 최신 목록과 같습니다. 사이트 주소가 바뀌면 소스 설정의 '사이트 주소'를 바꿔 주세요. 소스 설정에 '기본 카테고리'(분류·인기 태그 15개)와 '사용자 정의 카테고리'(쉼표로 구분한 태그 이름, tag:<태그>, search:<검색어>)를 두었고, 설치 시점 getSourcePreferences()는 정적 목록만 돌려줍니다.",
+    "sourceCodeUrl": "https://mirmirudad.github.io/0858mgym261224/m/aa.js?v=0.1.0"
   }
 ]
